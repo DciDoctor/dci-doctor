@@ -1,0 +1,25 @@
+name: Check Dci Doctor 2.8.1 beta downloads
+on:
+  push:
+    branches: [publish-v2.8.1-beta]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the Android download
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://github.com/DciDoctor/dci-doctor"
+          apk='Dci-Doctor-v2.8.1.apk'
+          curl --retry 3 --retry-all-errors -fsSL "$base/releases/download/v2.8.1-beta/$apk" -o "$apk"
+          echo "cb7fafbfc7dced0de5ba03f4ee06e3fdcec88eab795d4f594b7dd318befb36ed  $apk" | sha256sum --check
+          git init -q fragments
+          git -C fragments fetch --quiet --depth=1 "$base.git" "$GITHUB_SHA"
+          for n in 00 01 02 03 04; do
+            git -C fragments show "$GITHUB_SHA:package/part-$n" >> local.apk
+          done
+          cmp "$apk" local.apk
