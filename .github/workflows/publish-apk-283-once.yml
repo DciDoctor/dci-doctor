@@ -1,0 +1,50 @@
+name: Publish signed Android 2.8.3 beta once
+on:
+  push:
+    branches: [publish-v2.8.3-beta]
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'DciDoctor/dci-doctor' && github.run_number == 1 && github.run_attempt == 1 && github.event.before == '87903cb5458411d5723d5162f7c68fbdbd9535aa'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - name: Reassemble and verify the already signed APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q fragments
+          git -C fragments fetch --quiet --depth=1 https://github.com/DciDoctor/dci-doctor.git "$GITHUB_SHA"
+          apk=Dci-Doctor-v2.8.3.apk
+          for n in 00 01 02 03 04; do
+            git -C fragments show "$GITHUB_SHA:package/part-$n" >> "$apk"
+          done
+          echo "b05355cf81d0c30209b3f710e868ece9f4ce0db3caee4193af2434a088408b68  $apk" > SHA256SUMS
+          sha256sum --check SHA256SUMS
+          test "$(stat -c %s "$apk")" = 37401538
+          cat > notes.md <<'END'
+          **Android 8+ · Ελληνικά / English · dcidoctor**
+
+          Κατέβασε το **Dci-Doctor-v2.8.3.apk** για ενημέρωση της 2.8.2.
+
+          **Υπολογιστής ταξιδιού** · Στις Μετρήσεις θα βρεις απόσταση, μέση και στιγμιαία κατανάλωση, λίτρα, κόστος, ταχύτητες και εκτίμηση αυτονομίας σε km και μίλια. Στο γρανάζι δήλωσε τη χωρητικότητα του ρεζερβουάρ, το απόθεμα, την τιμή πετρελαίου και προαιρετικά τη συνήθη κατανάλωση. Χρησιμοποιούνται μόνο διαθέσιμες μετρήσεις του οχήματος. Η εφαρμογή παραμένει μόνο για ανάγνωση.
+
+          **Trip computer** · Open Measurements to see distance, consumption, cost, speeds, time and estimated range. Set tank capacity, reserve, diesel price and typical consumption via the gear. Availability depends on ECU readings. Simulated tests only. Read-only edition.
+
+          [Οδηγός χρήσης](https://github.com/DciDoctor/dci-doctor/blob/v2.8.3-beta/docs/GUIDE.md) · [Test results](https://github.com/DciDoctor/dci-doctor/blob/v2.8.3-beta/tests/verification.txt)
+          END
+      - name: Create the 2.8.3 beta release at the verified source commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create v2.8.3-beta Dci-Doctor-v2.8.3.apk SHA256SUMS --repo DciDoctor/dci-doctor --target 87903cb5458411d5723d5162f7c68fbdbd9535aa --prerelease --title "Dci Doctor 2.8.3 beta · dcidoctor" --notes-file notes.md
+      - name: Check the public download without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --retry 4 --retry-all-errors -fsSL 'https://github.com/DciDoctor/dci-doctor/releases/download/v2.8.3-beta/Dci-Doctor-v2.8.3.apk' -o public.apk
+          cmp Dci-Doctor-v2.8.3.apk public.apk
