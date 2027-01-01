@@ -1,0 +1,113 @@
+﻿Μάρκα,Μοντέλο,ID,Ενσωματωμένος κατάλογος,Έργα δικτύου,Έργα με αντιστοίχιση κινητήρα,UCH / BCM,UPC,BMS 12 V,ABS / ESP,Διεύθυνση,Κλιματισμός,Καντράν
+Renault,Master II,r-ma2,Κινητήρας και δίκτυο,X70 X70PH3,X70PH3,,,,X70 X70PH3,,,
+Renault,Master III,r-ma3,Κινητήρας και δίκτυο,X62 X62PH2,X62 X62PH2,X62 X62PH2,X62 X62PH2,,X62 X62PH2,X62 X62PH2,X62 X62PH2,X62 X62PH2
+Renault,Master IV,r-ma4,Κινητήρας και δίκτυο,XDD XDE,XDD,XDD,XDD,,,XDD XDE,XDD,XDD XDE
+Renault,Trafic II,r-tr2,Κινητήρας και δίκτυο,X83 X83PH2 X83PH3,X83PH2 X83PH3,X83PH3,,,X83 X83PH2 X83PH3,,X83PH3,X83PH3
+Renault,Trafic III,r-tr3,Κινητήρας και δίκτυο,X82 X82PH2,X82 X82PH2,X82 X82PH2,X82 X82PH2,,X82,X82 X82PH2,X82 X82PH2,X82 X82PH2
+Renault,Espace IV,r-es4,Κινητήρας και δίκτυο,X81 X81PH2 X81PH3 X81PH4,X81 X81PH2 X81PH3 X81PH4,,,,,X81PH4,,X81PH2 X81PH3 X81PH4
+Renault,Espace V,r-es5,Κινητήρας και δίκτυο,XFC XFCPH2,XFC XFCPH2,XFC XFCPH2,XFC XFCPH2,,XFC,XFC XFCPH2,XFC XFCPH2,XFC XFCPH2
+Renault,Koleos I,r-ko1,Κινητήρας και δίκτυο,H45,H45,H45,,,,,,H45
+Renault,Koleos II,r-ko2,Κινητήρας και δίκτυο,XZG XZGPH2 XZGPH3,XZG XZGPH2,XZG,XZG XZGPH2,,XZG XZGPH2,XZG,XZG XZGPH2,XZG XZGPH2
+Renault,Alaskan,r-ala,Κινητήρας και δίκτυο,U60,U60,,,,,,,
+Renault,Mascott,r-mas,Μερική αντιστοίχιση δικτύου,X24,,,,,,,,
+Renault,Clio II,r-cl2,Μερική αντιστοίχιση δικτύου,X65,,X65,,,X65,X65,,
+Renault,Clio III,r-cl3,Κινητήρας και δίκτυο,X85,X85,X85,X85,,X85,,,X85
+Renault,Clio IV,r-cl4,Κινητήρας και δίκτυο,X98 X98PH2,X98 X98PH2,X98 X98PH2,X98 X98PH2,,X98 X98PH2,X98 X98PH2,X98 X98PH2,X98 X98PH2
+Renault,Clio V,r-cl5,Κινητήρας και δίκτυο,XJA XJAPH2,XJA,XJA,XJA XJAPH2,XJA,,XJA XJAPH2,XJA,XJA XJAPH2
+Renault,Captur I,r-ca1,Κινητήρας και δίκτυο,X87 X87PH2,X87 X87PH2,X87 X87PH2,X87 X87PH2,,X87 X87PH2,X87 X87PH2,X87 X87PH2,X87 X87PH2
+Renault,Captur II,r-ca2,Κινητήρας και δίκτυο,XJB,XJB,XJB,XJB,XJB,,XJB,XJB,XJB
+Renault,Captur · Ινδία,r-cai,Κινητήρας και δίκτυο,XHA XHAPH2,XHA XHAPH2,XHA XHAPH2,XHA XHAPH2,,XHA XHAPH2,XHA XHAPH2,XHA XHAPH2,XHA XHAPH2
+Renault,Mégane II,r-me2,Κινητήρας και δίκτυο,X84 X84PH2,X84 X84PH2,X84 X84PH2,X84 X84PH2,,,,,X84 X84PH2
+Renault,Mégane III,r-me3,Κινητήρας και δίκτυο,X95 X95PH2,X95 X95PH2,X95 X95PH2,X95 X95PH2,,X95 X95PH2,X95 X95PH2,X95 X95PH2,X95 X95PH2
+Renault,Mégane IV,r-me4,Κινητήρας και δίκτυο,XFB XFBPH2,XFB XFBPH2,XFB XFBPH2,XFB XFBPH2,XFBPH2,XFB,XFB XFBPH2,XFB XFBPH2,XFB XFBPH2
+Renault,Mégane IV Sedan,r-me4s,Κινητήρας και δίκτυο,XFF XFFPH2,XFF XFFPH2,XFF XFFPH2,XFF XFFPH2,,XFF,XFF XFFPH2,XFF XFFPH2,XFF XFFPH2
+Renault,Scénic II,r-sc2,Κινητήρας και δίκτυο,X84 X84PH2,X84 X84PH2,X84 X84PH2,X84 X84PH2,,,,,X84 X84PH2
+Renault,Grand Scénic II,r-gs2,Κινητήρας και δίκτυο,X84 X84PH2,X84 X84PH2,X84 X84PH2,X84 X84PH2,,,,,X84 X84PH2
+Renault,Scénic III,r-sc3,Κινητήρας και δίκτυο,X95 X95PH2,X95 X95PH2,X95 X95PH2,X95 X95PH2,,X95 X95PH2,X95 X95PH2,X95 X95PH2,X95 X95PH2
+Renault,Grand Scénic III,r-gs3,Κινητήρας και δίκτυο,X95 X95PH2,X95 X95PH2,X95 X95PH2,X95 X95PH2,,X95 X95PH2,X95 X95PH2,X95 X95PH2,X95 X95PH2
+Renault,Scénic IV,r-sc4,Κινητήρας και δίκτυο,XFA XFAPH2,XFA XFAPH2,XFA XFAPH2,XFA XFAPH2,,XFA,XFA XFAPH2,XFA XFAPH2,XFA XFAPH2
+Renault,Grand Scénic IV,r-gs4,Κινητήρας και δίκτυο,XFA XFAPH2,XFA XFAPH2,XFA XFAPH2,XFA XFAPH2,,XFA,XFA XFAPH2,XFA XFAPH2,XFA XFAPH2
+Renault,Laguna III,r-la3,Κινητήρας και δίκτυο,X91 X91PH2 X91PH3,X91 X91PH2 X91PH3,X91 X91PH3,X91 X91PH2 X91PH3,,X91 X91PH2 X91PH3,X91 X91PH3,X91 X91PH3,X91 X91PH2 X91PH3
+Renault,Fluence,r-fl,Κινητήρας και δίκτυο,X38,X38,X38,X38,,X38,X38,X38,X38
+Renault,Latitude,r-lat,Κινητήρας και δίκτυο,X43,X43,X43,X43,,X43,,X43,X43
+Renault,Talisman,r-tal,Κινητήρας και δίκτυο,XFD XFDPH2,XFD XFDPH2,XFD XFDPH2,XFD XFDPH2,,XFD,XFD XFDPH2,XFD XFDPH2,XFD XFDPH2
+Renault,Kadjar,r-kad,Κινητήρας και δίκτυο,HFE HFEPH2,HFE HFEPH2,HFE HFEPH2,HFE HFEPH2,,HFE HFEPH2,HFE HFEPH2,HFE HFEPH2,HFE HFEPH2
+Renault,Twingo II,r-tw2,Κινητήρας και δίκτυο,X44 X44PH2,X44,X44,,,X44,X44,,X44 X44PH2
+Renault,Modus,r-mod,Κινητήρας και δίκτυο,X77 X77PH2,X77,X77,X77,,X77 X77PH2,,,X77 X77PH2
+Renault,Grand Modus,r-gmod,Μερική αντιστοίχιση δικτύου,X77PH2,,,,,X77PH2,,,X77PH2
+Renault,Kangoo I,r-kn1,Μερική αντιστοίχιση δικτύου,X76,,X76,,,X76,,,
+Renault,Kangoo II,r-kn2,Κινητήρας και δίκτυο,X61 X61PH2,X61 X61PH2,X61 X61PH2,X61 X61PH2,,X61 X61PH2,X61 X61PH2,X61 X61PH2,X61 X61PH2
+Renault,Kangoo III,r-kn3,Κινητήρας και δίκτυο,XFK,XFK,XFK,XFK,,,XFK,XFK,XFK
+Renault,Express Van,r-exp,Κινητήρας και δίκτυο,XJK,XJK,XJK,XJK,,XJK,XJK,XJK,XJK
+Renault,Symbol / Thalia I,r-sym1,Μερική αντιστοίχιση δικτύου,X65,,X65,,,X65,X65,,
+Renault,Symbol / Thalia II,r-sym2,Μερική αντιστοίχιση δικτύου,X35,,X35,,,X35,,,
+Renault,Symbol III,r-sym3,Κινητήρας και δίκτυο,X52,X52,X52,X52,,X52,X52,X52,X52
+Renault,Duster I,r-dus1,Κινητήρας και δίκτυο,X79 X79PH2,X79 X79PH2,X79 X79PH2,X79PH2,,X79 X79PH2,X79PH2,X79PH2,X79 X79PH2
+Renault,Duster II,r-dus2,Κινητήρας και δίκτυο,XJD,XJD,XJD,XJD,,XJD,XJD,XJD,XJD
+Renault,Duster III,r-dus3,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Renault,Logan I,r-log1,Κινητήρας και δίκτυο,X90,X90,X90,,,,,,
+Renault,Logan II,r-log2,Κινητήρας και δίκτυο,X52,X52,X52,X52,,X52,X52,X52,X52
+Renault,Sandero I,r-san1,Κινητήρας και δίκτυο,X90,X90,X90,,,,,,
+Renault,Sandero II,r-san2,Κινητήρας και δίκτυο,X52,X52,X52,X52,,X52,X52,X52,X52
+Renault,Dokker,r-dok,Κινητήρας και δίκτυο,X67,X67,X67,,,X67,X67,,X67
+Renault,Lodgy,r-lod,Κινητήρας και δίκτυο,X92,X92,X92,X92,,X92,X92,,X92
+Renault,Pulse,r-pul,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Renault,Scala,r-sca,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Renault,Taliant,r-tlt,Κινητήρας και δίκτυο,XJF,XJF,XJF,XJF,XJF,,XJF,XJF,XJF
+Renault,Kardian,r-kar,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Dacia,Duster I,d-du1,Κινητήρας και δίκτυο,X79 X79PH2,X79 X79PH2,X79 X79PH2,X79PH2,,X79 X79PH2,X79PH2,X79PH2,X79 X79PH2
+Dacia,Duster II,d-du2,Κινητήρας και δίκτυο,X1310 XJD,X1310 XJD,X1310 XJD,X1310 XJD,,XJD,X1310 XJD,X1310 XJD,X1310 XJD
+Dacia,Duster III,d-du3,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Dacia,Logan I,d-lo1,Κινητήρας και δίκτυο,X90,X90,X90,,,,,,
+Dacia,Logan Van,d-lov,Κινητήρας και δίκτυο,X90,X90,X90,,,,,,
+Dacia,Logan Pick-up,d-lop,Κινητήρας και δίκτυο,X90,X90,X90,,,,,,
+Dacia,Logan II,d-lo2,Κινητήρας και δίκτυο,X52,X52,X52,X52,,X52,X52,X52,X52
+Dacia,Logan III,d-lo3,Κινητήρας και δίκτυο,XJI,XJI,XJI,XJI,,,XJI,XJI,XJI
+Dacia,Sandero I,d-sa1,Κινητήρας και δίκτυο,X90,X90,X90,,,,,,
+Dacia,Sandero II,d-sa2,Κινητήρας και δίκτυο,X52,X52,X52,X52,,X52,X52,X52,X52
+Dacia,Sandero III,d-sa3,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Dacia,Dokker,d-do,Κινητήρας και δίκτυο,X67,X67,X67,,,X67,X67,,X67
+Dacia,Lodgy,d-lod,Κινητήρας και δίκτυο,X92,X92,X92,X92,,X92,X92,,X92
+Dacia,Jogger,d-jo,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Nissan,Almera II · N16,n-al,Μερική αντιστοίχιση δικτύου,ALMERA,,,,,,,,
+Nissan,Cube · Z12,n-cu,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Nissan,Juke I · F15,n-ju,Μερική αντιστοίχιση δικτύου,X13A,,,X13A,,,,X13A,X13A
+Nissan,Kicks,n-ki,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Nissan,Kubistar,n-ku,Μερική αντιστοίχιση δικτύου,X76,,X76,,,X76,,,
+Nissan,Micra III · K12,n-mi3,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Nissan,Micra IV · K13,n-mi4,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Nissan,Micra V · K14,n-mi5,Κινητήρας και δίκτυο,X02E,X02E,X02E,X02E,,X02E,X02E,X02E,X02E
+Nissan,Note I · E11,n-no1,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Nissan,Note II · E12,n-no2,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Nissan,NP200,n-np,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Nissan,NV200 / Evalia · M20,n-nv2,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Nissan,NV250,n-nv25,Κινητήρας και δίκτυο,X61 X61PH2,X61 X61PH2,X61 X61PH2,X61 X61PH2,,X61 X61PH2,X61 X61PH2,X61 X61PH2,X61 X61PH2
+Nissan,Pulsar · C13,n-pu,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Nissan,Qashqai I · J10,n-qa1,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Nissan,Navara · D23,n-nav,Κινητήρας και δίκτυο,X60 X60A,X60 X60A,,,,X60A,,,
+Nissan,Qashqai II · J11,n-qa2,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Nissan,Sunny · N17,n-su,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Nissan,Terrano,n-te,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Nissan,Tiida · C11,n-ti,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Infiniti,Q30 · H15,i-q,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Suzuki,Jimny · SN415D,s-ji,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Mercedes-Benz,C-Class · W205,m-cd,Διαδρομή κινητήρα,W205,W205,,,,,,,
+Mercedes-Benz,X-Class · W470,m-xd,Κινητήρας και δίκτυο,X60B,X60B,,,,X60B,,,
+Mercedes-Benz,A-Class · W176,m-a1,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Mercedes-Benz,B-Class · W246,m-b1,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Mercedes-Benz,CLA · C117 / X117,m-cl1,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Mercedes-Benz,GLA · X156,m-gl,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Mercedes-Benz,Citan · W415,m-ci1,Κινητήρας και δίκτυο,VS10,VS10,,,,,,,
+Mercedes-Benz,A-Class · W177 / V177,m-a2,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Mercedes-Benz,B-Class · W247,m-b2,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Mercedes-Benz,CLA · C118 / X118,m-cl2,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Mercedes-Benz,Citan · W420,m-ci2,Κινητήρας και δίκτυο,VS11,VS11,VS11,VS11,,,VS11,VS11,
+Mercedes-Benz,T-Class · W420,m-t,Κινητήρας και δίκτυο,VS11,VS11,VS11,VS11,,,VS11,VS11,
+Mahindra,Logan,ma-l,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Mahindra,Verito,ma-v,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Mahindra,Verito Vibe,ma-vb,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Ashok Leyland,Stile,al-s,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Renault Samsung,SM3 dCi,rs-3,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Renault Samsung,SM5 D,rs-5,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Renault Samsung,SM6 dCi,rs-6,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
+Renault Samsung,QM3,rs-q,Χωρίς αντιστοίχιση δικτύου,,,,,,,,,
