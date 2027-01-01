@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "field": {
+      "type": "object",
+      "properties": {
+        "cmd": {
+          "type": "string",
+          "pattern": "^(?:22[0-9A-F]{4}|21[0-9A-F]{2})$"
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "bit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8191
+        },
+        "bits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 48
+        },
+        "scale": {
+          "type": "number"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "divisor": {
+          "type": "number"
+        },
+        "field": {
+          "type": "string"
+        },
+        "signed": {
+          "type": "boolean"
+        },
+        "endian": {
+          "type": "string",
+          "enum": [
+            "big",
+            "little"
+          ]
+        },
+        "invalid": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 281474976710655
+          },
+          "minItems": 0,
+          "maxItems": 2000
+        },
+        "reject_bits": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8191
+          },
+          "minItems": 0,
+          "maxItems": 2000
+        }
+      },
+      "required": [
+        "cmd",
+        "length",
+        "bit",
+        "bits"
+      ],
+      "additionalProperties": false
+    },
+    "variant": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{1,3}:[^:]{1,24}:[0-9A-F]{4}:[0-9A-F]{4}$"
+          },
+          "minItems": 1,
+          "maxItems": 2000
+        },
+        "signals": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "dtcs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "snapshot": {
+          "type": "boolean"
+        },
+        "mask": {
+          "type": "string",
+          "enum": [
+            "FF",
+            "AF"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "ids",
+        "signals"
+      ],
+      "additionalProperties": false
+    },
+    "module": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "tx": {
+          "type": "string",
+          "pattern": "^7[0-9A-F]{2}$"
+        },
+        "rx": {
+          "type": "string",
+          "pattern": "^7[0-9A-F]{2}$"
+        },
+        "via": {
+          "type": "string"
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/variant"
+          },
+          "minItems": 0,
+          "maxItems": 2000
+        },
+        "dtcs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "sensor": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "poll_group": {
+          "type": "string",
+          "enum": [
+            "fast",
+            "slow"
+          ]
+        },
+        "stale_ms": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 30000
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "KOEO",
+              "IDLE",
+              "ROAD_LOAD"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "by_mode": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "dtc_only": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "label",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 16
+        },
+        "warn": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fail": {
+          "type": "number",
+          "minimum": 0
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "KOEO",
+              "IDLE",
+              "ROAD_LOAD"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "condition": {
+          "type": "string",
+          "enum": [
+            "always",
+            "cold",
+            "straight",
+            "steady",
+            "calibrated"
+          ]
+        },
+        "test": {
+          "type": "string",
+          "enum": [
+            "spread",
+            "absolute"
+          ]
+        },
+        "expected": {
+          "type": "number"
+        },
+        "max_skew_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "label",
+        "keys",
+        "warn",
+        "fail",
+        "modes",
+        "condition",
+        "test",
+        "expected",
+        "max_skew_ms"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "mock": {
+      "type": "boolean"
+    },
+    "periods": {
+      "type": "object",
+      "properties": {
+        "fast": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 250
+        },
+        "slow": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 2000
+        }
+      },
+      "required": [
+        "fast",
+        "slow"
+      ],
+      "additionalProperties": false
+    },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/sensor"
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      },
+      "minItems": 0,
+      "maxItems": 2000
+    },
+    "modules": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/module"
+      }
+    },
+    "trends": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "modes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "KOEO",
+                "IDLE",
+                "ROAD_LOAD"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "max_skew_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "min_pairs": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "label",
+          "keys",
+          "modes",
+          "max_skew_ms",
+          "min_pairs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 16
+    }
+  },
+  "required": [
+    "version",
+    "name",
+    "mock",
+    "periods",
+    "catalog",
+    "checks",
+    "modules"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,173 @@
+'use strict';
+// Approximate generation periods, not dates inferred from an individual vehicle.
+// Open upper bound means only a starting year is specified. Project key and
+// chassis label are separate because other models can share a DDT project.
+const generation={};
+for(const line of `
+r-ma2 1997-2010 X70 2003 2006
+r-ma3 2010-2024 X62 2014
+r-ma4 2024- XDD
+r-tr2 2001-2014 X83 2006 2010
+r-tr3 2014- X82 2019
+r-es4 2002-2015 X81 2006 2010 2012
+r-es5 2015-2023 XFC 2020
+r-ko1 2008-2016 H45
+r-ko2 2016- XZG 2019 2021
+r-ala 2016- U60
+r-mas 1999-2010 X24
+n-nav 2014- D23
+m-cd 2014-2021 W205
+m-xd 2017-2020 W470
+r-cl2 1998-2012 X65
+r-cl3 2005-2014 X85
+r-cl4 2012-2020 X98 2016
+r-cl5 2019- XJA 2023
+r-ca1 2013-2019 X87 2017
+r-ca2 2019- XJB
+r-cai 2017-2020 XHA
+r-me2 2002-2010 X84 2006
+r-me3 2008-2016 X95 2012
+r-me4 2015-2024 XFB 2020
+r-me4s 2016- XFF 2020
+r-sc2 2003-2009 J84 2006
+r-gs2 2004-2009 J84 2006
+r-sc3 2009-2016 J95 2012
+r-gs3 2009-2016 J95 2012
+r-sc4 2016-2023 XFA
+r-gs4 2016-2023 XFA
+r-la3 2007-2015 X91 2010 2013
+r-fl 2009- X38
+r-lat 2010-2015 X43
+r-tal 2015-2022 XFD 2020
+r-kad 2015-2022 HFE 2018
+r-tw2 2007-2014 X44 2011
+r-mod 2004-2013 X77 2008
+r-gmod 2008-2013 X77PH2
+r-kn1 1997-2010 X76
+r-kn2 2007-2021 X61 2013
+r-kn3 2021- XFK
+r-exp 2021- XJK
+r-sym1 1999-2008 L65
+r-sym2 2008-2013 X35
+r-sym3 2012-2021 X52
+r-dus1 2010- X79
+r-dus2 2018- XJD
+r-dus3 2024- P1310
+r-log1 2004- X90
+r-log2 2012- X52
+r-san1 2007- X90
+r-san2 2012- X52
+r-dok 2012- X67
+r-lod 2012- X92
+r-pul 2012-2017 K13
+r-sca 2012-2017 N17
+r-tlt 2021- XJF
+r-kar 2024-
+d-du1 2010-2018 X79 2013
+d-du2 2017-2024 XJD
+d-du3 2024- P1310
+d-lo1 2004-2013 X90
+d-lov 2007-2012 F90
+d-lop 2008-2012 U90
+d-lo2 2012-2020 X52
+d-lo3 2020- XJI
+d-sa1 2008-2012 X90
+d-sa2 2012-2020 X52
+d-sa3 2020- BJI
+d-do 2012-2021 X67
+d-lod 2012-2022 X92
+d-jo 2022-
+n-al 2000-2006 N16
+n-cu 2008-2019 Z12
+n-ju 2010-2019 F15
+n-ki 2019-2023
+n-ku 2003-2009 X76
+n-mi3 2002-2010 K12
+n-mi4 2010-2020 K13
+n-mi5 2017-2023 K14
+n-no1 2005-2013 E11
+n-no2 2012-2020 E12
+n-np 2008-2024
+n-nv2 2009- M20
+n-nv25 2019-2021 X61
+n-pu 2014-2018 C13
+n-qa1 2007-2014 J10
+n-qa2 2013-2021 J11
+n-su 2011-2020 N17
+n-te 2013-2020
+n-ti 2004- C11
+i-q 2015-2019 H15
+s-ji 1998-2018 SN415D
+m-a1 2012-2018 W176
+m-b1 2011-2018 W246
+m-cl1 2013-2019 C117/X117
+m-gl 2013-2020 X156
+m-ci1 2012-2021 W415
+m-a2 2018- W177/V177
+m-b2 2018- W247
+m-cl2 2019- C118/X118
+m-ci2 2021- W420
+m-t 2022- W420
+ma-l 2007-2011
+ma-v 2011-2020
+ma-vb 2013-2020
+al-s 2013-2015
+rs-3 2009- L38
+rs-5 2010- L43
+rs-6 2016- LFD
+rs-q 2013-2019 X87
+`.trim().split('\n')){
+ const [id,years,code='',...phases]=line.split(' '),[first,last]=years.split('-').map(Number);
+ generation[id]={first,last,code,phases:phases.map(Number)};
+}
+// Documented example combinations, used as hints only, never ECU identification.
+const applications={};
+for(const line of `
+r-me3 DCM34/90/2008-2013 SID305/110/2008-2011 SID307/110/2012-2016 SID307/106/2014-2016
+r-me2 DDCR/82,101/2002-2005 DCM12/86/2005-2009 SID301/106/2005-2007
+r-me4 SID310/110/2016-2017
+r-cl2 DDCR/65,80/2003-2006 DCM12/68,84/2006-2009
+r-cl3 DCM12/68,86/2005-2008 SID301/105/2005-2008 DCM34/68,86/2009-2010 SID305/105/2009-2013
+r-cl4 EDC17C42/75,90/2012-2016 EDC17C84/75,90/2016-2017 SID310/110/2016-2017
+r-cl5 MD1CS006/85,115 MD1CS016/115
+r-ca1 EDC17C42/90/2013-2017 EDC17C84/110/2015-2017
+r-la3 SID301/110/2007-2010 SID305/110/2010-2015
+r-kn1 DDCR/65/2002-2003 DCM12/65,68,82,84/2002-2010
+r-kn2 SID301/105/2008-2011 DCM34/68,86 EDC17C42/75,90 SID305/109/2011-2012 SID307/109/2013-2017 EDC17C84/90/2016-2017 SID310/109/2016-2017
+r-mod DCM12/86 SID301/106
+r-gmod DCM34/88 SID301/106
+r-sym3 EDC17C42/75,90/2012-2016
+r-sc2 DDCR/101 SID301/106 DCM12/86
+r-sc3 SID305/110 SID307/110
+r-fl DCM34/80,86,90 SID305/105,110
+r-pul DCM12/64
+d-du1 DCM12/86 EDC17C42/90/2010-2014 SID305/107,110/2010-2014 SID310/110/2015-2017 EDC17C84/90/2015-2017
+d-do EDC17C42/75,90/2013-2014 EDC17C84/75,90/2015-2017
+d-lod EDC17C42/90/2012-2014 EDC17C84/90/2015-2017 SID306/107/2012-2015
+d-lo1 DCM12/65,68,86 DCM34/88
+d-lo2 EDC17C42/75,90/2013-2014 EDC17C84/75,90/2015-2017
+d-sa1 DCM12/68,86 DCM34/88
+n-qa1 SID301/106,103,110
+n-qa2 SID307/110/2013-2015 SID310/110/2015-2017 MD1CS016/115
+n-no1 DCM12/68,86 SID304/90
+n-no2 EDC17C42/90
+n-nv2 SID307/110 EDC17C42/90 DCM34/90
+n-mi3 DDCR/65 DCM12/86
+n-mi5 EDC17C84/90
+n-ju SID301/110/2010-2012 SID307/110/2012-2015 SID310/110/2015-2017
+n-al DDCR/82
+n-ku DDCR/65 DCM12/65,68,82,84
+n-pu SID310/110
+m-a1 SID307/90,109/2012-2015 SID310/90,109/2015-2017
+m-b1 SID307/90 SID310/90,109
+m-gl SID307/109
+m-cl1 SID307/109 SID310/109
+m-ci1 EDC17C42/75,90 SID305/109
+`.trim().split('\n')){
+ const [id,...items]=line.split(' ');
+ applications[id]=items.map(item=>{
+  const [family,hp,years='']=item.split('/'),[from,to]=(years||'-').split('-').map(Number);
+  return {family,hp:hp.split(',').map(Number),from,to};
+ });
+}
+for(const [target,source] of Object.entries({'r-gs2':'r-sc2','r-gs3':'r-sc3','r-dus1':'d-du1','d-sa2':'d-lo2','r-log1':'d-lo1','r-log2':'d-lo2','r-san1':'d-sa1','r-san2':'d-sa2'}))applications[target]=applications[source];

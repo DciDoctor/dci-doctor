@@ -22,6 +22,11 @@ DerivedData/
 *.keystore
 *.key
 *.pem
+*.crt
+*.der
+*.cer
+*.p7b
+*.pk8
 *.pass
 *Recovery*
 *.mobileprovision

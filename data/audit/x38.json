@@ -1,0 +1,3881 @@
+{
+  "version": 1,
+  "name": "X38",
+  "mock": false,
+  "periods": {
+    "fast": 200,
+    "slow": 1500
+  },
+  "catalog": {
+    "ecm.rpm": {
+      "label": "Στροφές",
+      "unit": "rpm",
+      "minimum": 0,
+      "maximum": 6000,
+      "poll_group": "fast",
+      "stale_ms": 700,
+      "by_mode": {
+        "KOEO": [
+          0,
+          0
+        ],
+        "IDLE": [
+          450,
+          1450
+        ],
+        "ROAD_LOAD": [
+          300,
+          6000
+        ]
+      }
+    },
+    "ecm.rail": {
+      "label": "Πίεση ράγας",
+      "unit": "bar",
+      "minimum": 0,
+      "maximum": 2200,
+      "poll_group": "fast",
+      "stale_ms": 700
+    },
+    "ecm.rail_target": {
+      "label": "Στόχος πίεσης ράγας",
+      "unit": "bar",
+      "minimum": 0,
+      "maximum": 2200,
+      "poll_group": "fast",
+      "stale_ms": 700
+    },
+    "ecm.map": {
+      "label": "Απόλυτη πίεση πολλαπλής · MAP",
+      "unit": "mbar",
+      "minimum": 200,
+      "maximum": 3500,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.boost": {
+      "label": "Πίεση υπερπλήρωσης",
+      "unit": "mbar",
+      "minimum": 200,
+      "maximum": 3500,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.baro": {
+      "label": "Ατμοσφαιρική πίεση",
+      "unit": "mbar",
+      "minimum": 500,
+      "maximum": 1150,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.maf": {
+      "label": "Παροχή αέρα · MAF",
+      "unit": "g/s",
+      "minimum": 0,
+      "maximum": 350,
+      "poll_group": "slow",
+      "stale_ms": 5000,
+      "by_mode": {
+        "KOEO": [
+          0,
+          6
+        ],
+        "IDLE": [
+          0,
+          65
+        ]
+      }
+    },
+    "ecm.egt1": {
+      "label": "Θερμοκρασία πριν από τον καταλύτη",
+      "unit": "°C",
+      "minimum": -50,
+      "maximum": 1000,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.egt2": {
+      "label": "Θερμοκρασία πριν από το DPF",
+      "unit": "°C",
+      "minimum": -50,
+      "maximum": 1000,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.egt3": {
+      "label": "Θερμοκρασία μετά το DPF",
+      "unit": "°C",
+      "minimum": -50,
+      "maximum": 1000,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.dpf": {
+      "label": "Διαφορική πίεση DPF",
+      "unit": "hPa",
+      "minimum": -20,
+      "maximum": 800,
+      "poll_group": "slow",
+      "stale_ms": 5000,
+      "by_mode": {
+        "KOEO": [
+          -20,
+          20
+        ],
+        "IDLE": [
+          -20,
+          160
+        ]
+      }
+    },
+    "ecm.coolant": {
+      "label": "Θερμοκρασία · Ψυκτικό",
+      "unit": "°C",
+      "minimum": -50,
+      "maximum": 135,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.fuel": {
+      "label": "Θερμοκρασία · Καύσιμο",
+      "unit": "°C",
+      "minimum": -50,
+      "maximum": 115,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.oil": {
+      "label": "Θερμοκρασία · Λάδι κινητήρα",
+      "unit": "°C",
+      "minimum": -50,
+      "maximum": 165,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.iat": {
+      "label": "Θερμοκρασία · Αέρας εισαγωγής",
+      "unit": "°C",
+      "minimum": -50,
+      "maximum": 140,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.sync": {
+      "label": "Συγχρονισμός CKP / CMP",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.ckp": {
+      "label": "Συγχρονισμός στροφάλου",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.egr": {
+      "label": "Θέση EGR",
+      "unit": "%",
+      "minimum": -5,
+      "maximum": 105,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.egr_target": {
+      "label": "Στόχος EGR",
+      "unit": "%",
+      "minimum": -5,
+      "maximum": 105,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.throttle": {
+      "label": "Θέση πεταλούδας",
+      "unit": "%",
+      "minimum": -5,
+      "maximum": 105,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.throttle_target": {
+      "label": "Στόχος πεταλούδας",
+      "unit": "%",
+      "minimum": -5,
+      "maximum": 105,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.pedal": {
+      "label": "Θέση πεντάλ · μονάδες ECU",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 81.92,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.alternator": {
+      "label": "Φορτίο δυναμό",
+      "unit": "%",
+      "minimum": -5,
+      "maximum": 105,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.pedal1": {
+      "label": "Σήμα πεντάλ 1",
+      "unit": "mV",
+      "minimum": 0,
+      "maximum": 5100,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.pedal2": {
+      "label": "Σήμα πεντάλ 2",
+      "unit": "mV",
+      "minimum": 0,
+      "maximum": 5100,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.voltage": {
+      "label": "Τάση που βλέπει η ECU",
+      "unit": "V",
+      "minimum": 8,
+      "maximum": 16.5,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.speed": {
+      "label": "Ταχύτητα οχήματος",
+      "unit": "km/h",
+      "minimum": 0,
+      "maximum": 270,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "ecm.brake": {
+      "label": "Σήμα πεντάλ φρένου",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 2,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "uch.voltage": {
+      "label": "Τοπική τάση UCH",
+      "unit": "V",
+      "minimum": 8,
+      "maximum": 16.5,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "uch.ambient": {
+      "label": "Εξωτερική θερμοκρασία στο CAN",
+      "unit": "°C",
+      "minimum": -50,
+      "maximum": 75,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "uch.door_fl": {
+      "label": "Επαφή πόρτας · εμπρός αριστερά",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "uch.lock_fl": {
+      "label": "Κλείδωμα · εμπρός αριστερά",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "abs.fl": {
+      "label": "Τροχός · εμπρός αριστερά",
+      "unit": "km/h",
+      "minimum": 0,
+      "maximum": 270,
+      "poll_group": "fast",
+      "stale_ms": 700
+    },
+    "uch.door_fr": {
+      "label": "Επαφή πόρτας · εμπρός δεξιά",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "uch.lock_fr": {
+      "label": "Κλείδωμα · εμπρός δεξιά",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "abs.fr": {
+      "label": "Τροχός · εμπρός δεξιά",
+      "unit": "km/h",
+      "minimum": 0,
+      "maximum": 270,
+      "poll_group": "fast",
+      "stale_ms": 700
+    },
+    "uch.door_rl": {
+      "label": "Επαφή πόρτας · πίσω αριστερά",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "uch.lock_rl": {
+      "label": "Κλείδωμα · πίσω αριστερά",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "abs.rl": {
+      "label": "Τροχός · πίσω αριστερά",
+      "unit": "km/h",
+      "minimum": 0,
+      "maximum": 270,
+      "poll_group": "fast",
+      "stale_ms": 700
+    },
+    "uch.door_rr": {
+      "label": "Επαφή πόρτας · πίσω δεξιά",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "uch.lock_rr": {
+      "label": "Κλείδωμα · πίσω δεξιά",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "abs.rr": {
+      "label": "Τροχός · πίσω δεξιά",
+      "unit": "km/h",
+      "minimum": 0,
+      "maximum": 270,
+      "poll_group": "fast",
+      "stale_ms": 700
+    },
+    "uch.wake": {
+      "label": "Είσοδος αφύπνισης",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "uch.sleep": {
+      "label": "Κατάσταση βαθιάς αναμονής",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "uch.interior": {
+      "label": "Διακόπτης κλειδώματος καμπίνας",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "uch.cabin": {
+      "label": "Αισθητήρας καμπίνας UCH",
+      "unit": "°C",
+      "minimum": -45,
+      "maximum": 90,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "upc.voltage": {
+      "label": "Τάση τροφοδοσίας UPC",
+      "unit": "V",
+      "minimum": 8,
+      "maximum": 16.5,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "upc.alt_v": {
+      "label": "Τάση δυναμό στην UPC",
+      "unit": "V",
+      "minimum": 8,
+      "maximum": 16.5,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "upc.starter": {
+      "label": "Ρελέ εκκίνησης",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "upc.fan": {
+      "label": "Ρελέ ανεμιστήρα",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "upc.ignition": {
+      "label": "Έλεγχος ρελέ ανάφλεξης",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "upc.lights": {
+      "label": "Αίτημα μεσαίας σκάλας",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "upc.high": {
+      "label": "Αίτημα μεγάλης σκάλας",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "upc.feeds": {
+      "label": "Ενεργοποίηση παροχής φωτισμού",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "upc.temp": {
+      "label": "Εξωτερική θερμοκρασία μέσω UPC",
+      "unit": "°C",
+      "minimum": -50,
+      "maximum": 75,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "bms.soc": {
+      "label": "Κατάσταση φόρτισης · SoC",
+      "unit": "%",
+      "minimum": 0,
+      "maximum": 100,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "bms.soh": {
+      "label": "Κατάσταση υγείας · SoH",
+      "unit": "%",
+      "minimum": 0,
+      "maximum": 100,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "bms.temp": {
+      "label": "Θερμοκρασία μπαταρίας",
+      "unit": "°C",
+      "minimum": -45,
+      "maximum": 85,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "bms.current": {
+      "label": "Ρεύμα αισθητήρα μπαταρίας",
+      "unit": "A",
+      "minimum": -300,
+      "maximum": 620,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "bms.voltage": {
+      "label": "Τάση αισθητήρα μπαταρίας",
+      "unit": "V",
+      "minimum": 8,
+      "maximum": 16.5,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "bms.sleep_voltage": {
+      "label": "Τάση τελευταίας αναμονής",
+      "unit": "V",
+      "minimum": 8,
+      "maximum": 16.5,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "bms.quiescent": {
+      "label": "Αποθηκευμένο ρεύμα αναμονής",
+      "unit": "mA",
+      "minimum": 0,
+      "maximum": 500,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "abs.steer": {
+      "label": "Γωνία τιμονιού",
+      "unit": "°",
+      "minimum": -720,
+      "maximum": 720,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "abs.yaw": {
+      "label": "Ρυθμός περιστροφής αμαξώματος",
+      "unit": "°/s",
+      "minimum": -90,
+      "maximum": 90,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "abs.lateral": {
+      "label": "Εγκάρσια επιτάχυνση",
+      "unit": "g",
+      "minimum": -2,
+      "maximum": 2,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "abs.brake": {
+      "label": "Επαφή φώτων στοπ",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "abs.brake_request": {
+      "label": "Αίτημα φώτων στοπ",
+      "unit": "",
+      "minimum": 0,
+      "maximum": 1,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "abs.voltage": {
+      "label": "Τάση ABS",
+      "unit": "V",
+      "minimum": 8,
+      "maximum": 16.5,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "cluster.voltage": {
+      "label": "Τάση πίνακα οργάνων",
+      "unit": "V",
+      "minimum": 8,
+      "maximum": 16.5,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "hvac.cabin": {
+      "label": "Θερμοκρασία καμπίνας",
+      "unit": "°C",
+      "minimum": -50,
+      "maximum": 90,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "hvac.evap": {
+      "label": "Θερμοκρασία εξατμιστή",
+      "unit": "°C",
+      "minimum": -50,
+      "maximum": 90,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "hvac.voltage": {
+      "label": "Τάση κλιματισμού",
+      "unit": "V",
+      "minimum": 8,
+      "maximum": 16.5,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "hvac.ambient": {
+      "label": "Εξωτερική θερμοκρασία HVAC",
+      "unit": "°C",
+      "minimum": -50,
+      "maximum": 75,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "hvac.sun_left": {
+      "label": "Ηλιακή ακτινοβολία · αριστερά",
+      "unit": "W/m²",
+      "minimum": 0,
+      "maximum": 1600,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "hvac.sun_right": {
+      "label": "Ηλιακή ακτινοβολία · δεξιά",
+      "unit": "W/m²",
+      "minimum": 0,
+      "maximum": 1600,
+      "poll_group": "slow",
+      "stale_ms": 5000
+    },
+    "srs.crash": {
+      "label": "Ένδειξη σύγκρουσης · μόνο DTC",
+      "unit": "",
+      "dtc_only": true
+    },
+    "srs.squib": {
+      "label": "Κυκλώματα πυροκροτητών · μόνο DTC",
+      "unit": "",
+      "dtc_only": true
+    },
+    "srs.supply": {
+      "label": "Τροφοδοσία SRS · μόνο DTC",
+      "unit": "",
+      "dtc_only": true
+    }
+  },
+  "checks": [
+    {
+      "label": "MAP και βαρομετρική πίεση",
+      "keys": [
+        "ecm.map",
+        "ecm.baro"
+      ],
+      "warn": 35,
+      "fail": 85,
+      "modes": [
+        "KOEO"
+      ],
+      "condition": "always",
+      "test": "spread",
+      "expected": 0,
+      "max_skew_ms": 2400
+    },
+    {
+      "label": "Θερμοκρασίες μετά από πολύωρη ακινησία",
+      "keys": [
+        "ecm.coolant",
+        "ecm.fuel",
+        "ecm.iat",
+        "uch.ambient"
+      ],
+      "warn": 6,
+      "fail": 15,
+      "modes": [
+        "KOEO"
+      ],
+      "condition": "cold",
+      "test": "spread",
+      "expected": 0,
+      "max_skew_ms": 2400
+    },
+    {
+      "label": "Τροχοί εν στάσει",
+      "keys": [
+        "abs.fl",
+        "abs.fr",
+        "abs.rl",
+        "abs.rr"
+      ],
+      "warn": 1,
+      "fail": 4,
+      "modes": [
+        "KOEO",
+        "IDLE"
+      ],
+      "condition": "always",
+      "test": "absolute",
+      "expected": 0,
+      "max_skew_ms": 500
+    },
+    {
+      "label": "Ταχύτητες τροχών σε ευθεία",
+      "keys": [
+        "abs.fl",
+        "abs.fr",
+        "abs.rl",
+        "abs.rr"
+      ],
+      "warn": 3,
+      "fail": 8,
+      "modes": [
+        "ROAD_LOAD"
+      ],
+      "condition": "straight",
+      "test": "spread",
+      "expected": 0,
+      "max_skew_ms": 320
+    },
+    {
+      "label": "Συμφωνία τάσης ECM, UCH και ABS",
+      "keys": [
+        "ecm.voltage",
+        "uch.voltage",
+        "abs.voltage"
+      ],
+      "warn": 0.55,
+      "fail": 1.3,
+      "modes": [
+        "KOEO",
+        "IDLE",
+        "ROAD_LOAD"
+      ],
+      "condition": "always",
+      "test": "spread",
+      "expected": 0,
+      "max_skew_ms": 2400
+    },
+    {
+      "label": "Τάση φόρτισης στο ρελαντί",
+      "keys": [
+        "ecm.voltage"
+      ],
+      "warn": 1.8,
+      "fail": 3.8,
+      "modes": [
+        "IDLE"
+      ],
+      "condition": "always",
+      "test": "absolute",
+      "expected": 14,
+      "max_skew_ms": 2400
+    },
+    {
+      "label": "Στροφές ρελαντί",
+      "keys": [
+        "ecm.rpm"
+      ],
+      "warn": 250,
+      "fail": 550,
+      "modes": [
+        "IDLE"
+      ],
+      "condition": "always",
+      "test": "absolute",
+      "expected": 850,
+      "max_skew_ms": 2400
+    },
+    {
+      "label": "Πίεση ράγας στο ρελαντί",
+      "keys": [
+        "ecm.rail",
+        "ecm.rail_target"
+      ],
+      "warn": 50,
+      "fail": 140,
+      "modes": [
+        "IDLE"
+      ],
+      "condition": "always",
+      "test": "spread",
+      "expected": 0,
+      "max_skew_ms": 260
+    },
+    {
+      "label": "Πίεση ράγας υπό σταθερό φορτίο",
+      "keys": [
+        "ecm.rail",
+        "ecm.rail_target"
+      ],
+      "warn": 110,
+      "fail": 260,
+      "modes": [
+        "ROAD_LOAD"
+      ],
+      "condition": "steady",
+      "test": "spread",
+      "expected": 0,
+      "max_skew_ms": 260
+    },
+    {
+      "label": "Πίεση DPF με σβηστό κινητήρα",
+      "keys": [
+        "ecm.dpf"
+      ],
+      "warn": 6,
+      "fail": 20,
+      "modes": [
+        "KOEO"
+      ],
+      "condition": "always",
+      "test": "absolute",
+      "expected": 0,
+      "max_skew_ms": 2400
+    },
+    {
+      "label": "Συγχρονισμός στροφάλου και εκκεντροφόρου",
+      "keys": [
+        "ecm.sync",
+        "ecm.ckp"
+      ],
+      "warn": 0,
+      "fail": 0,
+      "modes": [
+        "IDLE",
+        "ROAD_LOAD"
+      ],
+      "condition": "always",
+      "test": "absolute",
+      "expected": 1,
+      "max_skew_ms": 2400
+    },
+    {
+      "label": "Παρακολούθηση στόχου EGR",
+      "keys": [
+        "ecm.egr",
+        "ecm.egr_target"
+      ],
+      "warn": 15,
+      "fail": 35,
+      "modes": [
+        "IDLE",
+        "ROAD_LOAD"
+      ],
+      "condition": "steady",
+      "test": "spread",
+      "expected": 0,
+      "max_skew_ms": 2400
+    },
+    {
+      "label": "Παρακολούθηση στόχου πεταλούδας",
+      "keys": [
+        "ecm.throttle",
+        "ecm.throttle_target"
+      ],
+      "warn": 15,
+      "fail": 35,
+      "modes": [
+        "IDLE",
+        "ROAD_LOAD"
+      ],
+      "condition": "steady",
+      "test": "spread",
+      "expected": 0,
+      "max_skew_ms": 2400
+    }
+  ],
+  "modules": {
+    "ecm": {
+      "label": "Κινητήρας · Continental SID305",
+      "tx": "7E0",
+      "rx": "7E8",
+      "variants": [
+        {
+          "name": "SID305_RM6_9D0_B50_C90_D00_E00_V02",
+          "ids": [
+            "68:4BE:0083:9400",
+            "68:4BE:0083:9900",
+            "68:4BE:0083:9A00",
+            "68:4BE:0083:9B00",
+            "68:4BE:0083:B400",
+            "68:4BE:0083:B500",
+            "68:4BE:0083:C200",
+            "68:4BE:0083:C400",
+            "68:4BE:0083:C500",
+            "68:4BE:0083:C600",
+            "68:4BE:00B7:8500",
+            "68:4BE:00B7:8560",
+            "69:4BE:0083:9900",
+            "69:4BE:0083:9C00",
+            "69:4BE:0083:9D00",
+            "69:4BE:0083:B400",
+            "69:4BE:0083:B500",
+            "69:4BE:0083:C200",
+            "69:4BE:0083:C400",
+            "69:4BE:0083:C500",
+            "69:4BE:0083:C600",
+            "69:4BE:0083:C700",
+            "69:4BE:0083:C800",
+            "69:4BE:0083:C900",
+            "69:4BE:0083:D00A",
+            "69:4BE:0083:E00A"
+          ],
+          "signals": {
+            "ecm.rpm": {
+              "cmd": "222002",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 4.0,
+              "field": "Engine speed",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.rail": {
+              "cmd": "222801",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Rail pressure",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.rail_target": {
+              "cmd": "222802",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Rail pressure setpoint",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.map": {
+              "cmd": "22240B",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Intake manifold pressure",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.boost": {
+              "cmd": "222401",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Boost pressure",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.baro": {
+              "cmd": "222009",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Atmospheric pressure",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.maf": {
+              "cmd": "22F410",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 100.0,
+              "field": "Air flow rate from mass air flow sensor (OBD$F410)",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.egt1": {
+              "cmd": "2224F3",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 0.1,
+              "offset": -273.0,
+              "divisor": 1,
+              "field": "Catalyst exhaust gas 1 upstream temperature",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.egt2": {
+              "cmd": "222442",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": -2730.0,
+              "divisor": 10.0,
+              "field": "CSF upstream temperature",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.egt3": {
+              "cmd": "222441",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": -2730.0,
+              "divisor": 10.0,
+              "field": "CSF downstream temperature",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.dpf": {
+              "cmd": "222542",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": -32768.0,
+              "divisor": 1,
+              "field": "CSF - Particulate differential pressure",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.coolant": {
+              "cmd": "222001",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 0.1,
+              "offset": -273.0,
+              "divisor": 1,
+              "field": "Engine coolant temperature",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.fuel": {
+              "cmd": "222008",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": -2730.0,
+              "divisor": 10.0,
+              "field": "Fuel temperature",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.oil": {
+              "cmd": "222007",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": -2730.0,
+              "divisor": 10.0,
+              "field": "Oil temperature - engine",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.iat": {
+              "cmd": "22240D",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 0.1,
+              "offset": -273.0,
+              "divisor": 1,
+              "field": "Intake air temperature",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.sync": {
+              "cmd": "222014",
+              "length": 1,
+              "bit": 7,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Camshaft/crankshaft synchronization state"
+            },
+            "ecm.ckp": {
+              "cmd": "222016",
+              "length": 1,
+              "bit": 7,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Crankshaft synchronization state"
+            },
+            "ecm.egr": {
+              "cmd": "222407",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 0.0488,
+              "offset": 0,
+              "divisor": 1,
+              "field": "EGR valve position",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.egr_target": {
+              "cmd": "222408",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": -32768.0,
+              "divisor": 100.0,
+              "field": "EGR valve position setpoint",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.throttle": {
+              "cmd": "222404",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 0.0488,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Inlet throttle relative position",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.throttle_target": {
+              "cmd": "222405",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": -32767.0,
+              "divisor": 20.491,
+              "field": "Inlet throttle position setpoint",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.pedal": {
+              "cmd": "22202E",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 800.0,
+              "field": "Accelerator pedal position",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.alternator": {
+              "cmd": "222099",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.3921568,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Alternator load",
+              "invalid": [
+                255
+              ]
+            },
+            "ecm.pedal1": {
+              "cmd": "22200B",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Accelerator pedal voltage - track 1",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.pedal2": {
+              "cmd": "22200C",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Accelerator pedal voltage - track 2",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.voltage": {
+              "cmd": "222005",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 100.0,
+              "field": "Battery voltage",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.speed": {
+              "cmd": "222003",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 100.0,
+              "field": "Vehicle speed",
+              "invalid": [
+                65535
+              ]
+            },
+            "ecm.brake": {
+              "cmd": "22200F",
+              "length": 1,
+              "bit": 4,
+              "bits": 4,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Brake pedal - switches consolidation state",
+              "invalid": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          },
+          "dtcs": {
+            "P0100": "ecm.maf",
+            "P0101": "ecm.maf",
+            "P0105": "ecm.map",
+            "P0106": "ecm.map",
+            "P0110": "ecm.iat",
+            "P0115": "ecm.coolant",
+            "P0180": "ecm.fuel",
+            "P0190": "ecm.rail",
+            "P0195": "ecm.oil",
+            "P0225": "ecm.pedal",
+            "P0226": "ecm.pedal",
+            "P0335": "ecm.ckp",
+            "P0340": "ecm.sync",
+            "P0560": "ecm.voltage",
+            "P1453": "ecm.dpf",
+            "P2452": "ecm.dpf",
+            "P0544": "ecm.egt1",
+            "P0409": "ecm.egr",
+            "P0087": "ecm.rail",
+            "P0088": "ecm.rail"
+          },
+          "snapshot": true,
+          "mask": "AF"
+        }
+      ]
+    },
+    "abs": {
+      "label": "Πέδηση και ευστάθεια · ABS / ESP",
+      "tx": "740",
+      "rx": "760",
+      "variants": [
+        {
+          "name": "ESP - L38 EV Version 1.1",
+          "ids": [
+            "4:368:0060:1024"
+          ],
+          "signals": {
+            "abs.fl": {
+              "cmd": "220200",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "FL WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.fr": {
+              "cmd": "220201",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "FR WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.rl": {
+              "cmd": "220202",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "RL WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.rr": {
+              "cmd": "220203",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "RR WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.steer": {
+              "cmd": "220100",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 0.1,
+              "offset": -3276.7,
+              "divisor": 1,
+              "field": "Angle volant (Min-720/Max720)",
+              "invalid": [
+                65535
+              ]
+            },
+            "abs.yaw": {
+              "cmd": "22020C",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.6,
+              "offset": -76.2,
+              "divisor": 1,
+              "field": "Vitesse de lacet",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.lateral": {
+              "cmd": "22020B",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.015,
+              "offset": -1.905,
+              "divisor": 1,
+              "field": "Lateral acceleration",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.brake_request": {
+              "cmd": "220210",
+              "length": 1,
+              "bit": 7,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Brake light activation request"
+            },
+            "abs.voltage": {
+              "cmd": "22012F",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.071,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Battery voltage",
+              "invalid": [
+                255
+              ]
+            }
+          },
+          "dtcs": {
+            "C0031": "abs.fl",
+            "C0034": "abs.fr",
+            "C0037": "abs.rl",
+            "C003A": "abs.rr"
+          },
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "ESP - HSA - X95 1.0",
+          "ids": [
+            "4:368:5160:2004",
+            "4:368:5160:2005",
+            "4:368:5260:2005",
+            "4:368:5260:2006",
+            "4:368:5260:2011",
+            "4:368:5260:2012"
+          ],
+          "signals": {
+            "abs.fl": {
+              "cmd": "220200",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "FL WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.fr": {
+              "cmd": "220201",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "FR WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.rl": {
+              "cmd": "220202",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "RL WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.rr": {
+              "cmd": "220203",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "RR WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.steer": {
+              "cmd": "220100",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 0.1,
+              "offset": -3276.7,
+              "divisor": 1,
+              "field": "Angle volant (Min-720/Max720)",
+              "invalid": [
+                65535
+              ]
+            },
+            "abs.yaw": {
+              "cmd": "22020C",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.6,
+              "offset": -76.2,
+              "divisor": 1,
+              "field": "Vitesse de lacet",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.lateral": {
+              "cmd": "22020B",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.015,
+              "offset": -1.905,
+              "divisor": 1,
+              "field": "Lateral acceleration",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.brake_request": {
+              "cmd": "220210",
+              "length": 1,
+              "bit": 7,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Brake light activation request"
+            },
+            "abs.voltage": {
+              "cmd": "22012F",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.071,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Battery voltage",
+              "invalid": [
+                255
+              ]
+            }
+          },
+          "dtcs": {
+            "C0031": "abs.fl",
+            "C0034": "abs.fr",
+            "C0037": "abs.rl",
+            "C003A": "abs.rr"
+          },
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "ESP - X95 Version 2.3",
+          "ids": [
+            "4:368:5360:3012",
+            "4:368:5360:3013",
+            "4:368:5360:3018",
+            "4:368:5360:3019",
+            "4:368:6160:4002",
+            "4:368:6160:4003",
+            "4:368:6160:4015",
+            "4:368:6160:4016"
+          ],
+          "signals": {
+            "abs.fl": {
+              "cmd": "220200",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "FL WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.fr": {
+              "cmd": "220201",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "FR WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.rl": {
+              "cmd": "220202",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "RL WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.rr": {
+              "cmd": "220203",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "RR WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.steer": {
+              "cmd": "220100",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 0.1,
+              "offset": -3276.7,
+              "divisor": 1,
+              "field": "Angle volant (Min-720/Max720)",
+              "invalid": [
+                65535
+              ]
+            },
+            "abs.yaw": {
+              "cmd": "22020C",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.6,
+              "offset": -76.2,
+              "divisor": 1,
+              "field": "Vitesse de lacet",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.lateral": {
+              "cmd": "22020B",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.015,
+              "offset": -1.905,
+              "divisor": 1,
+              "field": "Lateral acceleration",
+              "signed": true
+            },
+            "abs.brake_request": {
+              "cmd": "220210",
+              "length": 1,
+              "bit": 7,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Brake light activation request"
+            },
+            "abs.voltage": {
+              "cmd": "22012F",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.071,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Battery voltage",
+              "invalid": [
+                255
+              ]
+            }
+          },
+          "dtcs": {
+            "C0031": "abs.fl",
+            "C0034": "abs.fr",
+            "C0037": "abs.rl",
+            "C003A": "abs.rr"
+          },
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "ESP - X95 Version 3.6",
+          "ids": [
+            "4:368:7160:2012",
+            "4:368:7160:2013",
+            "4:368:7160:3009",
+            "4:368:7160:5020",
+            "4:368:7160:5021",
+            "4:368:7260:3009",
+            "4:368:7260:3010",
+            "4:368:7260:6005",
+            "4:368:7260:6006",
+            "4:368:7360:4010",
+            "4:368:7360:4011",
+            "4:368:8160:5012",
+            "4:368:8160:5013",
+            "4:368:8160:7010",
+            "4:368:8160:7012"
+          ],
+          "signals": {
+            "abs.fl": {
+              "cmd": "220200",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "FL WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.fr": {
+              "cmd": "220201",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "FR WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.rl": {
+              "cmd": "220202",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "RL WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.rr": {
+              "cmd": "220203",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "RR WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.steer": {
+              "cmd": "220100",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 0.1,
+              "offset": -3276.7,
+              "divisor": 1,
+              "field": "Angle volant",
+              "invalid": [
+                65535
+              ]
+            },
+            "abs.yaw": {
+              "cmd": "22020C",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.6,
+              "offset": -76.2,
+              "divisor": 1,
+              "field": "Vitesse de lacet",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.lateral": {
+              "cmd": "22020B",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.015,
+              "offset": -1.905,
+              "divisor": 1,
+              "field": "Lateral acceleration",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.brake_request": {
+              "cmd": "220210",
+              "length": 1,
+              "bit": 7,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Brake light activation request"
+            },
+            "abs.voltage": {
+              "cmd": "22012F",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.071,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Battery voltage",
+              "invalid": [
+                255
+              ]
+            }
+          },
+          "dtcs": {
+            "C0031": "abs.fl",
+            "C0034": "abs.fr",
+            "C0037": "abs.rl",
+            "C003A": "abs.rr"
+          },
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "ESP - HSA - X95 8.1",
+          "ids": [
+            "5:368:7160:2018",
+            "5:368:7160:4020",
+            "5:368:7160:4021",
+            "5:368:8160:3017",
+            "5:368:8260:6032",
+            "6:368:7260:2035"
+          ],
+          "signals": {
+            "abs.fl": {
+              "cmd": "220200",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "FL WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.fr": {
+              "cmd": "220201",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "FR WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.rl": {
+              "cmd": "220202",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "RL WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.rr": {
+              "cmd": "220203",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "RR WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.steer": {
+              "cmd": "220100",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 0.1,
+              "offset": -3276.7,
+              "divisor": 1,
+              "field": "Angle volant (Min-720/Max720)",
+              "invalid": [
+                65535
+              ]
+            },
+            "abs.yaw": {
+              "cmd": "22020C",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.6,
+              "offset": -76.2,
+              "divisor": 1,
+              "field": "Vitesse de lacet",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.lateral": {
+              "cmd": "22020B",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.015,
+              "offset": -1.905,
+              "divisor": 1,
+              "field": "Lateral acceleration",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.brake_request": {
+              "cmd": "220210",
+              "length": 1,
+              "bit": 7,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Brake light activation request"
+            },
+            "abs.voltage": {
+              "cmd": "22012F",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.071,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Battery voltage",
+              "invalid": [
+                255
+              ]
+            }
+          },
+          "dtcs": {
+            "C0031": "abs.fl",
+            "C0034": "abs.fr",
+            "C0037": "abs.rl",
+            "C003A": "abs.rr"
+          },
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "ESC - HSA - L38 EV Version 1.0",
+          "ids": [
+            "5:368:7260:3010",
+            "5:368:7260:3014",
+            "5:368:7260:3024"
+          ],
+          "signals": {
+            "abs.fl": {
+              "cmd": "220200",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "FL WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.fr": {
+              "cmd": "220201",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "FR WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.rl": {
+              "cmd": "220202",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "RL WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.rr": {
+              "cmd": "220203",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "RR WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.steer": {
+              "cmd": "220100",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 0.1,
+              "offset": -3276.7,
+              "divisor": 1,
+              "field": "Angle volant (Min-720/Max720)",
+              "invalid": [
+                65535
+              ]
+            },
+            "abs.yaw": {
+              "cmd": "22020C",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.6,
+              "offset": -76.2,
+              "divisor": 1,
+              "field": "Vitesse de lacet",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.lateral": {
+              "cmd": "22020B",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.015,
+              "offset": -1.905,
+              "divisor": 1,
+              "field": "Lateral acceleration",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.brake_request": {
+              "cmd": "220210",
+              "length": 1,
+              "bit": 7,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Brake light activation request"
+            },
+            "abs.voltage": {
+              "cmd": "22012F",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.071,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Battery voltage",
+              "invalid": [
+                255
+              ]
+            }
+          },
+          "dtcs": {
+            "C0031": "abs.fl",
+            "C0034": "abs.fr",
+            "C0037": "abs.rl",
+            "C003A": "abs.rr"
+          },
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "VSU L38",
+          "ids": [
+            "68:AH6:0100:0000",
+            "68:AH6:0103:0000",
+            "68:AH6:0105:0000"
+          ],
+          "signals": {},
+          "dtcs": {},
+          "snapshot": false
+        },
+        {
+          "name": "ABS - X95 Version 2.3",
+          "ids": [
+            "8:368:5360:3006",
+            "8:368:5360:3007",
+            "8:368:5360:3010",
+            "8:368:5360:3012",
+            "8:368:6160:4008",
+            "8:368:6160:4009",
+            "8:368:6160:4010",
+            "8:368:6160:4011"
+          ],
+          "signals": {
+            "abs.fl": {
+              "cmd": "220200",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "FL WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.fr": {
+              "cmd": "220201",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "FR WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.rl": {
+              "cmd": "220202",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "RL WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.rr": {
+              "cmd": "220203",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "RR WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.voltage": {
+              "cmd": "22012F",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.071,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Battery voltage",
+              "invalid": [
+                255
+              ]
+            }
+          },
+          "dtcs": {
+            "C0031": "abs.fl",
+            "C0034": "abs.fr",
+            "C0037": "abs.rl",
+            "C003A": "abs.rr"
+          },
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "ABS - X95 Version 3.5",
+          "ids": [
+            "8:368:7160:8012",
+            "8:368:7160:8013",
+            "8:368:7260:9004",
+            "8:368:7260:9005",
+            "8:368:7361:2002",
+            "8:368:7361:2003",
+            "8:368:8161:0013",
+            "8:368:8161:0014",
+            "8:368:8261:2008"
+          ],
+          "signals": {
+            "abs.fl": {
+              "cmd": "220200",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "FL WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.fr": {
+              "cmd": "220201",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "FR WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.rl": {
+              "cmd": "220202",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "RL WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.rr": {
+              "cmd": "220203",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "RR WSS",
+              "invalid": [
+                255
+              ]
+            },
+            "abs.voltage": {
+              "cmd": "22012F",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.071,
+              "offset": 0,
+              "divisor": 1,
+              "field": "Battery voltage",
+              "invalid": [
+                255
+              ]
+            }
+          },
+          "dtcs": {
+            "C0031": "abs.fl",
+            "C0034": "abs.fr",
+            "C0037": "abs.rl",
+            "C003A": "abs.rr"
+          },
+          "snapshot": true,
+          "mask": "FF"
+        }
+      ]
+    },
+    "uch": {
+      "label": "Καμπίνα · UCH / BCM",
+      "tx": "745",
+      "rx": "765",
+      "variants": [
+        {
+          "name": "BCM95_SWA10_VA10_0",
+          "ids": [
+            "4:001:140E:0A00",
+            "4:001:140E:0A10"
+          ],
+          "signals": {
+            "uch.voltage": {
+              "cmd": "228000",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 78.0,
+              "offset": 0,
+              "divisor": 1000.0,
+              "field": "Tension batterie vue localement",
+              "invalid": [
+                255
+              ]
+            },
+            "uch.ambient": {
+              "cmd": "228002",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": -40.0,
+              "divisor": 1,
+              "field": "Température extérieure lue sur le CAN",
+              "invalid": [
+                255
+              ]
+            },
+            "uch.door_fl": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 0,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_DR_DOOR_SW"
+            },
+            "uch.lock_fl": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 33,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "DRIVER_DOOR_LOCKED_S"
+            },
+            "uch.door_fr": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 1,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_ASS_DOOR_SW"
+            },
+            "uch.lock_fr": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 29,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "ASSIST_DOOR_LOCKED_S"
+            },
+            "uch.door_rl": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 2,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_RL_DOOR_SW"
+            },
+            "uch.lock_rl": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 36,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "REAR_LEFT_DOOR_LOCKED_S"
+            },
+            "uch.door_rr": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 3,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_RR_DOOR_SW"
+            },
+            "uch.lock_rr": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 38,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "REAR_RIGHT_DOOR_LOCKED_S"
+            },
+            "uch.sleep": {
+              "cmd": "210E",
+              "length": 5,
+              "bit": 5,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "SUPERSLEEP_ACTIVATED_S"
+            },
+            "uch.interior": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 10,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_DOORLOCK_SW"
+            }
+          },
+          "dtcs": {},
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "BCM95_SWB10_VB10_4",
+          "ids": [
+            "4:001:140E:0B10"
+          ],
+          "signals": {
+            "uch.voltage": {
+              "cmd": "228000",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 78.0,
+              "offset": 0,
+              "divisor": 1000.0,
+              "field": "Tension batterie vue localement",
+              "invalid": [
+                255
+              ]
+            },
+            "uch.ambient": {
+              "cmd": "228002",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": -40.0,
+              "divisor": 1,
+              "field": "Température extérieure lue sur le CAN",
+              "invalid": [
+                255
+              ]
+            },
+            "uch.door_fl": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 0,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_DR_DOOR_SW"
+            },
+            "uch.lock_fl": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 33,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "DRIVER_DOOR_LOCKED_S"
+            },
+            "uch.door_fr": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 1,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_ASS_DOOR_SW"
+            },
+            "uch.lock_fr": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 29,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "ASSIST_DOOR_LOCKED_S"
+            },
+            "uch.door_rl": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 2,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_RL_DOOR_SW"
+            },
+            "uch.lock_rl": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 36,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "REAR_LEFT_DOOR_LOCKED_S"
+            },
+            "uch.door_rr": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 3,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_RR_DOOR_SW"
+            },
+            "uch.lock_rr": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 38,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "REAR_RIGHT_DOOR_LOCKED_S"
+            },
+            "uch.sleep": {
+              "cmd": "210E",
+              "length": 5,
+              "bit": 5,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "SUPERSLEEP_ACTIVATED_S"
+            },
+            "uch.interior": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 10,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_DOORLOCK_SW"
+            }
+          },
+          "dtcs": {},
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "BCM95_SW10_V10_6",
+          "ids": [
+            "4:001:140E:1000"
+          ],
+          "signals": {
+            "uch.voltage": {
+              "cmd": "228000",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 78.0,
+              "offset": 0,
+              "divisor": 1000.0,
+              "field": "Tension batterie vue localement",
+              "invalid": [
+                255
+              ]
+            },
+            "uch.ambient": {
+              "cmd": "228002",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": -40.0,
+              "divisor": 1,
+              "field": "Température extérieure lue sur le CAN",
+              "invalid": [
+                255
+              ]
+            },
+            "uch.door_fl": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 0,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_DR_DOOR_SW"
+            },
+            "uch.lock_fl": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 33,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "DRIVER_DOOR_LOCKED_S"
+            },
+            "uch.door_fr": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 1,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_ASS_DOOR_SW"
+            },
+            "uch.lock_fr": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 29,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "ASSIST_DOOR_LOCKED_S"
+            },
+            "uch.door_rl": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 2,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_RL_DOOR_SW"
+            },
+            "uch.lock_rl": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 36,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "REAR_LEFT_DOOR_LOCKED_S"
+            },
+            "uch.door_rr": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 3,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_RR_DOOR_SW"
+            },
+            "uch.lock_rr": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 38,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "REAR_RIGHT_DOOR_LOCKED_S"
+            },
+            "uch.wake": {
+              "cmd": "212B",
+              "length": 10,
+              "bit": 72,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_EXT_WAKE_UP"
+            },
+            "uch.sleep": {
+              "cmd": "210E",
+              "length": 5,
+              "bit": 5,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "SUPERSLEEP_ACTIVATED_S"
+            },
+            "uch.interior": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 10,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_DOORLOCK_SW"
+            }
+          },
+          "dtcs": {},
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "BCM95_SW12_V13",
+          "ids": [
+            "4:001:140E:1200"
+          ],
+          "signals": {
+            "uch.voltage": {
+              "cmd": "228000",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 78.0,
+              "offset": 0,
+              "divisor": 1000.0,
+              "field": "Tension batterie vue localement",
+              "invalid": [
+                255
+              ]
+            },
+            "uch.ambient": {
+              "cmd": "228002",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": -40.0,
+              "divisor": 1,
+              "field": "Température extérieure lue sur le CAN",
+              "invalid": [
+                255
+              ]
+            },
+            "uch.door_fl": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 0,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_DR_DOOR_SW"
+            },
+            "uch.lock_fl": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 33,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "DRIVER_DOOR_LOCKED_S"
+            },
+            "uch.door_fr": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 1,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_ASS_DOOR_SW"
+            },
+            "uch.lock_fr": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 29,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "ASSIST_DOOR_LOCKED_S"
+            },
+            "uch.door_rl": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 2,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_RL_DOOR_SW"
+            },
+            "uch.lock_rl": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 36,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "REAR_LEFT_DOOR_LOCKED_S"
+            },
+            "uch.door_rr": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 3,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_RR_DOOR_SW"
+            },
+            "uch.lock_rr": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 38,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "REAR_RIGHT_DOOR_LOCKED_S"
+            },
+            "uch.wake": {
+              "cmd": "212B",
+              "length": 12,
+              "bit": 72,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_EXT_WAKE_UP"
+            },
+            "uch.sleep": {
+              "cmd": "210E",
+              "length": 5,
+              "bit": 5,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "SUPERSLEEP_ACTIVATED_S"
+            },
+            "uch.interior": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 10,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_DOORLOCK_SW"
+            }
+          },
+          "dtcs": {},
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "BCM95_SW14_V14_2",
+          "ids": [
+            "4:001:140E:1400"
+          ],
+          "signals": {
+            "uch.voltage": {
+              "cmd": "228000",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 78.0,
+              "offset": 0,
+              "divisor": 1000.0,
+              "field": "Tension batterie vue localement",
+              "invalid": [
+                255
+              ]
+            },
+            "uch.ambient": {
+              "cmd": "228002",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": -40.0,
+              "divisor": 1,
+              "field": "Température extérieure lue sur le CAN",
+              "invalid": [
+                255
+              ]
+            },
+            "uch.door_fl": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 0,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_DR_DOOR_SW"
+            },
+            "uch.lock_fl": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 33,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "DRIVER_DOOR_LOCKED_S"
+            },
+            "uch.door_fr": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 1,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_ASS_DOOR_SW"
+            },
+            "uch.lock_fr": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 29,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "ASSIST_DOOR_LOCKED_S"
+            },
+            "uch.door_rl": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 2,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_RL_DOOR_SW"
+            },
+            "uch.lock_rl": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 36,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "REAR_LEFT_DOOR_LOCKED_S"
+            },
+            "uch.door_rr": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 3,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_RR_DOOR_SW"
+            },
+            "uch.lock_rr": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 38,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "REAR_RIGHT_DOOR_LOCKED_S"
+            },
+            "uch.wake": {
+              "cmd": "212B",
+              "length": 12,
+              "bit": 72,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_EXT_WAKE_UP"
+            },
+            "uch.sleep": {
+              "cmd": "210E",
+              "length": 5,
+              "bit": 5,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "SUPERSLEEP_ACTIVATED_S"
+            },
+            "uch.interior": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 10,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_DOORLOCK_SW"
+            }
+          },
+          "dtcs": {},
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "BCM95_SW16_V16_1",
+          "ids": [
+            "4:001:140E:1600"
+          ],
+          "signals": {
+            "uch.voltage": {
+              "cmd": "228000",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 78.0,
+              "offset": 0,
+              "divisor": 1000.0,
+              "field": "Tension batterie vue localement",
+              "invalid": [
+                255
+              ]
+            },
+            "uch.ambient": {
+              "cmd": "228002",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": -40.0,
+              "divisor": 1,
+              "field": "Température extérieure lue sur le CAN",
+              "invalid": [
+                255
+              ]
+            },
+            "uch.door_fl": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 0,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_DR_DOOR_SW"
+            },
+            "uch.lock_fl": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 33,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "DRIVER_DOOR_LOCKED_S"
+            },
+            "uch.door_fr": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 1,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_ASS_DOOR_SW"
+            },
+            "uch.lock_fr": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 29,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "ASSIST_DOOR_LOCKED_S"
+            },
+            "uch.door_rl": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 2,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_RL_DOOR_SW"
+            },
+            "uch.lock_rl": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 36,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "REAR_LEFT_DOOR_LOCKED_S"
+            },
+            "uch.door_rr": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 3,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_RR_DOOR_SW"
+            },
+            "uch.lock_rr": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 38,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "REAR_RIGHT_DOOR_LOCKED_S"
+            },
+            "uch.wake": {
+              "cmd": "212B",
+              "length": 12,
+              "bit": 72,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_EXT_WAKE_UP"
+            },
+            "uch.sleep": {
+              "cmd": "210E",
+              "length": 5,
+              "bit": 5,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "SUPERSLEEP_ACTIVATED_S"
+            },
+            "uch.interior": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 10,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_DOORLOCK_SW"
+            }
+          },
+          "dtcs": {},
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "BCM95_SW25_V1.1",
+          "ids": [
+            "4:001:140E:1700",
+            "4:001:140E:1710",
+            "4:001:140E:1810",
+            "4:001:140E:1900",
+            "4:001:140E:1910",
+            "4:001:140E:1920",
+            "4:001:140E:2000",
+            "4:001:140E:2010",
+            "4:001:140E:2200",
+            "4:001:140E:2300",
+            "4:001:140E:2302",
+            "4:001:140E:2400",
+            "4:001:140E:2500"
+          ],
+          "signals": {
+            "uch.voltage": {
+              "cmd": "228000",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 78.0,
+              "offset": 0,
+              "divisor": 1000.0,
+              "field": "Tension batterie vue localement",
+              "invalid": [
+                255
+              ]
+            },
+            "uch.ambient": {
+              "cmd": "228002",
+              "length": 1,
+              "bit": 0,
+              "bits": 8,
+              "scale": 1,
+              "offset": -40.0,
+              "divisor": 1,
+              "field": "Température extérieure lue sur le CAN",
+              "invalid": [
+                255
+              ]
+            },
+            "uch.door_fl": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 0,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_DR_DOOR_SW"
+            },
+            "uch.lock_fl": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 33,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "DRIVER_DOOR_LOCKED_S"
+            },
+            "uch.door_fr": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 1,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_ASS_DOOR_SW"
+            },
+            "uch.lock_fr": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 29,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "ASSIST_DOOR_LOCKED_S"
+            },
+            "uch.door_rl": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 2,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_RL_DOOR_SW"
+            },
+            "uch.lock_rl": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 36,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "REAR_LEFT_DOOR_LOCKED_S"
+            },
+            "uch.door_rr": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 3,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_RR_DOOR_SW"
+            },
+            "uch.lock_rr": {
+              "cmd": "210B",
+              "length": 14,
+              "bit": 38,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "REAR_RIGHT_DOOR_LOCKED_S"
+            },
+            "uch.wake": {
+              "cmd": "212B",
+              "length": 12,
+              "bit": 72,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_EXT_WAKE_UP"
+            },
+            "uch.sleep": {
+              "cmd": "210E",
+              "length": 5,
+              "bit": 5,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "SUPERSLEEP_ACTIVATED_S"
+            },
+            "uch.interior": {
+              "cmd": "2161",
+              "length": 24,
+              "bit": 10,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "I_DOORLOCK_SW"
+            }
+          },
+          "dtcs": {},
+          "snapshot": true,
+          "mask": "FF"
+        }
+      ]
+    },
+    "upc": {
+      "label": "Τροφοδοσία και φωτισμός · UPC / USM",
+      "tx": "74D",
+      "rx": "76D",
+      "variants": [
+        {
+          "name": "USM Temic JR95-J96-L38-L43 SW0832",
+          "ids": [
+            "5:AMR:0828:0200",
+            "5:AMR:0832:0100",
+            "5:AMR:0832:0200"
+          ],
+          "signals": {
+            "upc.alt_v": {
+              "cmd": "2110",
+              "length": 13,
+              "bit": 2,
+              "bits": 6,
+              "scale": 0.1,
+              "offset": 10.6,
+              "divisor": 1,
+              "field": "V_U_alt"
+            },
+            "upc.ignition": {
+              "cmd": "2122",
+              "length": 8,
+              "bit": 58,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "IgnitionControlState"
+            },
+            "upc.lights": {
+              "cmd": "2121",
+              "length": 20,
+              "bit": 64,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "LowBeamRequest"
+            },
+            "upc.high": {
+              "cmd": "2121",
+              "length": 20,
+              "bit": 65,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "HighBeamRequest"
+            },
+            "upc.temp": {
+              "cmd": "2121",
+              "length": 20,
+              "bit": 141,
+              "bits": 8,
+              "scale": 1,
+              "offset": -40.0,
+              "divisor": 1,
+              "field": "ExternalTemp",
+              "invalid": [
+                255
+              ]
+            }
+          },
+          "dtcs": {},
+          "snapshot": false,
+          "mask": "FF"
+        },
+        {
+          "name": "USM Temic JR95-J96-L38-L43 SW0907",
+          "ids": [
+            "5:AMR:0907:0100",
+            "5:AMR:0907:0200",
+            "9:AMR:0907:0300",
+            "9:AMR:0907:0400"
+          ],
+          "signals": {
+            "upc.alt_v": {
+              "cmd": "2110",
+              "length": 13,
+              "bit": 2,
+              "bits": 6,
+              "scale": 0.1,
+              "offset": 10.6,
+              "divisor": 1,
+              "field": "V_U_alt"
+            },
+            "upc.ignition": {
+              "cmd": "2122",
+              "length": 8,
+              "bit": 58,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "IgnitionControlState"
+            },
+            "upc.lights": {
+              "cmd": "2121",
+              "length": 20,
+              "bit": 64,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "LowBeamRequest"
+            },
+            "upc.high": {
+              "cmd": "2121",
+              "length": 20,
+              "bit": 65,
+              "bits": 1,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "HighBeamRequest"
+            },
+            "upc.temp": {
+              "cmd": "2121",
+              "length": 20,
+              "bit": 141,
+              "bits": 8,
+              "scale": 1,
+              "offset": -40.0,
+              "divisor": 1,
+              "field": "ExternalTemp",
+              "invalid": [
+                255
+              ]
+            }
+          },
+          "dtcs": {},
+          "snapshot": false,
+          "mask": "FF"
+        }
+      ]
+    },
+    "bms": {
+      "label": "Παρακολούθηση μπαταρίας · BMS",
+      "via": "upc"
+    },
+    "cluster": {
+      "label": "Πίνακας οργάνων",
+      "tx": "743",
+      "rx": "763",
+      "variants": [
+        {
+          "name": "CLUSTER_B95_L38_ph2_V1.2",
+          "ids": [
+            "12:BT2:0114:3200",
+            "4:BT2:005F:0800",
+            "4:BT2:005F:0A00"
+          ],
+          "signals": {
+            "cluster.voltage": {
+              "cmd": "222006",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1000.0,
+              "field": "Tension Batterie",
+              "invalid": [
+                65535
+              ]
+            }
+          },
+          "dtcs": {},
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "CLUSTER_L38_B32_X95RSGT_V6.0",
+          "ids": [
+            "15:096:0026:0D00",
+            "15:096:0026:0E00"
+          ],
+          "signals": {
+            "cluster.voltage": {
+              "cmd": "222006",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1000.0,
+              "field": "Wire input - +Batt Power (2/24)",
+              "invalid": [
+                65535
+              ]
+            }
+          },
+          "dtcs": {},
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "CLUSTER_L38_B32_X95RSGT",
+          "ids": [
+            "16:096:0026:0B00",
+            "16:096:0026:0C00",
+            "16:DX2:0026:0101",
+            "16:DX2:0026:011E",
+            "16:DX2:0026:011F",
+            "16:DX2:0026:0200",
+            "16:DX2:0026:0214",
+            "16:DX2:0026:0301",
+            "16:DX2:0026:0403",
+            "16:DX2:0026:0404",
+            "16:DX2:0026:0500",
+            "16:DX2:0026:0600",
+            "16:DX2:0026:0602",
+            "16:DX2:0026:0820"
+          ],
+          "signals": {
+            "cluster.voltage": {
+              "cmd": "222006",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1000.0,
+              "field": "Wire input - +Batt Power (2/24)",
+              "invalid": [
+                65535
+              ]
+            }
+          },
+          "dtcs": {},
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "CLUSTER_B95_L38_ph3_V1.92",
+          "ids": [
+            "48:BT2:005F:1200"
+          ],
+          "signals": {
+            "cluster.voltage": {
+              "cmd": "222006",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1000.0,
+              "field": "Tension Batterie",
+              "invalid": [
+                65535
+              ]
+            }
+          },
+          "dtcs": {},
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "CLUSTER_L38VE_GEN2_V1.09_CHN",
+          "ids": [
+            "49:096:0026:0502"
+          ],
+          "signals": {},
+          "dtcs": {},
+          "snapshot": true,
+          "mask": "FF"
+        },
+        {
+          "name": "TdB_B32_NUMERIQUE_V1.0",
+          "ids": [
+            "8:BT2:005F:0801"
+          ],
+          "signals": {
+            "cluster.voltage": {
+              "cmd": "222006",
+              "length": 2,
+              "bit": 0,
+              "bits": 16,
+              "scale": 1,
+              "offset": 0,
+              "divisor": 1000.0,
+              "field": "Tension Batterie",
+              "invalid": [
+                65535
+              ]
+            }
+          },
+          "dtcs": {},
+          "snapshot": true,
+          "mask": "FF"
+        }
+      ]
+    },
+    "hvac": {
+      "label": "Κλιματισμός · HVAC",
+      "tx": "744",
+      "rx": "764",
+      "variants": [
+        {
+          "name": "L38_L43_J96_Clim",
+          "ids": [
+            "4:042:0000:0202",
+            "4:042:0000:0803"
+          ],
+          "signals": {
+            "hvac.cabin": {
+              "cmd": "2121",
+              "length": 16,
+              "bit": 8,
+              "bits": 8,
+              "scale": 0.4,
+              "offset": -40.0,
+              "divisor": 1,
+              "field": "D_IH_IncarTemp",
+              "invalid": [
+                255
+              ]
+            },
+            "hvac.evap": {
+              "cmd": "2121",
+              "length": 16,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.4,
+              "offset": -40.0,
+              "divisor": 1,
+              "field": "D_IH_EvapTemp",
+              "invalid": [
+                255
+              ]
+            },
+            "hvac.voltage": {
+              "cmd": "2121",
+              "length": 16,
+              "bit": 88,
+              "bits": 8,
+              "scale": 0.1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "D_ILW_VBatt",
+              "invalid": [
+                255
+              ]
+            },
+            "hvac.ambient": {
+              "cmd": "2122",
+              "length": 25,
+              "bit": 112,
+              "bits": 8,
+              "scale": 1,
+              "offset": -40.0,
+              "divisor": 1,
+              "field": "D_IH_ExternalTemp",
+              "invalid": [
+                255
+              ]
+            },
+            "hvac.sun_left": {
+              "cmd": "2121",
+              "length": 16,
+              "bit": 67,
+              "bits": 5,
+              "scale": 50.0,
+              "offset": 0,
+              "divisor": 1,
+              "field": "D_IH_LeftSolarLevel"
+            },
+            "hvac.sun_right": {
+              "cmd": "2121",
+              "length": 16,
+              "bit": 59,
+              "bits": 5,
+              "scale": 50.0,
+              "offset": 0,
+              "divisor": 1,
+              "field": "D_IH_RightSolarLevel"
+            }
+          },
+          "dtcs": {},
+          "snapshot": false,
+          "mask": "FF"
+        },
+        {
+          "name": "Clim_Derivatives_2.2",
+          "ids": [
+            "4:042:0001:A400",
+            "4:042:0004:A400",
+            "4:042:0005:A400",
+            "4:042:0008:A500",
+            "4:042:0008:A501",
+            "4:042:0009:A503",
+            "4:042:0010:A502",
+            "4:042:0011:A504",
+            "8:042:0002:4602",
+            "8:042:0003:4801",
+            "8:042:0004:4801",
+            "8:042:0005:4703",
+            "8:042:0006:4801",
+            "8:042:0007:4801"
+          ],
+          "signals": {
+            "hvac.cabin": {
+              "cmd": "2121",
+              "length": 16,
+              "bit": 8,
+              "bits": 8,
+              "scale": 0.4,
+              "offset": -40.0,
+              "divisor": 1,
+              "field": "D_IH_IncarTemp",
+              "invalid": [
+                255
+              ]
+            },
+            "hvac.evap": {
+              "cmd": "2121",
+              "length": 16,
+              "bit": 0,
+              "bits": 8,
+              "scale": 0.4,
+              "offset": -40.0,
+              "divisor": 1,
+              "field": "D_IH_EvapTemp",
+              "invalid": [
+                255
+              ]
+            },
+            "hvac.voltage": {
+              "cmd": "2121",
+              "length": 16,
+              "bit": 88,
+              "bits": 8,
+              "scale": 0.1,
+              "offset": 0,
+              "divisor": 1,
+              "field": "D_ILW_VBatt",
+              "invalid": [
+                255
+              ]
+            },
+            "hvac.ambient": {
+              "cmd": "2122",
+              "length": 25,
+              "bit": 112,
+              "bits": 8,
+              "scale": 1,
+              "offset": -40.0,
+              "divisor": 1,
+              "field": "D_IH_ExternalTemp",
+              "invalid": [
+                255
+              ]
+            },
+            "hvac.sun_left": {
+              "cmd": "2121",
+              "length": 16,
+              "bit": 67,
+              "bits": 5,
+              "scale": 50.0,
+              "offset": 0,
+              "divisor": 1,
+              "field": "D_ILN_LeftSolarLevel"
+            },
+            "hvac.sun_right": {
+              "cmd": "2121",
+              "length": 16,
+              "bit": 59,
+              "bits": 5,
+              "scale": 50.0,
+              "offset": 0,
+              "divisor": 1,
+              "field": "D_ILN_RightSolarLevel"
+            }
+          },
+          "dtcs": {},
+          "snapshot": false,
+          "mask": "FF"
+        }
+      ]
+    },
+    "srs": {
+      "label": "Αερόσακοι · SRS",
+      "tx": "752",
+      "rx": "772",
+      "variants": [],
+      "dtcs": {
+        "B0001": "srs.squib",
+        "B0002": "srs.squib",
+        "B0010": "srs.squib",
+        "B0011": "srs.squib",
+        "B0020": "srs.squib",
+        "B0021": "srs.squib",
+        "B0028": "srs.squib",
+        "B0029": "srs.squib",
+        "B0030": "srs.squib",
+        "B0038": "srs.squib",
+        "U3003": "srs.supply",
+        "B107F": "srs.crash"
+      }
+    }
+  },
+  "trends": [
+    {
+      "label": "Πεντάλ και πεταλούδα",
+      "keys": [
+        "ecm.pedal",
+        "ecm.throttle"
+      ],
+      "modes": [
+        "ROAD_LOAD"
+      ],
+      "max_skew_ms": 300,
+      "min_pairs": 4
+    },
+    {
+      "label": "Δύο σήματα πεντάλ",
+      "keys": [
+        "ecm.pedal1",
+        "ecm.pedal2"
+      ],
+      "modes": [
+        "ROAD_LOAD"
+      ],
+      "max_skew_ms": 300,
+      "min_pairs": 4
+    }
+  ]
+}
