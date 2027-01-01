@@ -1,0 +1,49 @@
+name: Dci Doctor 2.8.1 beta
+on:
+  push:
+    branches: [publish-v2.8.1-beta]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'DciDoctor/dci-doctor' && github.ref == 'refs/heads/publish-v2.8.1-beta'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate signed Android package, publish and check download
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          apk='Dci-Doctor-v2.8.1.apk'
+          target='ce6a60c369526449de349462cd42de3ffaff4df0'
+          tag='v2.8.1-beta'
+          sha='cb7fafbfc7dced0de5ba03f4ee06e3fdcec88eab795d4f594b7dd318befb36ed'
+          source_commit='c73b60787667fbc074705c9b98cd6ef3231ed75a'
+          test "$(gh api "repos/$GH_REPO/git/commits/$source_commit" --jq .tree.sha)" = "$target"
+          git init -q fragments
+          git -C fragments fetch --quiet --depth=1 "https://github.com/$GH_REPO.git" "$GITHUB_SHA"
+          for n in 00 01 02 03 04; do
+            git -C fragments show "$GITHUB_SHA:package/part-$n" >> "$apk"
+          done
+          test "$(stat -c %s "$apk")" = 37385154
+          echo "$sha  $apk" > SHA256SUMS
+          sha256sum --check SHA256SUMS
+          cat > notes.md <<'END_NOTES'
+          **Dci Doctor 2.8.1 beta · Android 8+ · dcidoctor**
+
+          [Λήψη για Android / Download APK](https://github.com/DciDoctor/dci-doctor/releases/download/v2.8.1-beta/Dci-Doctor-v2.8.1.apk)
+
+          Ζωντανές μετρήσεις και γραφήματα σε συμβατά οχήματα dCi με ELM327 μέσω Bluetooth Classic, Wi-Fi ή BLE. Η κάλυψη διαφέρει ανά όχημα και μονάδα. Η 2.8.1 εμφανίζει δημιουργό dcidoctor και διατηρεί την υπογραφή CHRISKAK83 της 2.8.0. Οι δοκιμές έγιναν σε προσομοίωση.
+
+          Greek and English live sensor readings for compatible dCi vehicles. Read-only beta with a simulated vehicle demo. The developer name changed to dcidoctor. The Android package and signing certificate are unchanged. This APK does not grant Android Auto installation through Google Play.
+          END_NOTES
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" "$apk" SHA256SUMS --target "$source_commit" --prerelease --title 'Dci Doctor 2.8.1 beta · dcidoctor' --notes-file notes.md
+          fi
+          gh release view "$tag" --json url,assets --jq '{url: .url, assets: [.assets[] | {name, size, digest}]}'
+          curl --retry 4 --retry-all-errors --fail --silent --show-error --location "https://github.com/$GH_REPO/releases/download/$tag/$apk" -o android-download.apk
+          cmp "$apk" android-download.apk
+          sha256sum android-download.apk
