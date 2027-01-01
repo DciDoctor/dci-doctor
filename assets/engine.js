@@ -33,6 +33,7 @@ function sample(c){
   if(demo&&c==='010B')val+=2*Math.sin(performance.now()/1250);
   if(demo&&c==='222005')val+=.12*Math.sin(performance.now()/1800);
   if(['010C','0110','0123','0142','222542','222801','222401','222407','222442'].includes(c)||c.startsWith('22FD3'))val*=1+.04*Math.sin(++sampleStep*2+i);
+  if(demo&&typeof trip!=='undefined')val=trip.demoValue(c,val);
   const {n,m,b}=sensors[c];data=(c.startsWith('01')?'41':'62')+c.slice(2)+Math.round((val-b)/m).toString(16).padStart(n*2,'0');
  }
  if(demo&&[3,4].includes(panel)&&playing&&typeof meterSamples==='function'&&/^(21|22)/.test(c))data=meterSamples(c)||data;
@@ -117,6 +118,7 @@ function scoped(raw){
  return lines.join('\r');
 }
 function clearMeasurements(){
+ trip.end();
  ecuLive.reset();
  cluster.clear();
  sensorAudit.reset();
@@ -216,6 +218,7 @@ function openReadSession(identity){
 let panel=0,values={},graph={},liveCycle=0;
 let liveRequested=false,liveWorker=false,linkSuspended=false,resumeGauges=false;
 function pause(){
+ trip.pause();
  if(!linkSuspended)carProjection.clear();
  ecuLive.pause();
  cluster.clear();
@@ -288,11 +291,12 @@ async function readGauges(g,tag){
  while(current()){
   let ok=0;
   const list=measureGroups(),missing=new Set();
-  for(const [cmd,ids] of cluster.requests(list)){
+  for(const [cmd,ids] of trip.requests(list)){
    if(!current())return;
    const at=performance.now(),raw=await send(cmd,g);
    if(!current())return;
    const a=ecuLive.response(raw,cmd,at);
+   trip.fromEngine(cmd,a,at);
    if(cluster.receiveValue(cmd,a,at))ok++;
    for(const id of ids){
     const n=ecuLive.sample('card',id,meterNumber(id,a),cmd,at);

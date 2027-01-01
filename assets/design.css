@@ -451,3 +451,46 @@ button[role=switch]:focus-visible{outline:2px solid var(--green);outline-offset:
 .langFlags button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 .langFlags svg{width:28px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #98a7b84a;overflow:hidden}
 @media(max-width:375px){#head .langFlags{gap:2px}#head .langFlags button{width:38px}#head:has(.langFlags){gap:3px}#head:has(.langFlags) #linkPanel{gap:5px}.languageSetting{gap:8px}}
+
+/* Trip computer, aligned with the existing gauge palette. */
+.tripLaunch{display:flex;align-items:center;width:100%;margin:12px 0 0;padding:10px 12px;gap:10px;border:1px solid var(--line);border-radius:14px;min-height:52px;color:var(--ink);background:linear-gradient(110deg,var(--dim),var(--surface) 85%);text-align:left}
+.tripLaunch .i:first-child{color:var(--green);height:24px;width:24px}
+.tripLaunch .i:last-child{width:17px;color:var(--soft)}
+.tripLaunch b{font-size:clamp(13px,3.8vw,16px);flex:1}
+#tripMini{color:var(--green);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.tripView{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;line-height:1.35;font-variant-numeric:tabular-nums}
+.tripView small{color:var(--soft);line-height:1.5;font-size:13px}
+.tripView .tripDemo{color:var(--amber);font-weight:700;margin-bottom:-4px}
+.tripToolbar{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr) 46px;gap:7px;align-items:stretch}
+.tripToolbar button{background:var(--surface);color:var(--ink);min-height:46px;display:flex;align-items:center;justify-content:center;white-space:normal;line-height:1.2;font-size:clamp(12px,3.6vw,15px);border:1px solid var(--line);border-radius:13px;padding:5px}
+.tripToolbar [aria-pressed=true]{background:var(--green);color:var(--buttonText)}
+#tripSettings{color:var(--green)}
+#tripSettings .i{width:25px;height:25px}
+.tripRange{padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(130deg,var(--banner) 12%,var(--glow) 170%);color:white;display:grid;gap:8px;overflow:hidden}
+.tripRange .i{color:var(--mint)}
+.tripRange .spread{font-size:14px;gap:10px;flex-wrap:wrap}
+.tripRange small{color:#d3dfe9;font-size:12px}
+.tripUnits{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;line-height:1.1;margin-bottom:4px;color:#dce7f1;font-size:15px}
+.tripUnits strong{font-size:clamp(34px,10vw,46px);letter-spacing:-.04em;color:var(--mint)}
+.tripUnits b{font-size:clamp(21px,6.6vw,32px);color:white}
+.tripUnits span{padding:0 3px;opacity:.7}
+.tripTrack{background:#ffffff28;border-radius:4px;overflow:hidden;height:9px}
+.tripTrack.unknown{background:repeating-linear-gradient(110deg,#ffffff33,#ffffff33 6px,transparent 6px,transparent 9px)}
+#tripFill{width:0;height:100%;background:var(--mint);border-radius:4px;transition:width .25s ease}
+#tripSetup{background:#ffffff14;border:1px solid #ffffff44;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:12px;min-height:44px;color:white;font-size:14px}
+.tripGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tripCell{padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:15px;font-size:12px;color:var(--soft);overflow-wrap:anywhere}
+.tripCell small{display:block;font-weight:600;line-height:1.25;margin-bottom:7px}
+.tripCell b{display:inline-block;font-size:clamp(21px,6.2vw,29px);color:var(--ink);letter-spacing:-.025em;max-width:100%}
+.tripCell:nth-child(-n+2){border-color:var(--green)}
+.tripCell span{display:inline-block}
+.tripRows{padding:5px 13px}
+.tripRows .kv{align-items:center;padding:10px 0;font-size:14px}
+.tripRows .kv b{white-space:nowrap}
+.tripFormFields{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:15px}
+.tripLabel{display:block;color:var(--ink);font-weight:600;font-size:14px}
+.tripLabel small{float:right;padding-left:4px}
+.tripLabel input{margin-top:5px;font-weight:500;min-height:45px}
+#tripError{color:var(--amber);font-size:14px}
+@media(min-width:525px){.tripFormFields{grid-template-columns:repeat(2,minmax(0,1fr))}.tripGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:365px){.tripLaunch{padding:8px;gap:6px}#tripMini{font-size:11px}.tripCell{padding:10px}.tripCell small{font-size:12px}.tripToolbar{gap:4px}.tripRange{padding:12px}.tripRows .kv{font-size:12px}}

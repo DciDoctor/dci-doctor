@@ -1,10 +1,14 @@
 # Dci Doctor
 
-**Έκδοση Android 2.8.2 beta · Δημιουργός [dcidoctor](https://github.com/DciDoctor)**
+**Έκδοση Android 2.8.3 beta · Δημιουργός [dcidoctor](https://github.com/DciDoctor)**
 
-[Λήψη για Android / Download APK](https://github.com/DciDoctor/dci-doctor/releases/download/v2.8.2-beta/Dci-Doctor-v2.8.2.apk) · [SHA-256](docs/SHA256SUMS)
+[Λήψη για Android / Download APK](https://github.com/DciDoctor/dci-doctor/releases/download/v2.8.3-beta/Dci-Doctor-v2.8.3.apk) · [SHA-256](docs/SHA256SUMS)
 
-Η αναζήτηση περιλαμβάνει 20 καταχωρίσεις μοντέλων και γενεών για **R9M 1.6 dCi** και 28 για **F9Q 1.9 dCi**. Γράψε τον κωδικό του κινητήρα στην αναζήτηση μοντέλου. Για αναβάθμιση από την 2.8.1 άνοιξε το APK και επίλεξε «Ενημέρωση».
+**Νέο στην 2.8.3 beta** · Μετρήσεις → Υπολογιστής ταξιδιού. Στο γρανάζι δήλωσε τη χωρητικότητα του ρεζερβουάρ, το απόθεμα, την τιμή πετρελαίου και προαιρετικά τη συνήθη κατανάλωση. Η αυτονομία σε km και μίλια αποτελεί εκτίμηση. Η εφαρμογή παραμένει μόνο για ανάγνωση.
+
+**New in 2.8.3 beta** · Open Measurements → Trip computer. The gear opens tank capacity, reserve, diesel price and typical consumption settings. Distance, fuel consumption, time, cost and estimated range depend on available engine data.
+
+Η αναζήτηση περιλαμβάνει 20 καταχωρίσεις μοντέλων και γενεών για **R9M 1.6 dCi** και 28 για **F9Q 1.9 dCi**. Γράψε τον κωδικό του κινητήρα στην αναζήτηση μοντέλου. Για αναβάθμιση από την 2.8.2 άνοιξε το APK και επίλεξε «Ενημέρωση».
 
 **New in 2.8.2 beta.** Search for R9M or F9Q to find candidate vehicles. The app reads available signals from matched ECUs. Model names alone do not enable proprietary requests. Vehicles without a matched network can use supported generic OBD readings after VIN verification. Tests used simulated traffic. The iOS folder contains an Xcode project.
 
@@ -69,7 +73,7 @@ python3 data/fleet_models.py
 
 ## Εγκατάσταση σε Android
 
-- Το APK περιλαμβάνει τα δεδομένα αισθητήρων. Η έκδοση 2.8.2 beta έχει `versionCode 40`.
+- Το APK περιλαμβάνει τα δεδομένα αισθητήρων. Η έκδοση 2.8.3 beta έχει `versionCode 41`.
 - Η παλαιότερη εφαρμογή `gr.k9k.doctor.modules` διατηρεί χωριστά το δικό της ιστορικό και τις δικές της ρυθμίσεις.
 
 ## Έλεγχοι Android Auto

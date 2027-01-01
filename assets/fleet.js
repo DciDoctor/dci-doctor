@@ -60,6 +60,7 @@ const fleet=(()=>{
   '22F442':['0142',/^(?:\$01 - )?control module voltage$/,'V'],
   '22F446':['0146',/^(?:\$01 - )?ambient air temperature$/,'°C'],
   '22F42C':['012C','$01 - commanded egr','%'],
+  '22F42F':['012F','$01 - fuel level input','%'],
   '22F45E':['015E',/^\$01 - engine fuel rate(?: \(global\))?$/,'L/h'],
   '22F410':['0110',/^(?:\$01 - )?air flow rate from mass air flow sensor( \(obd\$f410\))?$/,'g/s']
  };
@@ -185,7 +186,7 @@ const fleet=(()=>{
  async function read(g,tag,run){
   const s=current(),j={stream:run,scan:reading,epoch:g},deadlines=new Map();
   const hud=['010C','010B','0133','222005','222439'];
-  const ids=[...new Set([...hud,...panels[panel].list])].filter(id=>s.defs[id]);
+  const ids=[...new Set([...hud,...trip.ids,...panels[panel].list])].filter(id=>s.defs[id]);
   const groups=new Map();
   for(const id of ids){
    const n=s.defs[id].item.n;
@@ -194,6 +195,10 @@ const fleet=(()=>{
   }
   cluster.start();playing=true;lastError='';render();
   while(run()){
+   if(!valid(s))throw Error('Χρειάζεται νέα αναγνώριση κινητήρα.');
+   // Standard OBD may only supplement the very same physical engine.
+   await trip.supplement(s,g,run);
+   if(!run())return;
    if(!valid(s))throw Error('Χρειάζεται νέα αναγνώριση κινητήρα.');
    const due=[...groups.keys()].filter(n=>(deadlines.get(n)||0)<=performance.now()).sort((a,b)=>(deadlines.get(a)||0)-(deadlines.get(b)||0)).slice(0,4);
    if(!due.length){nextSensorTurn();startVehicleRead();await sleep(70);continue}
@@ -214,6 +219,7 @@ const fleet=(()=>{
      const live=done&&ecuLive.store.get(ecuSource(s.rx),'fields/'+s.index+'/'+s.uid,item.id);
      const v=live&&item.time&&!item.error&&Number.isFinite(live.value)?Number((live.value*scale).toFixed(d)):null;
      const at=live?.at??performance.now();
+     if(trip.ids.includes(id))trip.routed(id,v,at,ecuSource(s.rx));
      if(hud.includes(id))cluster.routedValue(id,v,at);
      if(v!==null)good=true;
      if(!panels[panel].list.includes(id))continue;
@@ -224,7 +230,7 @@ const fleet=(()=>{
      graph[id]=[...(graph[id]||[]),x].slice(-28);
     }
     const fast=row.some(id=>['010C','010B','0123','222801','010D'].includes(id));
-    deadlines.set(n,performance.now()+(good?(fast?220:1500):3000));
+    deadlines.set(n,performance.now()+(good?(fast?220:row.length===1&&row[0]==='012F'&&!panels[panel].list.includes('012F')?12000:1500):3000));
    }
    ecuLive.update();
    for(const id of panels[panel].list)if(Number.isFinite(values[id]))updateGauge(id);

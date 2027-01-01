@@ -56,3 +56,5 @@ python3 -u tests/model_audit.py
 python3 -u tests/r9m_f9q.py
 python3 -u tests/language.py
 python3 -u tests/car_projection.py
+node tests/trip_core.js
+python3 -u tests/trip_ui.py

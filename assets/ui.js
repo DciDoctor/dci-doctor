@@ -2,7 +2,11 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
-const icons={...workIcons,down:'M5 9l7 7 7-7',
+const icons={...workIcons,
+ tripRoute:'M5 8a3 3 0 1 1 0-6 3 3 0 1 1 0 6ZM19 22a3 3 0 1 1 0-6 3 3 0 1 1 0 6ZM8 5h9a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h9',
+ tripPump:'M3 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M1 21h15M3 11h11m0 2h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V8l-4-4m4 6h-2l-1-2V6',
+ tripSettings:'M12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 1 1 0 7ZM10 2h4l.6 2.4 2 .9 2.2-1.1 2 3.5-1.7 1.8v2l2.4 1-.7 4-2.6.1-1.3 1.6.5 2.4-3.8 1.4-1.4-2h-2l-1.4 2-3.7-1.7.7-2.5L4.6 16l-2.4-.2-.3-4 2.3-.9.4-2.1-1.5-2 2.6-3 2 1.2 1.8-.6Z',
+ down:'M5 9l7 7 7-7',
  heat:'M14 13.5V5a3 3 0 0 0-6 0v8.5a5 5 0 1 0 6 0ZM11 9v9m-1 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0M17 5h3m-3 4h2',
  digits:'M2 5h20v14H2zM5 10l2-1v6M10 10q3-3 3 0l-3 5h3M16 9h3v6h-3M17 12h2',
  wifi:'M2 8a16 16 0 0 1 20 0M5 11.6a11.2 11.2 0 0 1 14 0M8.2 15a6.1 6.1 0 0 1 7.6 0M13 18.5a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
@@ -153,7 +157,7 @@ function help(){
  <div class="card pad"><h3>Αποθήκευση</h3><p>Το ιστορικό κρατά δείγματα με ώρα ανά όχημα. Στις «Μετρήσεις → Λοιπά», πάτησε «Καταγραφή» για να αποθηκεύσεις τις τιμές των επιλεγμένων αισθητήρων. Από το «Όχημα → Καταγραφές» μπορείς να τις εξαγάγεις σε CSV.</p></div>
  ${hint('Όσο η εφαρμογή είναι ανοιχτή και διαβάζει, η επιλογή Οθόνη ενεργή αποτρέπει την αυτόματη αναμονή. Μη χειρίζεσαι την οθόνη κατά την οδήγηση.')}
  <div class="card pad"><h3>Dci Doctor</h3><p>Δημιουργός · <b>dcidoctor</b></p></div>
- <small>Dci Doctor 2.8.2 beta · Bluetooth Classic / Wi-Fi / BLE · Ορισμοί αισθητήρων DDT4All</small></div>`);
+ <small>Dci Doctor 2.8.3 beta · Bluetooth Classic / Wi-Fi / BLE · Ορισμοί αισθητήρων DDT4All</small></div>`);
 }
 function normalize(v){return v.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()}
 function gauges(){
@@ -170,7 +174,7 @@ function gauges(){
  'Εμφανίζονται μόνο ενεργοί αισθητήρες της επιλεγμένης μονάδας. Όσο περισσότερες μετρήσεις επιλέγεις, τόσο πιο αργά ανανεώνονται.':
  (panel===3?'Οι υπόλοιπες ενδείξεις ψεκασμού είναι πειραματικές. ':'')+'Οι μη διαθέσιμοι αισθητήρες κρύβονται αυτόματα. Οι μικρές καμπύλες δείχνουν τα τελευταία 28 έγκυρα δείγματα. Το εικονίδιο επάνω δεξιά ανοίγει γράφημα έως 5 λεπτών.';
  return `<div id="measurementHeader" class="spread"><h1>Μετρήσεις</h1>${busy?'':`<span class="tag ${playing?'on':''}">${playing?'Ανάγνωση':liveRequested?'Προετοιμασία':!list.length?'Χωρίς επιλογές':lastError?'Χωρίς ανάγνωση':'Αναμονή'}</span>`}</div>
- ${cluster.row()}${turboHeat.card()}
+ ${cluster.row()}${turboHeat.card()}${trip.button()}
  <div class="gaugeTabs mt mb">${panels.map(({label},i)=>`<button class="chip ${panel===i?'active':''}" aria-pressed="${panel===i}" onclick="switchPanel(${i})">${label}</button>`).join('')}</div>
  ${personal?meterSummary()+ecuLive.entry():panel===3?injectorPanel():''}
  ${(personal||panel===3)&&!reading&&meterIdentity?.profileWarning?notice(esc(meterIdentity.profileWarning),'warn'):''}

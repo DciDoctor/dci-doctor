@@ -1,5 +1,5 @@
-Dci Doctor 2.8.2 beta. Linux checks only. Apple build and hardware remain unverified.
-Embedded iOS HTML, allowed exchanges, project routes, audit targets, field masks: 10123894 15156 1513 8 3491
+Dci Doctor 2.8.3 beta. Linux checks only. Apple build and hardware remain unverified.
+Embedded iOS HTML, allowed exchanges, project routes, audit targets, field masks: 10148160 15156 1513 8 3491
 Bundle metadata, project references, scheme, 1024 icon, command filter verified.
 7331 compressed records checked through the native C loader. Truncated and invalid indexes rejected.
 Simulated BLE, device UUID filter, automatic Master III / SID321, live 800 RPM, single connection OK.

@@ -75,7 +75,7 @@ change("act(wifi?'wifi':'bt','Ρυθμίσεις '+(wifi?'Wi-Fi':'Bluetooth')+' 
 change("Συνδέσου στο Wi-Fi του αντάπτορα από το Android. Μείνε στο δίκτυό του ακόμη κι αν δεν έχει Internet.","Στις Ρυθμίσεις του iPhone ή iPad επίλεξε το Wi-Fi του αντάπτορα. Επίτρεψε την πρόσβαση στο τοπικό δίκτυο και μείνε συνδεδεμένος ακόμη κι αν δεν έχει Internet.")
 change('/^(?:[0-9A-F]{2}:){5}[0-9A-F]{2}$/i.test(d.address)','/^[A-F0-9]{8}(?:-[A-F0-9]{4}){3}-[A-F0-9]{12}$/i.test(d.address)')
 change("box(profile.icon,d.name,d.address,","box(profile.icon,d.name,'BLE · '+d.address.slice(-8),")
-change("Dci Doctor 2.8.2 beta · Bluetooth Classic / Wi-Fi / BLE","Dci Doctor 2.8.2 beta · iOS · Wi-Fi / BLE")
+change("Dci Doctor 2.8.3 beta · Bluetooth Classic / Wi-Fi / BLE","Dci Doctor 2.8.3 beta · iOS · Wi-Fi / BLE")
 change('Η σύνδεση με αντάπτορα λειτουργεί στην εφαρμογή Android.','Η σύνδεση με αντάπτορα λειτουργεί στην εφαρμογή για iOS.')
 change('.linkChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))','.linkChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))')
 change('</style>\n</head>','input,select,textarea{font-size:max(16px,1em)}html{-webkit-text-size-adjust:100%}button{touch-action:manipulation}</style>\n</head>')

@@ -89,11 +89,12 @@ const cluster=(()=>{
  function start(){
   clear();
   carProjection.start();
+  trip.start();
   jobs=['010C','010B','0133'];
   if(verified('222005','V'))jobs.push('222005');
   if(verified('222439','°C'))jobs.push('222439');
   // Expire the display even if an ELM request stalls. This issues no commands.
-  refresh=setInterval(()=>{paint();ecuLive.update()},250);
+  refresh=setInterval(()=>{paint();ecuLive.update();trip.paint()},250);
  }
  function fresh(cmd,now){
   return ecuLive.hud(cmd,now);
