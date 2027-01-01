@@ -1,0 +1,75 @@
+Dci Doctor 2.8.2 beta · dcidoctor
+
+Android package gr.chriskak83.dcidoctor · versionCode 40 · versionName 2.8.2-beta
+The native payload from 2.8.1 was reused. The compiled manifest was compared with 2.8.1 and only the two version fields changed. The source manifest contains the same values.
+Compared the two signed APKs. Outside META-INF only the manifest, assets/index.html and assets/parameters.pack changed. Embedded HTML matches the standalone build.
+apksigner verify and zipalign -c 4 passed. Signing certificate SHA-256 matched 2.8.1. No physical installation or vehicle test was performed.
+ea9583759ba8e1b08ab172056ef3ec3117c07c9681dcaa5d286cb79f4fb26d17  Dci-Doctor-v2.8.2.apk
+
+Automated regression suite (bash tests/run.sh) · PASS · simulated data
+Android bridge and allowlists restricted to connection, identification, measurement, bounded sensor audit and local file operations.
+Android Auto: CAN 11/29, 4 read-only PIDs, scaling, freshness, zero, foreign, truncated, duplicate, cancelled and reordered replies OK.
+ELM read deadline OK: 17.8s active read, stale callbacks, 8s silence, 24s discovery, 32s cap, fixed timeouts, expired data and cancellation.
+ELM local TCP simulation, address and subnet checks, four BLE mappings, fragmented prompts, disconnect, blocked reader and overflow OK.
+Audit CAN allowlist and adapter restoration OK. SRS DTC-only, no writes, no simulated or off-route requests.
+2141 complete phrase matches and 1182 composed labels.
+3323 unique meter labels checked for Greek text (5998 definitions), 573 exact SID305 labels. Direction, setpoints, raw data integrity and opposite states OK.
+Previous session exports: Greek CSV and module report, original IDs, units, decimal values and stored enums preserved.
+English sensor coverage checked for 5998 definitions.
+ECU registry OK. Mixed lists, same ID in three sources, strict booleans, valid zero / enum, missing values, stale expiry, old timestamps, pause, CAN11/29, KWP and ISO headers.
+Module stream OK. Same DID and local ID with separate UCH and ABS scales, mixed metadata, UPC raw-only, ignored duplicates, timeout and late callback.
+KOEO 59 groups FAIL with simulated faults
+IDLE 59 groups FAIL with simulated faults
+ROAD_LOAD 59 groups FAIL with simulated faults
+Sensor checks OK. Matched SID305 and ABS, correct mode gating, stale values, DTC, snapshot, SRS and VIN isolation.
+JVM OK, 1503 identity-only routes (10 excluded) with restricted commands plus adapter, recovery and archive tests
+Historical request rejection OK, including restored presets and mixed batches
+Signal bridge tests OK: packaged index, KWP2000, CAN 11/29, real catalog IDs in simulated UCH and SID305, long UDS ID, VIN and software conflicts, bad sequence, wrong address, cancellation, corrupt index, per-request rejection and recovery
+X95 and X95PH2 virtual Android reader: 2022 recognized profile IDs, 9 ambiguous with common-only or no data; two extra door addresses separately tested with VIN and identity gates.
+Exact CAN profiles 155 of 246 eligible signal counts {'222004': 132, '222063': 132, '222064': 132, '222056': 150, '222481': 130, '22254F': 130, '222434': 135, '222114': 135, '222115': 119, '222B56': 34, '223221': 16, '22FDB5': 46}
+Alert profile/decoder and allowlist audit OK for 155 profiles. Thresholds, cooldown, regeneration state transitions, failed/aborted and stale sessions OK.
+Delayed unlock cancellation OK.
+VIN profile isolation OK: separate settings and read plans for two X95 VINs, a different project and demo.
+Long VIN plan: recovered 257 reversed packet definitions in 17 groups with no rediscovery, rejected mismatched selection.
+Offline art OK in 10 layouts; simulated round and rounded-square launcher masks rendered. Android 13 monochrome vector reference OK.
+Greek UI, X95 demo, 4 modules, original French on demand and search in Greek, English and by DID OK.
+Visibility OK. No dashboard picker. Active sensor list limited to Extras and Sensor check. Live modules OK. UCH, ABS, UPC and engine selection; suspend, resume and disconnect clearing.
+Simulated Android transport OK. Mixed 7E8/7E9, valid zero, foreign-only, missing header, NRC, NO DATA, automatic recovery, timed disappearance and cancelled replies.
+Tagged Android bridge simulation OK. Concurrent UCH/ABS samples with independent scaling, unsupported to active, late module reply during selection, one session.
+Indexed pack OK: 3328 files 1717876 requests 5124325 fields 1049 shared tables 1421 software groups 1533 routes
+Decoder comparison including shared copies: {
+  full: 5742324,
+  raw: 488596,
+  lists: 1553128,
+  asciiCount: 130189,
+  little: 41313,
+  signed: 478117
+}
+Signal audit OK
+Only Extras has the recording and sensor buttons. Live sample count, 5 layouts and automatic save on group change OK.
+Demo opens on instruments, 3 tabs, 5 panels, four injector values, 656 chart buttons, add/remove sensor, plot hold and 5 layouts OK.
+Vehicle settings, theme, sensor-only history and X95 profile change OK.
+Simulated ELM327, single SPP session. First live values before module identification. VIN plan, no fault services. Modules checked 23
+Data logging and CSV, single session deletion isolation, display preference, suspend/resume and disconnect OK.
+Cold restart with VIN preference and fresh live samples, conflicting VIN, Bluetooth loss recovery OK.
+Web Audio in Chromium, user gesture required: 3 distinct patterns, settings persistence (on and off), immediate mute, muted visual alerts and narrow layouts OK.
+Virtual X95/SID305: automatic input via serialized bridge, start, confirmed finish, oil limit, wrong CAN source, VIN conflict and disconnect OK.
+Audit demo OK. 3 tabs, 8 modules, charts resume, history, delete, export JSON and HTML, 6 layouts.
+Android bridge simulation OK. Single SPP session, VIN mismatch, export, cancellation and header restoration.
+Connection UI simulation OK. Classic, Wi-Fi, BLE, offline preview, picker cancellation, permissions, addresses, single session across tabs, failed open and saved endpoint.
+Automatic expansion OK. Delay 4999 ms. Diameter 112.8 to 124.0 px at 390 px.
+Seven layouts, touch, keyboard, 5s re-hide, uninterrupted logging, tab changes and EGT placement OK.
+Simulated Android single session, suspend/resume, connection access and disconnect OK.
+Turbo heat OK. Pre-turbine DID decoding, invalid replies, stale data, color interpolation, over-scale, settings validation, storage and reset.
+Top dials OK in 7 layouts. RPM, relative boost, voltage source, stale/missing and foreign replies, toggles, plots, persistence, logging and single-session isolation OK.
+EGT via simulated SID305 Android transport OK. Decoded 450 and 916.4 °C, unmodified chart samples, rejected 7E9, no live demo controls.
+EGT HUD OK. Single readout, warming and cooling interpolation, retarget, thresholds, reduced motion, invalid sample, preview isolation, retained user scale, selectable chart and seven layouts.
+Native bridge EPS route 1138 verified with genuine field layout and a simulated response from the wrong CAN address. Simulated Master III SID321 and Trafic III EDC17C42, MD1CS016 29-bit, X62PH2 confirmation, conflicts and 20991 audit field bindings in 83 projects checked. X62 BCM doors, supply, ambient, actual UPC battery voltage, battery validity bits, ECM and cross-source rejection OK.
+Validated 280 added direct scalars and 6 additional four-cylinder layouts
+Simulated Trafic X82 MD1CS016, RPM 800, boost 0.5 bar, 14.2 V, EGT 299.4 °C, 300 bar, 4 signed injectors, 6752 numeric options, foreign reply, VIN and battery rejection OK.
+Verified 1462 non-SRS catalog routes in 83 projects, 14621 exact engine route/identity pairs
+{'layouts': 240, 'rpm': 222, 'relativeBoost': 197, 'volts': 224, 'egt': 164, 'injectors': 128}
+{'engineRoutePairs': 5343, 'engineBooks': 125, 'checks': 'VIN, phase, timed audit, wheels, doors, HVAC, signed battery current, foreign frames and SID310 dials OK'}
+{'R9M': 20, 'F9Q': 28, 'legacyRoutes': 30, 'tests': 'Bosch CAN, KWP2000, OBD, VIN, all modes, stale/foreign rejected'}
+Greek / English persistence, same demo session, charts, ABS, sensor search, audit, HTML, JSON and 4 layouts OK.
+Android Auto simulated bridge: one session, suspend/resume, VIN conflict, tab exit, opt-out, language, reload and demo isolation OK.
