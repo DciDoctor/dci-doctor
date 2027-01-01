@@ -226,6 +226,24 @@ const auditCore=(()=>{
   evaluate(p,r,signals,history);
  }
 
+ // A single, verified engine responder. The generic profile never
+ // inherits Renault module addresses, DIDs, routines or fault lists.
+ function singleEngine(base,rx,fields,book=null){
+  if(!ecuSource(rx)||!fields['ecm.rpm']||!fields['ecm.speed'])throw Error('Αδυναμία επαλήθευσης VIN κινητήρα.');
+  const fit=c=>c.keys.every(k=>fields[k]);
+  const tx=rx==='7E8'?'7E0':rx==='18DAF110'?'18DB33F1':rx;
+  return {name:book?.file||'OBD',mock:false,periods:base.periods,single:true,book,fields,
+   catalog:Object.fromEntries(Object.keys(fields).map(k=>[k,base.catalog[k]])),
+   modules:{ecm:{label:book?'Κινητήρας':'Κινητήρας · OBD',tx,rx}},
+   checks:base.checks.filter(fit),trends:(base.trends||[]).filter(fit)};
+ }
+ function obdProfile(base,rx){
+  const fields={};
+  for(const [pid,[k,n,scale,offset]] of Object.entries({...specOBD,'5C':['ecm.oil',1,1,-40]})){
+   fields[k]={cmd:'01'+pid,length:n,scale,offset,bits:n*8,bit:0,invalid:[2**(n*8)-1]};
+  }
+  return singleEngine(base,rx,fields);
+ }
  async function run(p,conditions,io,duration=6000){
   if(p.mock!==io.demo||!['KOEO','IDLE','ROAD_LOAD'].includes(conditions.mode)||
      conditions.cold&&conditions.mode!=='KOEO'||conditions.straight&&conditions.mode!=='ROAD_LOAD'||
@@ -242,10 +260,10 @@ const auditCore=(()=>{
    const t={stage,module:role,tx:m.tx,request:cmd,at_ms:rounded(start-t0),elapsed_ms:rounded(io.now()-start),responses:[],result:'OK'};
    r.trace.push(t);
    const fail=note=>{t.result=note;return {data:null,note}};
-   const parsed=frames(raw,cmd),valid=[];
+   const parsed=p.book?raw:p.single?modulePackets(raw,cmd,m.rx):frames(raw,cmd),valid=[];
    for(const packet of parsed.packets){
     const h=pack(packet.data);
-    t.responses.push({rx:packet.src,ms:t.elapsed_ms,hex:cmd==='2181'||cmd==='22F190'?'[VIN]':h});
+    t.responses.push({rx:packet.src,ms:t.elapsed_ms,hex:cmd==='0902'||cmd==='2181'||cmd==='22F190'?'[VIN]':h});
     if(!broadcast&&packet.src!==m.rx){
      if(!parsed.bad&&['fast','slow'].includes(stage)&&h.startsWith(hex(parseInt(cmd.slice(0,2),16)+64)+cmd.slice(2)))
       registry.packet(ecuSource(packet.src),cmd,h);
@@ -266,6 +284,19 @@ const auditCore=(()=>{
    if(!pack(a).startsWith(prefix)||a.length<=prefix.length/2)return fail('Ασυμφωνία υπηρεσίας ή αναγνωριστικού.');
    if(!io.demo)io.onReply();
    return {data:a.slice(prefix.length/2),note:'',source_ecu_id:ecuSource(valid[0].src)};
+  }
+  if(p.single){
+   const {label,tx,rx}=p.modules.ecm;
+   r.modules.ecm={label,tx,rx,source_ecu_id:ecuSource(rx),present:true,identified:!!p.book,
+    variant:p.name,dtcs:[],dtc_read:'UNSUPPORTED',freeze_frames:[],sensors:{},note:p.book?'':'Μόνο αισθητήρες κινητήρα OBD · Ενδεικτικά όρια'};
+   r.responders=[rx];
+   if(!p.book){
+    const vin=(await ask('ecm','0902','discovery')).data;
+    if(vin?.length!==18||vin[0]!==1||String.fromCharCode(...vin.slice(1))!==io.vin)
+     throw Error('Αδυναμία επαλήθευσης VIN κινητήρα.');
+   }
+   await collect(p,r,{ecm:{signals:p.fields}},ask,io,duration,registry);
+   io.guard();return r;
   }
   io.update('Αναζήτηση μονάδων στο δίκτυο',2);
   if(!io.catalogOnly)await ask('broadcast','0100','discovery');
@@ -360,6 +391,6 @@ const auditCore=(()=>{
   io.guard();io.update('Ολοκλήρωση αναφοράς',100);
   return r;
  }
- return {run,decode,code,trouble,snapshot};
+ return {run,decode,code,trouble,snapshot,singleEngine,obdProfile};
 })();
 

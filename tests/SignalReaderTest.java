@@ -41,6 +41,7 @@ public final class SignalReaderTest {
             if(c.equals("2147"))return packet("61470000");
             if(c.equals("21E0"))return packet("61E000");
             if(c.equals("22F187"))return packet("62F187"+hex("SAMPLE1234"));
+            if(c.equals("21A0")||c.equals("21A9"))return packet("61"+c.substring(2)+"00".repeat(c.equals("21A0")?61:24));
             throw new AssertionError("Unexpected frame "+c);
         }
         String run(String tail)throws IOException{return reader.run(route+"|"+VIN+"|1|"+tail,this,()->true,reader.guard());}
@@ -50,6 +51,12 @@ public final class SignalReaderTest {
         check(SignalReader.routed("7E9 05 62 24 42 13 33","7E8","222442").equals("7E8=!SOURCE;7E9=6224421333"),"foreign only");
         check(SignalReader.routed("6224421333","7E8","222442").equals("7E8=!FRAME"),"no source");
         check(SignalReader.routed("83 F1 26 61 46 12","7A","2146").equals("7A=!SOURCE;26=614612"),"KWP source");
+        Test oldF=new Test("339","7E8","68:037:0091:C000");
+        String canF=oldF.run("-1|");
+        check(canF.startsWith("OK|1850|")&&oldF.run("1850|0").contains("7E8=61A0"),"F9Q CAN "+canF);
+        Test kline=new Test("1225","7A","20:037:00CB:A000");
+        String kwp=kline.run("-1|");
+        check(kwp.startsWith("OK|1928|")&&kline.run("1928|0").contains("7A=61A9"),"EDC15 KWP "+kwp);
         Test e=new Test("484","7E8",SID);
         String data=e.run("-1|");check(data.startsWith("OK|4014|"),data);
         StringBuilder json=new StringBuilder();int len=Integer.parseInt(data.split("\\|")[2]);

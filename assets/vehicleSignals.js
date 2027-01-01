@@ -32,7 +32,7 @@ function vinRoutes(){
 
 // Persist only the read plan. Decoder rows always come from the packaged catalog.
 // The schema names the exact pack. Change the tag when regenerating that file.
-const vinPlanVersion=3,vinPackId='K9KP0001-108958141-125455b9';
+const vinPlanVersion=3,vinPackId='K9KP0001-108966373-06512bf1';
 // All previous route and field blocks retain their identifiers and bytes.
 const compatibleVinPack=id=>[vinPackId,'K9KP0001-93292647-11b1209e'].includes(id);
 function vinMemoKey(vin){return 'vin_read_plan_'+vin}

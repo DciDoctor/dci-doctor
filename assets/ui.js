@@ -153,7 +153,7 @@ function help(){
  <div class="card pad"><h3>Αποθήκευση</h3><p>Το ιστορικό κρατά δείγματα με ώρα ανά όχημα. Στις «Μετρήσεις → Λοιπά», πάτησε «Καταγραφή» για να αποθηκεύσεις τις τιμές των επιλεγμένων αισθητήρων. Από το «Όχημα → Καταγραφές» μπορείς να τις εξαγάγεις σε CSV.</p></div>
  ${hint('Όσο η εφαρμογή είναι ανοιχτή και διαβάζει, η επιλογή Οθόνη ενεργή αποτρέπει την αυτόματη αναμονή. Μη χειρίζεσαι την οθόνη κατά την οδήγηση.')}
  <div class="card pad"><h3>Dci Doctor</h3><p>Δημιουργός · <b>dcidoctor</b></p></div>
- <small>Dci Doctor 2.8.1 beta · Bluetooth Classic / Wi-Fi / BLE · Ορισμοί αισθητήρων DDT4All</small></div>`);
+ <small>Dci Doctor 2.8.2 beta · Bluetooth Classic / Wi-Fi / BLE · Ορισμοί αισθητήρων DDT4All</small></div>`);
 }
 function normalize(v){return v.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()}
 function gauges(){

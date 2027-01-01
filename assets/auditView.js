@@ -11,12 +11,19 @@ const sensorAudit=(()=>{
  const badge=k=>`<span class="haBadge ha${k}">${names[k]}</span>`;
  let job=null,last=null,error='',onlyIssues=false,mode='IDLE',flags={},scenario='healthy',seconds=6;
  const active=()=>!!job;
- const key=()=>demo?'MOCK':sigProject();
+ const key=()=>demo?'MOCK':sigProject()||'OBD';
+ function standardReady(r){
+  return native&&online&&r===reading&&!r?.interrupted&&!r?.network?.error&&
+    !r?.demo&&!r?.vinConflict&&!r?.profileWarning&&!!r?.vin&&r.vin===sessionVIN&&
+    r.vin===connectedVehicle?.vin&&r.vinSources?.['0902']===r.vin&&
+    r.autoInfo?.address!=='15'&&vinModelFits(r.vin,r.model,r.project);
+ }
  function unavailable(){
   if(demo)return '';
   const r=liveVehicle();
   if(!native||!canMode&&!['4','5'].includes(proto))return 'Χρειάζεται συμβατή σύνδεση ELM327.';
   if(!r?.vin||r.vin!==sessionVIN||r.vinConflict||r.profileWarning)return 'Απαιτείται έγκυρο VIN χωρίς ασυμφωνία στοιχείων.';
+  if(key()==='OBD'&&standardReady(r))return '';
   if(!sigEligible()||!auditProfiles[key()]||auditProfiles[key()].mock)return 'Δεν υπάρχει συμβατό προφίλ ελέγχου για το όχημα. Έλεγξε το μοντέλο στην καρτέλα Όχημα.';
   if(!vehicleById(r.model)?.projects.includes(key()))return 'Ανεπιβεβαίωτο μοντέλο οχήματος.';
   return '';
@@ -109,17 +116,39 @@ const sensorAudit=(()=>{
    // Wait for the previous gauge exchange and the automatic module reader to release the ELM channel.
    while(liveWorker||sigRun){guard();await sleep(25)}
    guard();
-   out=await auditCore.run(auditProfiles[j.project],opts,io,seconds*1000);
+   if(!j.demo)await readMotorName(j.scan,j.epoch,()=>{guard();return true});
+   guard();
+   let profile=auditProfiles[j.project];
+   const local=!j.demo&&j.project!=='OBD'&&await legacyEngineAudit.profile(j,io);
+   if(local)profile=local;
+   else if(j.project==='OBD'){
+    if(!canMode)await ecuLive.headers(j.epoch,()=>{guard();return true});
+    const rx=canMode?source():ecuLive.engine()?.split(':')[1];
+    guard();
+    profile=auditCore.obdProfile(auditProfiles.X95,rx);
+    io.exchange=async route=>{
+     guard();
+     const cmd=route.split('/')[1];
+     if(!standardReady(j.scan)||!(/^(?:0902|01(?:05|0B|0C|0D|0F|10|23|33|42|5C))$/.test(cmd)))
+      throw Error('Αδυναμία επαλήθευσης VIN κινητήρα.');
+     return send(cmd,j.epoch);
+    };
+   }
+   out=await auditCore.run(profile,opts,io,seconds*1000);
    if(!j.demo){
     if(used){
      used=false;
      try{await bridge('auditEnd')}catch(e){e.linkLost=true;throw e}
     }
     guard();j.networkPass=true;
-    out.vehicle={model:j.scan.model,project:j.scan.project,label:j.scan.vehicle||vehicleName(),
+    out.vehicle={model:j.scan.model,project:j.scan.project,label:j.scan.vehicle||(j.project==='OBD'?'OBD':vehicleName()),
       vin_suffix:j.scan.vin.slice(-6),engine_family:j.scan.autoInfo?.family||'',
-      engine_address:j.scan.autoInfo?.address||'7A',engine_version:j.scan.autoInfo?.fingerprint||''};
-    await dciNetwork.run(j,io,out);
+      engine_address:profile.single?profile.modules.ecm.rx:j.scan.autoInfo?.address||'7A',engine_version:j.scan.autoInfo?.fingerprint||''};
+    if(motorLabel(j.scan)){
+     out.vehicle.engine_code=motorLabel(j.scan).split(' ')[0];
+     out.vehicle.engine_code_source=partnerBody(j.scan.vin)?.[2]?'VIN':local?'7E8/2180':'7E8/22F80A';
+    }
+    if(j.project!=='OBD')await dciNetwork.run(j,io,out);
     guard();
    }
   }catch(e){failed=e;if(e.lost)e.linkLost=true}
@@ -150,9 +179,10 @@ const sensorAudit=(()=>{
   const issue=unavailable();
   const fields=mode==='KOEO'?['cold']:mode==='IDLE'?['steady']:['straight','steady'];
   return `<div class="haForm">
-    <div class="haIdentity">${ring('chip')}<div><b>${esc(demo?'Renault Mégane 3 (X95)':vehicleName())}</b><small>${demo?'Εικονικό όχημα · SID305':esc([vinSuffix(),liveVehicle()?.autoInfo?.family].filter(Boolean).join(' · '))}</small></div></div>
+    <div class="haIdentity">${ring('chip')}<div><b>${esc(demo?'Renault Mégane 3 (X95)':key()==='OBD'&&!liveVehicle()?.vehicle?'OBD':vehicleName())}</b><small>${demo?'Εικονικό όχημα · SID305':esc([vinSuffix(),motorLabel(liveVehicle()),liveVehicle()?.autoInfo?.family].filter(Boolean).join(' · '))}</small></div></div>
     ${issue?notice(esc(issue),'warn')+act('car','Προφίλ οχήματος','navigate(7)','alt')+ecuLive.entry():`<div class="card haPad">
      <h3>Κατάσταση οχήματος</h3>
+     ${key()==='OBD'?hint('Μόνο αισθητήρες κινητήρα OBD · Ενδεικτικά όρια'):''}
      ${selector('mode',{KOEO:'Ανάφλεξη',IDLE:'Ρελαντί',ROAD_LOAD:'Πορεία'},mode)}
      <p class="haExplain"><b>${mode}</b> · ${modes[mode][1]}</p>
      ${fields.map(k=>`<label class="haCheck"><input type="checkbox" ${flags[k]?'checked':''} onchange="sensorAudit.choose('${k}',this.checked)"><span>${options[k]}</span></label>`).join('')}
@@ -179,10 +209,10 @@ const sensorAudit=(()=>{
   let html=`<div class="card haScore">
    <div class="spread"><b>${modes[r.conditions.mode][0]} · ${r.conditions.mode}</b>${badge(r.status)}</div>
    <small>${esc(shortDate(Date.parse(r.started_utc)))} · ${esc(r.profile)}</small>
-   ${r.vehicle?`<small>${esc([r.vehicle.label,r.vehicle.engine_family,'VIN · •••'+r.vehicle.vin_suffix].filter(Boolean).join(' · '))}</small>`:''}
+   ${r.vehicle?`<small>${esc([r.vehicle.label,r.vehicle.engine_code,r.vehicle.engine_family,'VIN · •••'+r.vehicle.vin_suffix].filter(Boolean).join(' · '))}</small>`:''}
    ${declared.length?'<small>'+esc(declared.join(' · '))+'</small>':''}
    <div class="haCounts">${counts.map(([k,n])=>`<div class="ha${k}"><strong>${n}</strong><span>${names[k]}</span></div>`).join('')}</div>
-   <small>${all.filter(s=>s.value!==null).length} μετρήσεις · SRS · ${r.modules.srs.dtc_read==='PASS'?'3 πεδία από κωδικούς':'χωρίς λίστα κωδικών'}</small>
+   <small>${all.filter(s=>s.value!==null).length} μετρήσεις${r.modules.srs?' · SRS · '+(r.modules.srs.dtc_read==='PASS'?'3 πεδία από κωδικούς':'χωρίς λίστα κωδικών'):''}</small>
    <small>Κωδικοί · ${lists||codeCount?codeCount:'—'} · Λίστες μονάδων ${lists}/${physical.length} · ${r.trace.length} αιτήματα</small>
    </div>
    ${!ok?notice('Οι στροφές ή η ταχύτητα δεν επιβεβαίωσαν την κατάσταση. Οι αντίστοιχες συγκρίσεις παραλείφθηκαν.','warn'):''}

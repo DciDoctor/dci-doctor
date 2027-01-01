@@ -1,6 +1,10 @@
 'use strict';
 // Offline interface phrases. Greek is the canonical presentation language.
 const englishUI={
+ "παράγωγο R9M": "R9M derivative",
+ "Μόνο αισθητήρες κινητήρα OBD · Ενδεικτικά όρια": "OBD engine sensors only · Indicative limits",
+ "Αδυναμία επαλήθευσης VIN κινητήρα.": "Unable to verify engine VIN.",
+ "Κινητήρας · OBD": "Engine · OBD",
  "Ελάχιστο": "Minimum",
  "Μέγιστο": "Maximum",
  "Ένδειξη από την ECU": "ECU signal",

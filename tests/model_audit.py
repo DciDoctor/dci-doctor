@@ -60,7 +60,7 @@ with sync_playwright() as pw:
    }
   }
  }
- check(checked.size===5330&&books.size===120,'route coverage');
+ check(checked.size===5343&&books.size===125,'route coverage');
  check(vinModelFits('VF1JZ000001234567','r-gs3','X95')&&!vinModelFits('VF1JZ000001234567','r-me3','X95'),'shared platform');
  check(!vinModelFits('UU15SD00001234567','d-lo2','X52'),'Sandero in Logan profile');
  const autoInfo={transport:'CAN',fingerprint:sid,via:'family',family:'SID310'};

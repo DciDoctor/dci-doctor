@@ -10,15 +10,20 @@ function brandModels(brand,aliases,lines){
  }
 }
 brandModels('Renault','Ρενό Ρενώ Reno',`
+r-la1|Laguna I||B56 K56 1.9 dTi||1.9 Diesel
+r-la2|Laguna II||BG KG Grandtour||1.9 Diesel
+r-me1|Mégane I||BA DA LA KA EA Μεγκαν||1.9 Diesel
+r-sc1|Scénic I||JA RX4 Σενικ||1.9 Diesel
+r-es3|Espace III||J66 1.9 dTi||1.9 Diesel
 r-ma2|Master II|X70 X70PH3|Μάστερ Van Fourgon||dCi
 r-ma3|Master III|X62 X62PH2|Μάστερ Van Fourgon M9T 2.3 2299||2.3 dCi
 r-ma4|Master IV|XDD XDE|Μάστερ Blue Van Fourgon||Blue dCi
 r-tr2|Trafic II|X83 X83PH2 X83PH3|Τράφικ Traffic M9R G9U Van||dCi
-r-tr3|Trafic III|X82 X82PH2|Τράφικ Traffic R9M M9R Van 1.6 2.0||dCi
+r-tr3|Trafic III|X82 X82PH2|Τράφικ Traffic M9R Van 1.6 2.0||dCi
 r-es4|Espace IV|X81 X81PH2 X81PH3 X81PH4|Εσπάς Εσπας Grand M9R||dCi
-r-es5|Espace V|XFC XFCPH2|Εσπάς Εσπας Grand R9M M9R JFC||dCi
+r-es5|Espace V|XFC XFCPH2|Εσπάς Εσπας Grand M9R JFC||dCi
 r-ko1|Koleos I|H45|Κολεός Κολέος M9R HY||dCi
-r-ko2|Koleos II|XZG XZGPH2 XZGPH3|Κολεός Κολέος HZG R9M M9R||dCi
+r-ko2|Koleos II|XZG XZGPH2 XZGPH3|Κολεός Κολέος HZG M9R||dCi
 r-ala|Alaskan|U60|Αλασκαν Pick-up||dCi
 r-mas|Mascott|X24|Μασκοτ Trucks||dCi
 r-cl2|Clio II|X65|Κλιο Campus Storia B65 BB CB|700 702 704 710 712 714 716 718 740
@@ -84,6 +89,9 @@ d-lod|Lodgy|X92|Λοτζι Stepway Blue|612 626 666 830 846 856 872 876
 d-jo|Jogger||Τζογκερ Morocco Maroc||Μαρόκο και επιλεγμένες αγορές
 `);
 brandModels('Nissan','Νισαν Νισσαν',`
+n-pri|Primera III||Primera P12||1.9 Diesel
+n-prm|Primastar I||Van||1.9 Diesel
+n-int|Interstar I||Van||1.9 Diesel
 n-al|Almera II · N16|ALMERA|Αλμερα N16E|722
 n-cu|Cube · Z12||Κιουμπ|270
 n-ju|Juke I · F15|X13A|Τζουκ Juke 1|410 636 646 896
@@ -99,20 +107,37 @@ n-nv2|NV200 / Evalia · M20||NV 200 Van Εβαλια|400 608 628 636 646 892
 n-nv25|NV250|X61 X61PH2|NV 250 Van|872
 n-pu|Pulsar · C13||Παλσαρ
 n-qa1|Qashqai I · J10||Κασκαι Κασκαϊ Κασκαη Qashqai+2 Plus 2 JJ10|282 292 430
+n-xt3|X-Trail III · T32||X Trail Xtrail 2WD 4WD||dCi
+n-nv3|NV300||NV 300 Combi Van X82||dCi
 n-nav|Navara · D23|X60A X60|Navarra Ναβαρα NP300||dCi
 n-qa2|Qashqai II · J11||Κασκαι Κασκαϊ Κασκαη|636 646 872
 n-su|Sunny · N17||Σανι India||Έκδοση Ινδίας
 n-te|Terrano||Τερανο India||Έκδοση Ινδίας
 n-ti|Tiida · C11||Τιντα Latio|278
 `);
+brandModels('Opel','Όπελ Οπελ',`
+o-via|Vivaro A||Van DI DTI||1.9 Diesel
+o-mo|Movano A||Van DTI||1.9 Diesel
+o-vib|Vivaro B||Vivaro II 2 Van Combi BiTurbo CDTi X82||CDTI
+`);
+brandModels('Vauxhall','Βόξολ',`
+v-via|Vivaro A||Van DI DTI||1.9 Diesel
+v-mo|Movano A||Van DTI||1.9 Diesel
+v-vib|Vivaro B||Vivaro II 2 Van Combi BiTurbo CDTi X82||CDTI
+`);
+brandModels('Fiat','Φίατ Φιατ',`
+f-ta|Talento||Ταλέντο Van Combi MultiJet EcoJet X82||MultiJet
+`);
 brandModels('Infiniti','Ινφινιτι',`
 i-q|Q30 · H15||Q 30 1.5d|480 481
 `);
 brandModels('Suzuki','Σουζουκι',`
+s-gv|Grand Vitara II||DDiS JB 4x4||1.9 Diesel
 s-ji|Jimny · SN415D||Τζιμνι 4WD DDiS SN 4x4|266 700|1.5 DDiS
 `);
 brandModels('Mercedes-Benz','Μερσεντες Μερσεντές Mercedes Benz MB Daimler',`
-m-cd|C-Class · W205|W205|C180 C200 CDI||Diesel
+m-cd|C-Class · W205|W205|C180 C200 CDI BlueTEC OM626||Diesel
+m-vi|Vito · W447||109 CDI 111 CDI OM622||Diesel
 m-xd|X-Class · W470|X60B|X220 X250 CDI||Diesel
 m-a1|A-Class · W176|W176|A160 A180 160d 180d CDI A Klasse Α κλαση||OM607
 m-b1|B-Class · W246||B160 B180 160d 180d CDI B Klasse Β κλαση||OM607
@@ -139,9 +164,34 @@ rs-5|SM5 D||SM 5 L43 dCi
 rs-6|SM6 dCi||SM 6 LFD XFD
 rs-q|QM3||QM 3 X87
 `);
+brandModels('Mitsubishi','Μιτσουμπίσι',`
+mi-ca|Carisma||DI-D||1.9 Diesel
+mi-ss|Space Star I||DI-D||1.9 Diesel
+`);
+brandModels('Volvo','Βόλβο',`
+vo-s|S40 I||D4192T||1.9 Diesel
+vo-v|V40 I||D4192T||1.9 Diesel
+`);
 const makes=[...new Set(vehicles.map(m=>m.brand))].sort();
 const vehicleById=id=>vehicles.find(m=>m.id===id);
 const carLabel=m=>m.brand+' '+m.name;
-const dciOnly=m=>!!m&&['r-ma2','r-ma3','r-ma4','r-tr2','r-tr3','r-es4','r-es5','r-ko1','r-ko2','r-ala','r-mas','n-nav','m-cd','m-xd'].includes(m.id);
-const variant=m=>dciOnly(m)?m.note:m.brand==='Mercedes-Benz'?m.note+' · 1.461 cm³ · παράγωγο K9K':['K9K',m.note].filter(Boolean).join(' · ');
+// Engine applications are search metadata. They grant no access to a
+// Renault network or ECU, including on the related X82 commercial vans.
+const r9mModels=new Set('r-tr3 r-es5 r-ko2 r-me3 r-me4 r-me4s r-sc3 r-gs3 r-sc4 r-gs4 r-tal r-kad r-fl n-qa1 n-qa2 n-xt3 n-nv3 o-vib v-vib f-ta'.split(' '));
+const f9qOnly=new Set('r-la1 r-la2 r-me1 r-sc1 r-es3 n-pri n-prm n-int o-via o-mo v-via v-mo s-gv mi-ca mi-ss vo-s vo-v'.split(' '));
+const f9qModels=new Set([...f9qOnly,...'r-ma2 r-tr2 r-es4 r-cl2 r-kn1 r-me2 r-me3 r-sc2 r-gs2 r-sc3 r-gs3'.split(' ')]);
+const r9mDerived={'m-cd':'OM626','m-vi':'OM622'};
+for(const m of vehicles){
+ if(f9qModels.has(m.id))m.terms+=' F9Q 1870 1.9';
+ if(r9mModels.has(m.id)||r9mDerived[m.id])m.terms+=' R9M 1598 1.6';
+}
+const dciOnly=m=>f9qOnly.has(m?.id)||!!m&&['r-ma2','r-ma3','r-ma4','r-tr2','r-tr3','r-es4','r-es5','r-ko1','r-ko2','r-ala','r-mas','n-nav','n-xt3','n-nv3','o-vib','v-vib','f-ta','m-cd','m-vi','m-xd'].includes(m.id);
+const baseVariant=m=>dciOnly(m)?m.note:m.brand==='Mercedes-Benz'?m.note+' · 1.461 cm³ · παράγωγο K9K':['K9K',m.note].filter(Boolean).join(' · ');
 
+
+function variant(m){
+ if(r9mDerived[m.id])return r9mDerived[m.id]+' 1.6 · παράγωγο R9M';
+ const base=baseVariant(m);
+ if(f9qOnly.has(m.id))return 'F9Q 1.9';
+ return [base,r9mModels.has(m.id)?'R9M 1.6':'',f9qModels.has(m.id)?'F9Q 1.9':''].filter(Boolean).join(' / ');
+}

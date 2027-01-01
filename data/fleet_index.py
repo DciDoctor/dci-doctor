@@ -22,7 +22,7 @@ def generate():
     networks = load('networks','carNetworks')
     tables = {'7A':load('ddt','ddtIndex'),'15':load('ddt','dciSecondary')}
     pack = (ROOT / 'signals/parameters.pack').read_bytes()
-    assert hashlib.sha256(pack).hexdigest()=='125455b9671025735f91a52a61ca83c8d38beb6e3848fc9a613269b0dd2443d8'
+    assert hashlib.sha256(pack).hexdigest()=='06512bf1b77cc1e96f276cef5424ca012260891a40c55b0e0c0b1eaa12590edf'
     def read(uid):
         off,n=struct.unpack_from('>II',pack,8+uid*8)
         return gzip.decompress(pack[off:off+n]).decode() if n else ''

@@ -21,7 +21,7 @@ assert {'ATZ','010C','22F190','ATSH745','ATSHDA15F1','22FD05','ATCRA765','ATFCSM
 html=(root/'Web/index.html').read_text()
 assert 'id="link-classic"' not in html and '__IOS_RULES__' not in html and 'const native=!!window.K9K' in html
 pack=(root/'parameters.pack').read_bytes()
-assert hashlib.sha256(pack).hexdigest().startswith('125455b9')
+assert hashlib.sha256(pack).hexdigest().startswith('06512bf1')
 libc=C.CDLL(None)
 libc.free.argtypes=[C.c_void_p]
 with tempfile.TemporaryDirectory() as work:

@@ -64,6 +64,18 @@ const fleet=(()=>{
   '22F410':['0110',/^(?:\$01 - )?air flow rate from mass air flow sensor( \(obd\$f410\))?$/,'g/s']
  };
  const legacy=[
+  ['21AA','010C','engine speed','tr/min'],
+  ['21AA','010D','vehicle speed','km/h'],['21A3','222407','egr feedback','%'],
+  ['21A3','222408','egr valve position setpoint','%'],
+  ['21A3','222402','boost pressure setpoint','hPa',.001,'bar'],
+  ['21A9','0110','fresh air flow','kg/h',1/3.6,'g/s'],
+  ...['21A1','21A9'].flatMap(cmd=>[
+   [cmd,'0105','engine coolant temperature','°C'],[cmd,'010F','intake air temperature','°C'],
+   [cmd,'015C','oil temperature - engine','°C'],[cmd,'222008','fuel temperature','°C'],
+   [cmd,'222005','battery voltage','V'],[cmd,'0123','rail pressure','hPa',.001,'bar'],
+   [cmd,'222801','rail pressure','hPa',.001,'bar']
+  ]),
+  ['21A9','0133','atmospheric pressure','hPa',.1],['21A9','222401','boost pressure','hPa',1,'hPa'],
   ['21A0','010C','engine speed','tr/min'],['21A0','010D','vehicle speed','km/h'],
   ['21A0','010F','air temperature inlet','°C'],['21A0','222008','fuel temperature','°C'],
   ['21A0','0133','atmospheric pressure','mbar',.1],['21A1','0133','atmospheric pressure','hPa',.1],
@@ -88,7 +100,7 @@ const fleet=(()=>{
   const result={},invalid=new Set(),cylinders=[];
   function add(id,item,scale=1,unit=item.f[1],label=sensors[id]?.label){
    if(!sensors[id])return;
-   const decimals=scale===.1?1:0;
+   const decimals=scale<1?Math.ceil(-Math.log10(scale)):0;
    if(result[id]){invalid.add(id);return}
    result[id]={routed:true,item,c:item.cmd,label,scale,unit,d:Math.max(sensors[id].d||0,signalPrecision(item.f)+decimals),n:book.requests[item.n][1]-item.cmd.length/2};
   }
@@ -112,7 +124,7 @@ const fleet=(()=>{
     if((u===unit||c==='22F45E'&&u==='l/h')&&(expected instanceof RegExp?expected.test(name):expected===name))add(id,item,scale,sensors[id].unit);
    }
    if(c.startsWith('21'))for(const [cmd,id,expected,unit,scale,out] of legacy){
-    if(c===cmd&&name===expected&&u===unit)add(id,item,scale,out||sensors[id].unit);
+    if(c===cmd&&name===expected&&u===unit&&sensors[id])add(id,item,scale,out||sensors[id].unit);
    }
    const cyl=injectorCylinder([c,raw]);
    if(cyl&&['mg/hub','mg/strk','mg','µs',''].includes(u)&&bits===16&&pos===24&&book.requests[n][1]===5){
@@ -139,6 +151,8 @@ const fleet=(()=>{
   if(demo||!native||!reading)return;
   if(session&&!valid(session)){clear();throw Error('Χρειάζεται νέα αναγνώριση κινητήρα.')}
   const a=reading.verified||reading.autoInfo;
+  await readMotorName(reading,g,running);
+  if(!running())return;
   const idx=matchedEngineIndex(reading);
   if(a?.address!=='15'&&idx>=0&&fixedSignals[idx]&&physical)return;
   const route=resolve(reading);

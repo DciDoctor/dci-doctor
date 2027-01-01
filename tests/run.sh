@@ -53,5 +53,6 @@ python3 -u tests/dci_ui.py
 python3 -u tests/fleet.py
 python3 -u tests/fleet_matrix.py
 python3 -u tests/model_audit.py
+python3 -u tests/r9m_f9q.py
 python3 -u tests/language.py
 python3 -u tests/car_projection.py

@@ -6,7 +6,25 @@ const vinTypeHints={
  UU1:{'d-du1':'HS','d-du2':'HM','d-lo1':'LS KS','d-lov':'FS','d-lop':'US','d-sa1':'BS','d-sa2':'5S','d-lo2':'4S 7S','d-do':'0S 8S','d-lod':'JS'}
 };
 // Type prefixes only narrow the search. They never supply a decoder.
+// Specific body/engine combinations only. These vehicles have no Renault
+// network route. Never turn a shared motor into a Renault chassis identity.
+const partnerBodies=[
+ [/^VF1[ABK]G/, 'r-la2', false],
+ [/^VF1[ABDEKL]A/, 'r-me1', false],
+ [/^VF1JA/, 'r-sc1', false],
+ [/^VF1JE/, 'r-es3', false],
+ [/^SJN[FJ]E[AN]J10/, 'n-qa1', true],
+ [/^SJNFD[AN]J11U/, 'n-qa2', true],
+ [/^JN1[JT]C[AN]T32U/, 'n-xt3', true],
+ [/^VNV[FJ]40/, 'n-nv3', false],
+ [/^ZFAF[FJ]L/, 'f-ta', false]
+];
+function partnerBody(vin){
+ return /^[A-HJ-NPR-Z0-9]{17}$/.test(vin||'')?partnerBodies.find(([pattern])=>pattern.test(vin)):undefined;
+}
 function vinModels(vin){
+ const partner=partnerBody(vin);
+ if(partner)return [vehicleById(partner[1])];
  return Object.entries(vinTypeHints[vin.slice(0,3)]||{})
   .filter(([,t])=>t.split(' ').some(k=>vin.startsWith(k,3))).map(([id])=>vehicleById(id)).filter(Boolean);
 }
@@ -53,6 +71,8 @@ function vinEngineIdentity(engine){
 }
 function profileForVIN(vin,engine,archives=[]){
  if(!vin||new Set(vin).size<2||!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)||engine?.via==='mismatch')return null;
+ const partner=partnerBody(vin);
+ if(partner)return {model:partner[1],project:'',via:'type'};
  const matches=archives.filter(r=>r.kind!=='sensorAudit'&&!r.demo&&!r.interrupted&&!r.vinConflict&&!r.profileWarning&&r.vin===vin&&vehicleById(r.model)?.projects.includes(r.project));
  const known=[...new Set(matches.map(r=>r.model+'/'+r.project))];
  const currentId=vinEngineIdentity(engine);
@@ -190,7 +210,7 @@ async function recognizeVehicle(g){
    if(old?.vehicle)prefs.vehicle=old.vehicle;
   }
   r.model=prefs.model;r.project=prefs.project;r.vehicle=prefs.vehicle;r.via=chosen.via;
-  if(r.autoInfo.uniqueRead){
+  if(r.project&&r.autoInfo.uniqueRead){
    r.ddt=r.autoInfo.uniqueRead;
    r.autoInfo={...r.autoInfo,via:'exact',label:r.ddt};
   }
@@ -221,7 +241,7 @@ function recognitionSummary(){
  const info=r?.autoInfo||r?.verified;
  const ecu=info?.family&&!conflict?familyName(info.family):'';
  const label=conflict?'Χρειάζεται έλεγχος στοιχείων':!vin?'Χωρίς επιβεβαιωμένο VIN':demo?'Εικονικό όχημα':!model?'VIN διαθέσιμο · Άγνωστο μοντέλο':r?.via==='history'?'Αναγνώριση από ιστορικό VIN':r?.via==='type'?'Αναγνώριση από VIN και ECU':'Αυτόματη αναγνώριση';
- return `<div class="vinAuto"><span class="iconbox">${icon(conflict?'warning':'chip')}</span><span class="grow"><small>${esc(label)}</small><b>${esc(!conflict&&model||'Γενική αναζήτηση')}</b><small class="mono">${esc([vin,ecu].filter(Boolean).join(' · '))}</small></span></div>`;
+ return `<div class="vinAuto"><span class="iconbox">${icon(conflict?'warning':'chip')}</span><span class="grow"><small>${esc(label)}</small><b>${esc(!conflict&&model||'Γενική αναζήτηση')}</b><small class="mono">${esc([vin,motorLabel(r),ecu].filter(Boolean).join(' · '))}</small></span></div>`;
 }
 function moduleIdentity(m,key,vin){
  const get=cmd=>{
@@ -267,4 +287,48 @@ function moduleIdentity(m,key,vin){
   m.unresolved=true;
   m.identText=ids.length&&!fit.length?'Ασυμφωνία έκδοσης ECU':'Δεν ταυτοποιήθηκε μοναδική έκδοση ECU';
  }
+}
+
+// Only the current vehicle may contribute a motor label. Text from the
+// picker, history, cabin or ESC calibration never selects an engine map.
+const motorEvidence=new WeakMap();
+function motorLabel(r){
+ if(!r||r.demo||r.vinConflict||r.profileWarning||r.interrupted||!r.vin||r.vin!==sessionVIN)return '';
+ const id=r.verified||r.autoInfo;
+ if(f9qModels.has(r.model)&&id?.transport==='CAN'&&id?.fingerprint&&
+    ['X84','X84PH2'].includes(r.project)&&[1850,1851,1887,1895,1897].includes(fleet.resolve(r)?.uid))return 'F9Q 1.9 dCi';
+ const partner=partnerBody(r.vin);
+ if(partner?.[2]&&r.model===partner[1]&&r.vinSources?.['0902']===r.vin)return 'R9M 1.6 dCi';
+ const evidence=motorEvidence.get(r);
+ return evidence?.r9m&&evidence.key===motorKey(r)?'R9M 1.6 dCi':'';
+}
+function motorKey(r){
+ return [r.vin,r.project,r.model,vinEngineIdentity(r.verified||r.autoInfo)].join('/');
+}
+function reportsR9M(payloadHex){
+ if(!/^62F80A(?:[A-F0-9]{2}){21}$/.test(payloadHex))return false;
+ const a=bytes(payloadHex.slice(6));
+ if(a[0]===1)a.shift();
+ const text=identText(a);
+ return /^(?:(?:ECM|ENGINE|DIESEL|RENAULT)[ _-]+)?R9M(?:[ _-]?\d{3})?(?:[ _-]+(?:1\.6|DCI|DIESEL))*$/.test(text);
+}
+async function readMotorName(r,g,current){
+ if(!r||r.demo||demo||!native||!physical||r!==reading||!r9mModels.has(r.model)||
+    !sigEligible()||!current()||r.vinSources?.['22F190']!==r.vin)return;
+ const key=motorKey(r);
+ if(motorEvidence.get(r)?.key===key)return;
+ const route=fleet.resolve(r),n=dciAudit.engineNames?.[route?.uid];
+ if(!Number.isInteger(n)||route.rx!=='7E8'||route.address!=='7A')return;
+ const module=sigUnit(route.index);
+ if(module?.badIdentity||module?.idConflict||module?.readIdentity&&module.readIdentity!==vinEngineIdentity(r.verified||r.autoInfo))return;
+ let reply;
+ try{reply=await bridge('signals',sigKey(route.index)+'|'+route.uid+'|'+n)}
+ catch(e){e.linkLost=true;throw e}
+ if(g!==epoch||!current()||r!==reading||!sigEligible()||motorKey(r)!==key)return;
+ if(reply==='CHANGED'||reply==='VIN'){
+  r.profileWarning='Ασυμφωνία στοιχείων κινητήρα.';
+  throw Error(r.profileWarning);
+ }
+ const prefix='DATA|'+route.index+'|'+route.uid+'|7E8\t'+n+'\t7E8=';
+ motorEvidence.set(r,{key,r9m:reply.startsWith(prefix)&&reportsR9M(reply.slice(prefix.length))});
 }

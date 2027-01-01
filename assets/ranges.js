@@ -4,6 +4,23 @@
 // chassis label are separate because other models can share a DDT project.
 const generation={};
 for(const line of `
+r-la1 1994-2001 X56
+r-la2 2001-2007 X74
+r-me1 1995-2003 X64
+r-sc1 1996-2003 J64
+r-es3 1996-2002 JE
+n-pri 2002-2008 P12
+n-prm 2002-2014 X83
+n-int 2002-2010 X70
+o-via 2001-2014 X83
+o-mo 1998-2010 X70
+v-via 2001-2014 X83
+v-mo 1998-2010 X70
+s-gv 2005-2015 JT
+mi-ca 1995-2004 DA
+mi-ss 1998-2005 DG
+vo-s 1995-2004 VS
+vo-v 1995-2004 VW
 r-ma2 1997-2010 X70 2003 2006
 r-ma3 2010-2024 X62 2014
 r-ma4 2024- XDD
@@ -15,6 +32,12 @@ r-ko1 2008-2016 H45
 r-ko2 2016- XZG 2019 2021
 r-ala 2016- U60
 r-mas 1999-2010 X24
+n-xt3 2013-2022 T32
+n-nv3 2016-2021 X82
+o-vib 2014-2019 X82
+v-vib 2014-2019 X82
+f-ta 2016-2021 X82
+m-vi 2014- W447
 n-nav 2014- D23
 m-cd 2014-2021 W205
 m-xd 2017-2020 W470

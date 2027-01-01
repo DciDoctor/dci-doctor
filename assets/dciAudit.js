@@ -183,3 +183,56 @@ const dciNetwork=(()=>{
  }
  return {run,allowed,snapshot,selectedRows,usable,priority};
 })();
+
+// Multibyte Bosch records: request one complete row per sampling turn.
+// The native reader checks VIN, identity and the expected book every time.
+const legacyEngineAudit=(()=>{
+ const sources=new Set([1850,1851,1887,1895,1897,1928,1930,1931]);
+ const spec={
+  'Engine speed':['rpm','tr/min'], 'Vehicle speed':['speed','km/h'],
+  'Engine coolant temperature':['coolant','°C'],'Fuel temperature':['fuel','°C'],
+  'Intake air temperature':['iat','°C'],'Oil temperature - engine':['oil','°C'],
+  'Battery voltage':['voltage','V'],'Atmospheric pressure':['baro','hPa'],
+  'Boost pressure':['boost','hPa'],'Rail pressure':['rail','hPa',1000],
+  'Rail pressure setpoint':['rail_target','hPa',1000],
+  'EGR feedback':['egr','%'],'EGR valve position setpoint':['egr_target','%'],
+  'Fresh air flow':['maf','kg/h',3.6]
+ };
+ async function profile(j,io){
+  const route=fleet.resolve(j.scan);
+  if(!route||!sources.has(route.uid))return;
+  j.stream=()=>{io.guard();return true};
+  j.previous=previousVinPlan(j.scan);
+  if(!dciNetwork.allowed(j,route.index))throw Error('Ασυμφωνία στοιχείων κινητήρα.');
+  const book=await sigIdentify(j,route.index,false);
+  if(book.uid!==route.uid)throw Error('Ασυμφωνία στοιχείων κινητήρα.');
+  const fields={},byCmd=new Map();
+  for(const n of book.plan.quick){
+   const [cmd,size,items]=book.requests[n];
+   if(byCmd.has(cmd))throw Error('Ασυμφωνία στοιχείων κινητήρα.');
+   byCmd.set(cmd,n);
+   for(const [name,unit,bit,bits,flags,scale,offset,divisor,labels] of items){
+    const row=spec[name];
+    if(!row||row[1]!==unit||labels||![4,6].includes(flags))continue;
+    const k='ecm.'+row[0];
+    if(fields[k])throw Error('Ασυμφωνία στοιχείων κινητήρα.');
+    fields[k]={cmd,length:size-2,bit:bit-16,bits,signed:!!(flags&2),scale,offset,divisor:divisor*(row[2]||1),
+      invalid:flags&2?[]:[2**bits-1]};
+   }
+  }
+  io.exchange=async key=>{
+   io.guard();
+   const cmd=key.split('/')[1],n=byCmd.get(cmd);
+   if(n==null||!dciNetwork.allowed(j,route.index)||fleet.resolve(j.scan)?.uid!==book.uid)
+    throw Error('Ασυμφωνία στοιχείων κινητήρα.');
+   let data=null;
+   await sigBatch(j,book,[n],(row,rx,value)=>{
+    if(row===n&&rx===route.rx)data=signalBytes(book.requests[n],value);
+   });
+   io.guard();
+   return {bad:false,packets:data?[{src:route.rx,data}]:[]};
+  };
+  return auditCore.singleEngine(auditProfiles.X95,route.rx,fields,book);
+ }
+ return {profile};
+})();

@@ -19,7 +19,7 @@ function projectTitle(m,key=''){
 }
 function modelTokens(s){
  return normalize(s).replace(/[ΚK]9[ΚK]/g,'K9K').replace(/Χ(?=\d|[A-Z])/g,'X')
- .replace(/QASHQAI\s*(?:\+|PLUS)\s*2/g,'JJ10').replace(/1[.,]5/g,'1461')
+ .replace(/QASHQAI\s*(?:\+|PLUS)\s*2/g,'JJ10').replace(/1[.,]5/g,'1461').replace(/1[.,]6/g,'1598').replace(/1[.,]9/g,'1870').replace(/F\s*9\s*Q/g,'F9Q').replace(/R\s*9\s*[MΜ]/g,'R9M')
  .replace(/K9K\s*([0-9]{3})/g,'K9K $1').replace(/OM\s+(60[78])/g,'OM$1')
  .replace(/(?:PHASE|PH|ΦΑΣΗ)\s*([234])/g,'PH$1').replace(/\b([A-ZΑ-Ω]{3,})([1-5])\b/g,'$1 $2')
  .replace(/[^A-ZΑ-Ω0-9]+/g,' ').trim().split(/\s+/).map(w=>roman[w]||w);
@@ -39,6 +39,8 @@ function findCars(b,s){
   const families=ddtUnits.filter(x=>x.projects.some(p=>m.projects.includes(p))).map(x=>x.family).join(' ');
   const tokens=modelTokens([families,carLabel(m),m.aliases,m.terms,m.projects.join(' '),m.samples,variant(m),g.code,projectTitle(m),dciOnly(m)?'':'1461',m.brand==='Mercedes-Benz'?'':'dCi'].join(' '));
   if(power&&!tokens.includes(power)&&!(applications[m.id]||[]).some(a=>a.hp.includes(+power))&&!query.length)return false;
+  if(query.includes('F9Q')&&!f9qModels.has(m.id))return false;
+  if(query.includes('R9M')&&!r9mModels.has(m.id)&&!r9mDerived[m.id])return false;
   return query.every(t=>/^[1-5]$/.test(t)?modelTokens(m.name).includes(t):/^[0-9]{3}$/.test(t)?tokens.includes(t):tokens.some(u=>u.includes(t)));
  }).sort((a,b)=>(b.brand==='Renault')-(a.brand==='Renault')||a.brand.localeCompare(b.brand)||a.name.replace(' · Ινδία',' III').localeCompare(b.name.replace(' · Ινδία',' III'),'en',{numeric:true}));
 }
@@ -88,7 +90,7 @@ function pickCar(id,key='',restore=false){
  const suffix=filters.tokens.find(t=>m?.samples.split(' ').includes(t));
  carDraft={model:m?.id||'',project:m?.projects.includes(key)?key:m?.projects[0]||'',
   manual:old.manual??(m?'':old.vehicle||''),year:old.year||(!restore&&m?filters.year:''),
-  motor:old.motor||(!restore&&suffix?'K9K '+suffix:''),power:old.power||(!restore&&m?filters.power:''),
+  motor:old.motor||(!restore&&filters.tokens.includes('F9Q')&&f9qModels.has(m?.id)?'F9Q':!restore&&filters.tokens.includes('R9M')&&r9mModels.has(m?.id)?'R9M':!restore&&suffix?'K9K '+suffix:''),power:old.power||(!restore&&m?filters.power:''),
   ecu:u>=0?'ddt-'+u:'generic',method:old.method||'auto',protocol:old.protocol||'0'};
  showEngine();
 }
@@ -157,7 +159,7 @@ function showEngine(){
  ${auto?`<div class="methods" aria-label="Μέθοδος αναγνώρισης">${[['auto','Αυτόματα'],['old','Παλαιό · 2180'],['new','Νέο · UDS']].map(([k,name])=>`<button type="button" aria-pressed="${d.method===k}" data-method="${k}" onclick="setMethod('${k}')">${name}</button>`).join('')}</div>`:''}
  ${m?'<div class="suggestions" id="suggestions"></div>':''}</div>
  <details class="card pad mt" id="moreSettings"><summary>Κινητήρας και πρωτόκολλο</summary>
- <label for="motor">Κωδικός κινητήρα</label><input id="motor" maxlength="18" placeholder="${m?.brand==='Mercedes-Benz'?'π.χ. OM607':dciOnly(m)?'Κωδικός dCi':'π.χ. K9K 766'}" value="${esc(d.motor)}" oninput="carDraft.motor=this.value;refreshHint()">
+ <label for="motor">Κωδικός κινητήρα</label><input id="motor" maxlength="18" placeholder="${r9mDerived[m?.id]|| (r9mModels.has(m?.id)?'R9M':f9qModels.has(m?.id)?'F9Q':m?.brand==='Mercedes-Benz'?'π.χ. OM607':dciOnly(m)?'Κωδικός dCi':'π.χ. K9K 766')}" value="${esc(d.motor)}" oninput="carDraft.motor=this.value;refreshHint()">
  ${m?.samples?`<small class="legend">Ενδεικτικά K9K · ${esc(m.samples.split(' ').join(', '))}</small>`:''}
  <label for="protocol">Πρωτόκολλο ELM327</label><select id="protocol" onchange="carDraft.protocol=this.value">${['0','3','4','5','6','8'].map(k=>`<option value="${k}" ${d.protocol===k?'selected':''}>${protocols[k]||'Αυτόματη ανίχνευση'}</option>`).join('')}</select></details>
  <div class="profileActions"><button type="submit" class="action line">Αποθήκευση</button>
@@ -192,7 +194,7 @@ function saveSettings(event,start){
  if(!online||busy||playing||!$('picked').reportValidity())return;
  const d=carDraft,m=vehicleById(d.model),unit=unitForValue(d.ecu),auto=d.ecu==='generic';
  let motor=d.motor.trim().toUpperCase();
- if(!dciOnly(m)&&/^\d{3}$/.test(motor)&&m?.brand!=='Mercedes-Benz')motor='K9K '+motor;
+ if(!r9mModels.has(m?.id)&&!f9qModels.has(m?.id)&&!dciOnly(m)&&/^\d{3}$/.test(motor)&&m?.brand!=='Mercedes-Benz')motor='K9K '+motor;
  const vehicle=[m?m.brand+' '+projectTitle(m,d.project):d.manual.trim(),d.year,d.power?d.power+' hp':'',motor||(m?.brand==='Mercedes-Benz'&&!m.note.includes('/')?m.note:'')].filter(Boolean).join(' · ');
  const previous=prefs;
  prefs={model:d.model,project:d.project,manual:d.manual,year:d.year,power:d.power,motor,vehicle,auto,method:d.method,ddt:unit?.label||'',id:unit?'generic':d.ecu,protocol:d.protocol};

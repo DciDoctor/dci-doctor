@@ -23,7 +23,7 @@ function vehicleName(){return prefs.vehicle||liveVehicle()?.vehicle||'Επιλο
 function vinSuffix(){return currentVIN()?'VIN  •••'+currentVIN().slice(-6):'Χωρίς VIN'}
 function vehicleStrip(){
  const info=liveVehicle()?.autoInfo,match=!!liveVehicle()?.profileWarning;
- return `<button class="menuRow vehicleStrip" onclick="settings()">${ring('car')}<span class="grow"><b>${esc(vehicleName())}</b><small>${esc([vinSuffix(),match?'Ασυμφωνία':familyName(info?.family)].filter(Boolean).join(' · '))}</small></span>${icon('right')}</button>`;
+ return `<button class="menuRow vehicleStrip" onclick="settings()">${ring('car')}<span class="grow"><b>${esc(vehicleName())}</b><small>${esc([vinSuffix(),motorLabel(liveVehicle()),match?'Ασυμφωνία':familyName(info?.family)].filter(Boolean).join(' · '))}</small></span>${icon('right')}</button>`;
 }
 let ecuSeen=0;
 function ecuReply(){ecuSeen=Date.now();syncLink()}
@@ -73,7 +73,7 @@ function garageHome(){
  ${readingScreenRow()}
  ${liveAlerts.row()}
  ${menuRow('palette','Χρώματα εφαρμογής',palettes[palette][0],'colors()')}
- ${menuRow('info','Βοήθεια','Dci Doctor · 2.8.1 beta · dcidoctor','help()')}</div>
+ ${menuRow('info','Βοήθεια','Dci Doctor · 2.8.2 beta · dcidoctor','help()')}</div>
  ${txt('close',demo?'Τέλος επίδειξης':'Αποσύνδεση','disconnect()','mt')}`;
 }
 function linkSettings(){

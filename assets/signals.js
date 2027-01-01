@@ -177,7 +177,7 @@ function sigApply(book,n,val,t,at,source_ecu_id){
  }
  return ok;
 }
-async function sigBatch(j,book,batch){
+async function sigBatch(j,book,batch,onCurrentPacket){
  sigGuard(j);
  const rx=signalRoutes[book.index][2];
  let at=performance.now();
@@ -218,6 +218,7 @@ async function sigBatch(j,book,batch){
    if(src!==rx)ecuLive.foreign(src,cmd,h,at);
    else ecuLive.store.packet(ecuSource(src),cmd,h);
   }
+  if(onCurrentPacket&&map.has(rx))onCurrentPacket(n,rx,map.get(rx));
   count+=sigApply(book,n,map.get(rx)||'!SOURCE',Date.now(),at,ecuSource(rx));
  }
  if(!demo&&count)ecuReply();

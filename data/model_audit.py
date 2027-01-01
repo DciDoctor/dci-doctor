@@ -1,4 +1,4 @@
-"""Reviewed Kadjar, Clio, Scénic and Dacia audit bindings. Build against the same immutable pack used on the vehicle."""
+"""Reviewed multi-module audit bindings. Build against the same immutable pack used on the vehicle."""
 from collections import defaultdict
 from functools import lru_cache
 import gzip
@@ -10,6 +10,7 @@ ENDPOINTS = {'abs': ('01', '740', '760'), 'uch': ('26', '745', '765'),
              'upc': ('27', '74D', '76D'), 'cluster': ('51', '743', '763'),
              'hvac': ('29', '744', '764')}
 PROJECTS = ('HFE HFEPH2 X65 X85 X98 X98PH2 XJA XJAPH2 X84 X84PH2 X95 X95PH2 '
+            'X70 X70PH3 X76 X81 X81PH2 X81PH3 X81PH4 X83 X83PH2 X83PH3 X38 XFB XFBPH2 XFC XFCPH2 XFD XFDPH2 XFF XFFPH2 X82 X82PH2 XZG XZGPH2 '
             'XFA XFAPH2 X79 X79PH2 XJD X1310 X90 X52 XJI X67 X92').split()
 # key, request, source field, engineering unit in the pack. Check the full
 # response and the source-specific layout again when building the profile.
@@ -110,6 +111,7 @@ def extend(root, extra, catalog):
             pack.seek(pos)
             return gzip.decompress(pack.read(size)).decode().splitlines()
 
+        extend_engines(root, extra, catalog, routes, record)
         for project in PROJECTS:
             for role, (address, tx, rx) in ENDPOINTS.items():
                 found = [i for i, r in enumerate(routes) if r[:4] == [project, tx, rx, address] and r[5] == 'CAN']
@@ -162,3 +164,79 @@ def extend(root, extra, catalog):
                     merged[name, ix, method].append(identity)
                 extra['projects'].setdefault(project, {})[role] = [
                     [name, sorted(ids), ix, method] for (name, ix, method), ids in merged.items()]
+
+
+# Each record (including shared books) must describe the whole field.
+# R9M and K9K can share a Bosch ECU family. No mapping is selected by
+# displacement, motor code or vehicle name.
+BOSCH_FIELDS = {
+    'ecm.rail_target': ('222802', {'Rail pressure setpoint.value'}, 'bar', 1, 0, 1),
+    'ecm.egr_target': ('222408', {'EGR valve position setpoint.value'}, '%', 1, -32768, 100),
+    'ecm.throttle_target': ('222405', {'Inlet throttle position setpoint.value'}, '%', .0488, -1599.054, 1),
+    'ecm.maf': ('22F410', {'Air flow rate from mass air flow sensor (OBD$F410)',
+                           '$01 - Air flow rate from mass air flow sensor (OBD$F410)'}, 'g/s', 1, 0, 100),
+}
+
+
+def bosch_bindings(requests, catalog):
+    result = {}
+    for key, (cmd, labels, unit, scale, offset, divisor) in BOSCH_FIELDS.items():
+        rows = [(size, fs) for c, size, fs in requests if c == cmd]
+        if len(rows) != 1 or rows[0][0] != 5 or len(rows[0][1]) != 1:
+            continue
+        name, *layout = rows[0][1][0]
+        if name not in labels or layout != [unit, 24, 16, 4, scale, offset, divisor, None]:
+            continue
+        assert catalog[key]['unit'] == unit
+        result[key] = dict(cmd=cmd, field=name, length=2, bit=0, bits=16,
+                           scale=scale, offset=offset, divisor=divisor, invalid=[65535])
+    return result
+
+
+def extend_engines(root, extra, catalog, routes, record):
+    text = (root/'assets/fleetIndex.js').read_text(encoding='utf-8')
+    index = json.JSONDecoder().raw_decode(text.split('fleetIndex=', 1)[1])[0]
+    lookup = defaultdict(set)
+    for route, table in index['byRoute'].items():
+        project, tx, rx, address, _, protocol = routes[int(route)][:6]
+        if project not in PROJECTS or (tx, rx, address, protocol) != ('7E0','7E8','7A','CAN'):
+            continue
+        for token, uid in table.items():
+            lookup[project, index['tokens'][int(token)]].add(uid)
+
+    @lru_cache(maxsize=None)
+    def verified(uid):
+        requests = json.loads(record(uid)[1])[1]
+        return bosch_bindings(requests, catalog)
+
+    # Optional identity text, never an instrument or a license to pick a book.
+    # Retain only dictionaries with 21 explicitly defined ASCII octets.
+    extra['engineNames'] = {}
+    for uid in sorted({next(iter(v)) for v in lookup.values() if len(v) == 1}):
+        rows = [i for i, (cmd, size, fields) in enumerate(json.loads(record(uid)[1])[1])
+                if cmd == '22F80A' and size == 24 and len(fields) == 21
+                and {f[0] for f in fields} == {f'$09 - systemNameorEngineType.{j:02d}' for j in range(21)}
+                and all(f[1:] == ['', 24 + j*8, 8, 8, 1, 0, 1, None]
+                        for j, f in enumerate(fields))]
+        if len(rows) == 1:
+            extra['engineNames'][uid] = rows[0]
+
+    for project in PROJECTS:
+        roles = extra['projects'].get(project, {})
+        if not roles.get('ecm'):
+            continue
+        updated = []
+        for name, ids, old_ix, method in roles['ecm']:
+            groups = defaultdict(list)
+            for identity in ids:
+                uids = lookup.get((project, 'CAN:'+identity))
+                fields = dict(extra['fields'][old_ix])
+                if uids and len(uids) == 1 and identity.split(':')[2] in ('170B','170C'):
+                    for key, spec in verified(next(iter(uids))).items():
+                        if not any(v['cmd'] == spec['cmd'] for v in fields.values()):
+                            fields.setdefault(key, spec)
+                if fields not in extra['fields']:
+                    extra['fields'].append(fields)
+                groups[extra['fields'].index(fields)].append(identity)
+            updated.extend([name, group, ix, method] for ix, group in groups.items())
+        roles['ecm'] = updated

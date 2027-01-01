@@ -29,9 +29,9 @@ for i,r in enumerate(routes):
  for token,uid in index['byRoute'].get(str(i),{}).items():
   assert mappings[index['tokens'][int(token)]]=={uid}
   by_uid.setdefault(uid,i)
-assert len(projects)==83 and len(by_uid)==232
+assert len(projects)==83 and len(by_uid)==240
 print('Verified',len(eligible),'non-SRS catalog routes in',len(projects),'projects,',sum(map(len,index['byRoute'].values())),'exact engine route/identity pairs')
-relevant=set(index['roles'])|set('222002 222003 222009 22240B 222001 222007 22240D 222801 22F410 22F442 22F404 22F42C 22F446 22F45E 21A0 21A1 21A2 2171 2121 22FD07 22FD08 22FD09 22FD0A 22FD38 22FD39 22FD3A 22FD3B 222831 222832 222833 222834'.split())
+relevant=set(index['roles'])|set('222002 222003 222009 22240B 222001 222007 22240D 222801 22F410 22F442 22F404 22F42C 22F446 22F45E 21A0 21A1 21A2 21A3 21A6 21A9 21AA 2171 2121 22FD07 22FD08 22FD09 22FD0A 22FD38 22FD39 22FD3A 22FD3B 222831 222832 222833 222834'.split())
 layouts=[]
 for uid,i in by_uid.items():
  rows=json.loads(record(uid)[1])[1]
