@@ -16,6 +16,13 @@ function frames(raw,cmd){
    numbered=null;
  }
  for(let line of raw.toUpperCase().split(/[\r\n>]+/)){
+   // Some adapters print one extra CAN DLC digit. Accept it only
+   // in a dedicated column, never by guessing from the payload.
+   const dlc=line.replace(/SEARCHING\.*/g,'').trim().match(/^(7E[89A-F]|18DAF1[0-9A-F]{2})\s+([0-9A-F])\s+((?:[0-9A-F]{2}\s*)+)$/);
+   if(dlc){
+    if(!/^[1-8]$/.test(dlc[2])||dlc[3].replace(/\s/g,'').length!==Number(dlc[2])*2){bad=true;continue}
+    line=dlc[1]+dlc[3];
+   }
    let s=line.replace(/SEARCHING\.*|BUS INIT[^:]*:\s*OK/g,'').replace(/\s/g,'');
    if(!s||s===cmd||s==='OK')continue;
    if(/STOPPED|ERROR|BUSINIT|BUFFERFULL|CANERROR|UNABLE|DATAERROR/.test(s)){bad=true;continue}

@@ -58,3 +58,4 @@ python3 -u tests/language.py
 python3 -u tests/car_projection.py
 node tests/trip_core.js
 python3 -u tests/trip_ui.py
+python3 -u tests/qashqai.py

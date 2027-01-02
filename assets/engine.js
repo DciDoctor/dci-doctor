@@ -89,8 +89,11 @@ async function ensureProtocol(g,manual){
  }
  if(!/OK/i.test(await send('ATH0',g))||!/OK/i.test(await send('ATSP'+manual,g)))throw Error('Δεν εφαρμόστηκε το πρωτόκολλο OBD. Έλεγξε τη ρύθμιση στο προφίλ.');
  let r=await send('0100',g);
- const dp=(await send('ATDPN',g)).toUpperCase().replace(/\s|ATDPN/g,'').replace(/^A/,'');
- const detected=manual==='0'?dp:manual;
+ const initialOBD=!!payload(r,'0100');
+ const dp=(await send('ATDPN',g)).toUpperCase().replace(/[\s>]|ATDPN/g,'').replace(/^A/,'');
+ const retryCAN=manual==='0'&&!initialOBD&&['0','?',''].includes(dp);
+ if(retryCAN&&!/OK/i.test(await send('ATSP6',g)))throw Error('Δεν εφαρμόστηκε το πρωτόκολλο OBD.');
+ const detected=retryCAN?'6':manual==='0'?dp:manual;
  if(!protocols[detected])throw Error('Ο ELM327 παραμένει συνδεδεμένος. Δεν αναγνωρίστηκε πρωτόκολλο κινητήρα. Έλεγξε την ανάφλεξη ή το πρωτόκολλο στο προφίλ.');
  const useCan=Number(detected)>=6,usePhysical=['6','8'].includes(detected);
  if(useCan&&!/OK/i.test(await send('ATH1',g)))throw Error('Ο ELM δεν υποστηρίζει αναγνώριση της μονάδας CAN.');
@@ -102,18 +105,54 @@ async function ensureProtocol(g,manual){
  }
  // A recognized protocol can still serve other modules if the engine does not support PID 00.
  const continueNetwork=prefs.project&&carNetworks[prefs.project]?.[0].length&&dp===detected;
- if(!payload(r,'0100')&&!continueNetwork&&!(manual!=='0'&&(usePhysical||['4','5'].includes(detected))))throw Error('Δεν απάντησε η ECU κινητήρα. Έλεγξε την ανάφλεξη και το πρωτόκολλο στο προφίλ. Η σύνδεση με τον ELM327 παραμένει ενεργή.');
+ let confirmed=usePhysical?!!payload(r,'0100','7E8'):!!payload(r,'0100');
+ // A missing physical PID bitmap must not block VIN or actual measurements.
+ if(usePhysical&&!confirmed){
+  confirmed=initialOBD||payload(await send('010C',g),'010C','7E8')?.length===2;
+  // Only provisional until the VIN/engine query below. Never reuse
+  // a previous vehicle's readings or identity as proof of communication.
+  if(!confirmed&&manual==='0'){
+   confirmed=!!readVinPacket(await send('22F190',g),'22F190','7E8')||
+             !!readVinPacket(await send('0902',g),'0902','7E8');
+   if(!confirmed)confirmed=await functionalOBD(g,async()=>{
+    if(payload(await send('010C',g),'010C','7E8')?.length===2)return true;
+    return !!readVinPacket(engineOnly(await send('0902',g),'7E8'),'0902','7E8');
+   });
+  }
+ }
+ if(!confirmed&&!continueNetwork&&!(manual!=='0'&&(usePhysical||['4','5'].includes(detected))))throw Error('Δεν απάντησε η ECU κινητήρα. Έλεγξε την ανάφλεξη και το πρωτόκολλο στο προφίλ. Η σύνδεση με τον ELM327 παραμένει ενεργή.');
  if(g!==epoch)throw Error('Διακοπή');
  proto=detected;canMode=useCan;physical=usePhysical;protocolSetting=manual;
 }
 
+// The current reader owns the ELM until the physical header is restored.
+async function functionalOBD(g,run,optional=false){
+ const ok=raw=>/^OK>?$/i.test(raw.replace(/\s/g,''));
+ if(g!==epoch||!online||demo||!engineHeader)throw Error('Διακοπή');
+ try{
+  if(!ok(await send('ATSH7DF',g))){
+   if(optional)return '';
+   throw Error('Δεν επιβεβαιώθηκε η διεύθυνση OBD.');
+  }
+  return await run();
+ }finally{
+  if(g===epoch&&online&&!ok(await send('ATSH7E0',g))){
+   resetProtocol();
+   const err=Error('Απέτυχε η επαναφορά της διεύθυνσης κινητήρα. Συνδέσου ξανά.');
+   err.linkLost=true;throw err;
+  }
+ }
+}
 function source(){return physical?'7E8':canMode?'18DAF110':undefined}
 function readPayload(raw,cmd){return payload(raw,cmd,source())}
 function scoped(raw){
  if(!canMode)return raw;
+ return engineOnly(raw,source());
+}
+function engineOnly(raw,rx){
  const lines=raw.toUpperCase().split(/[\r\n]+/).filter(l=>{
   let s=l.replace(/SEARCHING\.*|\s/g,'');
-  return !/^(7E[89A-F]|18DAF1[0-9A-F]{2})/.test(s)||s.startsWith(source());
+  return !/^(7E[89A-F]|18DAF1[0-9A-F]{2})/.test(s)||s.startsWith(rx);
  });
  return lines.join('\r');
 }
@@ -286,6 +325,12 @@ async function readGauges(g,tag){
   while(current()){startVehicleRead();nextSensorTurn();await sleep(250)}
   return;
  }
+ if(physical&&!demo&&reading?.obdFunctional&&qashqaiMatch(reading))
+  return functionalOBD(g,()=>readStandardGauges(g,current,true));
+ return readStandardGauges(g,current,false);
+}
+async function readStandardGauges(g,current,functional){
+ if(!current())return;
  cluster.start();
  playing=true;lastError='';render();
  while(current()){
@@ -293,6 +338,7 @@ async function readGauges(g,tag){
   const list=measureGroups(),missing=new Set();
   for(const [cmd,ids] of trip.requests(list)){
    if(!current())return;
+   if(functional&&!/^01[0-9A-F]{2}$/.test(cmd))continue;
    const at=performance.now(),raw=await send(cmd,g);
    if(!current())return;
    const a=ecuLive.response(raw,cmd,at);
@@ -310,7 +356,7 @@ async function readGauges(g,tag){
    if(a)fleet.confirm(cmd);
    if(!a&&/^\s*NO\s*DATA\s*>?\s*$/i.test(raw))missing.add(cmd);
    else missing.delete(cmd);
-   if(current()&&!demo)await liveAlerts.poll(g,current);
+   if(current()&&!demo&&!functional)await liveAlerts.poll(g,current);
    if(current())nextSensorTurn();
    await sleep(60);
   }

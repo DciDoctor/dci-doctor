@@ -57,10 +57,22 @@ function workRender(){
  $('main').innerHTML=uiLang.html(ecuLive.selected()?error+ecuLive.view():tab===7?garageHome():tab===8?sensorAudit.page():error+gauges());
  if(tab===1&&plot)paintPlot();
 }
+function nissanVinView(r){
+ if(!qashqaiMatch(r)||r.vin!==sessionVIN||!motorLabel(r))return '';
+ const t=(el,en)=>uiLang.code==='en'?en:el;
+ const labels=Object.keys(r.vinSources).map(c=>c==='0902'?'OBD':'UDS');
+ return `<details class="card pad mt" id="nissanIdentity">
+  <summary>${t('Προβολή VIN και κινητήρα','Show VIN and engine')}</summary>
+  <p class="mono" dir="ltr">${esc(r.vin)}</p>
+  ${kv(t('Κινητήρας από VIN','Engine from VIN'),motorLabel(r))}
+  ${kv(t('Ανάγνωση VIN','VIN reading'),labels.join(' + '))}
+  ${kv(t('Πρωτόκολλο','Protocol'),protocols[proto]||'OBD')}
+ </details>`;
+}
 function garageHome(){
  const saved=recordings().length;
  const sessions=meterSessions();
- return titleStrip('Όχημα & ρυθμίσεις')+sectionLabel('Το αυτοκίνητό μου')+vehicleStrip()+
+ return titleStrip('Όχημα & ρυθμίσεις')+sectionLabel('Το αυτοκίνητό μου')+vehicleStrip()+nissanVinView(liveVehicle())+
  (liveVehicle()?.profileWarning?notice(esc(liveVehicle().profileWarning),'warn'):'')+
  `<div class="menuList mt">
  ${menuRow('history','Ιστορικό μετρήσεων',sessions.length?'Αναγνώσεις οχήματος · '+sessions.length:'Τιμές αισθητήρων ανά ημερομηνία','showSessions()')}
@@ -73,7 +85,7 @@ function garageHome(){
  ${readingScreenRow()}
  ${liveAlerts.row()}
  ${menuRow('palette','Χρώματα εφαρμογής',palettes[palette][0],'colors()')}
- ${menuRow('info','Βοήθεια','Dci Doctor · 2.8.4 beta · Dcidoctor','help()')}</div>
+ ${menuRow('info','Βοήθεια','Dci Doctor · 2.8.5 beta · Dcidoctor','help()')}</div>
  ${txt('close',demo?'Τέλος επίδειξης':'Αποσύνδεση','disconnect()','mt')}`;
 }
 function linkSettings(){

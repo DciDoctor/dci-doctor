@@ -72,7 +72,7 @@ const cluster=(()=>{
   {id:'volt',label:'Μπαταρία',unit:'V',min:6,max:18,ticks:6,precision:2}
  ];
  const fast=250,slow=1500;
- const period={'010C':fast,'010B':fast,'0133':slow,'222005':slow,'222439':slow};
+ const period={'010C':fast,'010B':fast,'0133':slow,'0142':slow,'222005':slow,'222439':slow};
  let jobs=[],next={},refresh=0;
  function clear(){
   dashboardFocus.reset();
@@ -92,6 +92,7 @@ const cluster=(()=>{
   trip.start();
   jobs=['010C','010B','0133'];
   if(verified('222005','V'))jobs.push('222005');
+  else if(qashqaiMatch(reading)&&reading.vin===sessionVIN)jobs.push('0142');
   if(verified('222439','°C'))jobs.push('222439');
   // Expire the display even if an ELM request stalls. This issues no commands.
   refresh=setInterval(()=>{paint();ecuLive.update();trip.paint()},250);
@@ -104,9 +105,9 @@ const cluster=(()=>{
   return (map-baro)/100;
  }
  function readings(now=performance.now()){
-  const get=cmd=>fresh(cmd,now),battery=get('222005');
+  const get=cmd=>fresh(cmd,now),ecu=jobs.includes('0142');
   return {heat:get('222439'),rpm:get('010C'),boost:relative(get('010B'),get('0133')),
-    volt:battery,source:'Μπαταρία'};
+    volt:get(ecu?'0142':'222005'),source:ecu?'Τάση ECU':'Μπαταρία'};
  }
  function due(c,now){
   return !next[c]||now>=next[c];

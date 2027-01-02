@@ -3,7 +3,10 @@
 function readVinPacket(raw,c,src){
  const {packets,bad}=frames(raw,c);
  if(bad||!packets.length||packets.some(p=>p.src!==(src||'')))return '';
+ if(!['0902','22F190'].includes(c)||/NO\s*DATA/i.test(raw))return '';
  const list=packets.map(p=>p.data);
+ // A pending indication may precede, never replace, the final reply.
+ if(src)while(list.length&&pack(list[0])==='7F'+c.slice(0,2)+'78')list.shift();
  let a=[];
  if(c==='0902'&&list.length===5&&!src){
   if(!list.every((v,i)=>v.length===7&&v[0]===0x49&&v[1]===2&&v[2]===i+1))return '';
@@ -25,8 +28,22 @@ async function autoVIN(ask){
   const v=readVinPacket(await ask(c),c,source());
   if(v)sources[c]=v;
  }
+ let vinFunctional=false,obdFunctional=false;
+ const g=epoch;
+ const uds=sources['22F190'];
+ if(physical&&!demo&&!sources['0902']&&(!uds||qashqaiMatch({vin:uds,vinSources:sources}))){
+  // Mode 09 can be available only at the OBD functional address.
+  // Never send a UDS service there. Keep only the ECM's physical RX.
+  const v=readVinPacket(await functionalOBD(g,()=>ask('0902'),true),'0902','7E8');
+  if(v){sources['0902']=v;vinFunctional=true}
+ }
  const list=[...new Set(Object.values(sources))];
- return {vin:list.length===1?list[0]:'',vinConflict:list.length>1,vinSources:sources};
+ const result={vin:list.length===1?list[0]:'',vinConflict:list.length>1,vinSources:sources,vinFunctional};
+ if(physical&&!demo&&qashqaiMatch(result)){
+  const validRPM=raw=>/^410C[0-9A-F]{4}$/.test(routedPackets(raw,'010C','7E8').get('7E8')||'');
+  if(!validRPM(await ask('010C')))obdFunctional=validRPM(await functionalOBD(g,()=>ask('010C'),true));
+ }
+ return {...result,obdFunctional};
 }
 let sessionVIN='';
 function protectProfile(r){

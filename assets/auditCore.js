@@ -257,7 +257,7 @@ const auditCore=(()=>{
    const broadcast=role==='broadcast',m=broadcast?{tx:'7DF'}:p.modules[role];
    const start=io.now(),raw=await io.exchange(m.tx+'/'+cmd);
    io.guard();
-   const t={stage,module:role,tx:m.tx,request:cmd,at_ms:rounded(start-t0),elapsed_ms:rounded(io.now()-start),responses:[],result:'OK'};
+   const t={stage,module:role,tx:p.single&&io.functional?.(cmd)?'7DF':m.tx,request:cmd,at_ms:rounded(start-t0),elapsed_ms:rounded(io.now()-start),responses:[],result:'OK'};
    r.trace.push(t);
    const fail=note=>{t.result=note;return {data:null,note}};
    const parsed=p.book?raw:p.single?modulePackets(raw,cmd,m.rx):frames(raw,cmd),valid=[];
@@ -291,11 +291,14 @@ const auditCore=(()=>{
     variant:p.name,dtcs:[],dtc_read:'UNSUPPORTED',freeze_frames:[],sensors:{},note:p.book?'':'Μόνο αισθητήρες κινητήρα OBD · Ενδεικτικά όρια'};
    r.responders=[rx];
    if(!p.book){
-    const vin=(await ask('ecm','0902','discovery')).data;
-    if(vin?.length!==18||vin[0]!==1||String.fromCharCode(...vin.slice(1))!==io.vin)
+    const cmd=io.vinCommand==='22F190'?'22F190':'0902';
+    const rawVin=(await ask('ecm',cmd,'discovery')).data;
+    const vin=cmd==='0902'?(rawVin?.length===18&&rawVin[0]===1?rawVin.slice(1):null):rawVin;
+    if(vin?.length!==17||String.fromCharCode(...vin)!==io.vin)
      throw Error('Αδυναμία επαλήθευσης VIN κινητήρα.');
    }
-   await collect(p,r,{ecm:{signals:p.fields}},ask,io,duration,registry);
+   const poll=()=>collect(p,r,{ecm:{signals:p.fields}},ask,io,duration,registry);
+   if(io.withPoll)await io.withPoll(poll);else await poll();
    io.guard();return r;
   }
   io.update('Αναζήτηση μονάδων στο δίκτυο',2);

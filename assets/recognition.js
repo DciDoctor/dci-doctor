@@ -13,8 +13,12 @@ const partnerBodies=[
  [/^VF1[ABDEKL]A/, 'r-me1', false],
  [/^VF1JA/, 'r-sc1', false],
  [/^VF1JE/, 'r-es3', false],
- [/^SJN[FJ]E[AN]J10/, 'n-qa1', true],
- [/^SJNFD[AN]J11U/, 'n-qa2', true],
+ // Nissan Qashqai GI, Identification Information / VIN arrangement.
+ // The engine letter has different meanings across generations.
+ [/^SJN[FJ]C[AN]J10U/, 'n-qa1', 'K9K'],
+ [/^SJN[FJ]E[AN]J10/, 'n-qa1', 'R9M'],
+ [/^SJNFA[AN]J11[UAZ]/, 'n-qa2', 'K9K'],
+ [/^SJNFD[AN]J11[UAZ]/, 'n-qa2', 'R9M'],
  [/^JN1[JT]C[AN]T32U/, 'n-xt3', true],
  [/^VNV[FJ]40/, 'n-nv3', false],
  [/^ZFAF[FJ]L/, 'f-ta', false]
@@ -29,6 +33,13 @@ const mbSeries={
  '177':['m-a2'],'247':['m-b2'],'118':['m-cl2'],'205':['m-cd'],
  '447':['m-vi'],'470':['m-xd'],'415':['m-ci1'],'420':['m-ci2','m-t']
 };
+function qashqaiMatch(r){
+ const body=partnerBody(r?.vin);
+ if(!body||!['n-qa1','n-qa2'].includes(body[1])||r.demo||r.vinConflict||r.profileWarning||r.interrupted)return false;
+ const seen=Object.values(r.vinSources||{});
+ return (!r.model||r.model===body[1])&&!r.project&&seen.length>0&&seen.every(v=>v===r.vin)&&
+  (r.vinSources['0902']===r.vin||r.vinSources['22F190']===r.vin);
+}
 function mbVIN(vin){
  return /^(?:WD[BCDF]|W1[KNVWT]|VSA|4JG|55S)[A-HJ-NPR-Z0-9]{14}$/.test(vin||'');
 }
@@ -278,7 +289,7 @@ function recognitionSummary(){
  const vin=r?.vin&&!conflict?'VIN · •••'+r.vin.slice(-6):'';
  const info=r?.autoInfo||r?.verified;
  const ecu=info?.family&&!conflict?familyName(info.family):'';
- const label=conflict?'Χρειάζεται έλεγχος στοιχείων':!vin?'Χωρίς επιβεβαιωμένο VIN':demo?'Εικονικό όχημα':!model?'VIN διαθέσιμο · Άγνωστο μοντέλο':r?.via==='history'?'Αναγνώριση από ιστορικό VIN':r?.via==='type'?'Αναγνώριση από VIN και ECU':'Αυτόματη αναγνώριση';
+ const label=conflict?'Χρειάζεται έλεγχος στοιχείων':!vin?'Χωρίς επιβεβαιωμένο VIN':demo?'Εικονικό όχημα':!model?'VIN διαθέσιμο · Άγνωστο μοντέλο':r?.via==='history'?'Αναγνώριση από ιστορικό VIN':qashqaiMatch(r)?(uiLang.code==='en'?'Model and engine from VIN':'Μοντέλο και κινητήρας από VIN'):r?.via==='type'?'Αναγνώριση από VIN και ECU':'Αυτόματη αναγνώριση';
  return `<div class="vinAuto"><span class="iconbox">${icon(conflict?'warning':'chip')}</span><span class="grow"><small>${esc(label)}</small><b>${esc(!conflict&&model||'Γενική αναζήτηση')}</b><small class="mono">${esc([vin,motorLabel(r),ecu].filter(Boolean).join(' · '))}</small></span></div>`;
 }
 function moduleIdentity(m,key,vin){
@@ -336,6 +347,8 @@ function motorLabel(r){
  if(f9qModels.has(r.model)&&id?.transport==='CAN'&&id?.fingerprint&&
     ['X84','X84PH2'].includes(r.project)&&[1850,1851,1887,1895,1897].includes(fleet.resolve(r)?.uid))return 'F9Q 1.9 dCi';
  const partner=partnerBody(r.vin);
+ if(partner&&['n-qa1','n-qa2'].includes(partner[1]))
+  return r.model===partner[1]&&qashqaiMatch(r)?(partner[2]==='K9K'?'K9K 1.5 dCi':'R9M 1.6 dCi'):'';
  if(partner?.[2]&&r.model===partner[1]&&r.vinSources?.['0902']===r.vin)return 'R9M 1.6 dCi';
  const evidence=motorEvidence.get(r);
  return evidence?.r9m&&evidence.key===motorKey(r)?'R9M 1.6 dCi':'';

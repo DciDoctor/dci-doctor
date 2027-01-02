@@ -11,14 +11,14 @@ const mbLive=(()=>{
   ['Πεντάλ και ροπή','Pedal and torque','49 4A 4B 4C 5A 61 62 63'],
   ['Χρόνοι και φορτίο','Timing and load','1F 21 30 31 4D 4E 43 0E']
  ].map(([el,en,pids])=>({el,en,commands:pids.split(' ').map(pid=>'01'+pid)}));
- const title=()=>T('Μονάδες Mercedes-Benz · OBD','Mercedes-Benz modules · OBD');
+ const title=()=>qashqaiMatch(reading)?T('Μονάδες Nissan · OBD','Nissan modules · OBD'):T('Μονάδες Mercedes-Benz · OBD','Mercedes-Benz modules · OBD');
  let tick,owner=null;
  const idOf=(rx,c)=>'MB_'+rx+'_'+c;
  const stale=c=>['010C','010D','0123'].includes(c)?3000:6000;
  function available(){
   const r=reading;
   return !!(online&&native&&!demo&&canMode&&/^[6789]$/.test(proto)&&physical===/[68]/.test(proto)&&
-   r&&!r.demo&&!r.interrupted&&!r.vinConflict&&!r.profileWarning&&mbVIN(r.vin)&&r.vin===sessionVIN&&
+   r&&!r.demo&&!r.interrupted&&!r.vinConflict&&!r.profileWarning&&(mbVIN(r.vin)||qashqaiMatch(r))&&r.vin===sessionVIN&&
    r.vin===connectedVehicle?.vin&&Object.values(r.vinSources||{}).includes(r.vin)&&
    (!r.model||vinModelFits(r.vin,r.model,r.project)));
  }

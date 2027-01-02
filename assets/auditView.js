@@ -15,7 +15,7 @@ const sensorAudit=(()=>{
  function standardReady(r){
   return native&&online&&r===reading&&!r?.interrupted&&!r?.network?.error&&
     !r?.demo&&!r?.vinConflict&&!r?.profileWarning&&!!r?.vin&&r.vin===sessionVIN&&
-    r.vin===connectedVehicle?.vin&&r.vinSources?.['0902']===r.vin&&
+    r.vin===connectedVehicle?.vin&&(r.vinSources?.['0902']===r.vin||qashqaiMatch(r))&&
     r.autoInfo?.address!=='15'&&vinModelFits(r.vin,r.model,r.project);
  }
  function unavailable(){
@@ -126,11 +126,25 @@ const sensorAudit=(()=>{
     const rx=canMode?source():ecuLive.engine()?.split(':')[1];
     guard();
     profile=auditCore.obdProfile(auditProfiles.X95,rx);
+    const q=physical&&rx==='7E8'&&qashqaiMatch(j.scan);
+    io.vinCommand=q&&!j.scan.vinSources['0902']?'22F190':'0902';
+    let pollingFunctional=false;
+    // Keep a single header for a complete Mode 01 polling interval.
+    if(q&&j.scan.obdFunctional)io.withPoll=poll=>functionalOBD(j.epoch,async()=>{
+     pollingFunctional=true;
+     try{guard();return await poll()}finally{pollingFunctional=false}
+    });
+    io.functional=cmd=>!!(physical&&rx==='7E8'&&(cmd==='0902'?j.scan.vinFunctional:q&&j.scan.obdFunctional&&cmd.startsWith('01')));
     io.exchange=async route=>{
      guard();
      const cmd=route.split('/')[1];
-     if(!standardReady(j.scan)||!(/^(?:0902|01(?:05|0B|0C|0D|0F|10|23|33|42|5C))$/.test(cmd)))
+     if(!standardReady(j.scan)||!(cmd===io.vinCommand||/^01(?:05|0B|0C|0D|0F|10|23|33|42|5C)$/.test(cmd)))
       throw Error('Αδυναμία επαλήθευσης VIN κινητήρα.');
+     if(pollingFunctional){
+      if(!cmd.startsWith('01')||!io.functional(cmd))throw Error('Διακοπή ελέγχου.');
+      return send(cmd,j.epoch);
+     }
+     if(io.functional(cmd))return functionalOBD(j.epoch,()=>{guard();return send(cmd,j.epoch)});
      return send(cmd,j.epoch);
     };
    }
