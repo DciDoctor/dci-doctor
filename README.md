@@ -1,24 +1,25 @@
-# Dci Doctor Plus 2.8.3 beta
+**Android 8+ · Ελληνικά / English · Dcidoctor**
 
-[Λήψη για Android / Download APK](https://github.com/DciDoctor/dci-doctor/releases/download/plus-v2.8.3-beta/Dci-Doctor-Plus-v2.8.3.apk) · [SHA-256](SHA256SUMS)
+Κατέβασε το **Dci-Doctor-Plus-v2.8.4.apk** για ενημέρωση του Plus 2.8.3. Η εφαρμογή ανοίγει χωρίς κωδικό και εγκαθίσταται δίπλα στην απλή έκδοση.
 
-**Android 8+ · Ελληνικά / English · dcidoctor**
+### Διαγραφή σφαλμάτων
 
-Εγκατέστησε το **Dci-Doctor-Plus-v2.8.3.apk** από τα αρχεία της έκδοσης. Το Plus ανοίγει χωρίς κωδικό και εγκαθίσταται δίπλα στο Dci Doctor 2.8.3.
+Στην πρώτη διαγραφή διάβασε τους όρους, σημείωσε το πλαίσιο αποδοχής και πάτησε **Συνέχεια**. Η αποδοχή αποθηκεύεται στη συσκευή και δεν εκτελεί διαγραφή. Στη χειροκίνητη επιλογή επιβεβαιώνεις τον συγκεκριμένο κωδικό, όπου υποστηρίζεται. Στην ομαδική επιλογή επιβεβαιώνεις όλους τους κωδικούς των επιλέξιμων μονάδων μαζί.
 
-### Σφάλματα
+Η διαγραφή μπορεί να αφαιρέσει αποθηκευμένα διαγνωστικά δεδομένα. Δεν επισκευάζει τη βλάβη. Η λειτουργία έχει δοκιμαστεί σε εικονικές μονάδες.
 
-- Πάτησε **Σφάλματα → Έλεγχος μονάδων** για να δεις τους κωδικούς των μονάδων που απάντησαν σε έναν πίνακα. Η σάρωση κάνει μόνο ανάγνωση.
-- Στη **Χειροκίνητη** διαγραφή επιλέγεις έναν κωδικό. Αν η μονάδα απορρίψει το αίτημα, το Plus δεν προχωρά σε γενική διαγραφή.
-- Στην **Αυτόματη** διαγραφή επιβεβαιώνεις μία φορά τη διαγραφή όλων των κωδικών στις επιλέξιμες μονάδες. Το Plus κρατά τοπικό αντίγραφο της λίστας και διαβάζει ξανά τις μονάδες. Το αντίγραφο δεν επαναφέρει τη μνήμη βλαβών.
-- Η διαγραφή απαιτεί επιβεβαιωμένη ταυτότητα μονάδας, συμφωνία VIN, μηδενική ταχύτητα και σβηστό κινητήρα. Οι αερόσακοι και οι μονάδες K-Line παραμένουν μόνο για ανάγνωση.
+### Μετρήσεις
 
-**Δοκιμαστική έκδοση.** Οι έλεγχοι έγιναν με εικονικές μονάδες. Δεν έχει επιβεβαιωθεί σε πραγματικό όχημα ή τηλέφωνο Android. Η διαγραφή μπορεί να αφαιρέσει διαγνωστικά δεδομένα και να επαναφέρει την ετοιμότητα συστημάτων. Δεν επισκευάζει τη βλάβη.
+- Νέα αρχική εικόνα με μοτέρ dCi και όνομα δημιουργού Dcidoctor.
+- Στις συμβατές Mercedes-Benz άνοιξε **Μετρήσεις → Λοιπά → Μονάδες Mercedes-Benz · OBD** ή τον **Έλεγχο αισθητήρων**. Οι ενεργές μετρήσεις και τα γραφήματα εμφανίζονται χωριστά για κάθε διεύθυνση CAN.
+- Η αναγνώριση μέσω VIN περιλαμβάνει 13 καταχωρίσεις μοντέλων και γενεών. Citan και T-Class W420 χρησιμοποιούν κοινό προφίλ όταν δεν έχει επιβεβαιωθεί η παραλλαγή.
+
+Οι δοκιμές έγιναν με εικονικό ELM327 σε CAN 11 και 29 bit. Οι διαθέσιμες μετρήσεις εξαρτώνται από το όχημα, τον αντάπτορα και τις μονάδες που απαντούν. Δεν έχει επιβεβαιωθεί η κάλυψη όλων των μονάδων σε πραγματική Mercedes-Benz.
 
 ### English
 
-Download **Dci-Doctor-Plus-v2.8.3.apk** below. No password is required. Plus installs alongside the standard app. Use **Faults → Scan modules** for a combined table. Confirm a single code where supported or clear all eligible modules in one operation. The app records the list and reads the modules again. SRS and K-Line remain read-only.
+Install **Dci-Doctor-Plus-v2.8.4.apk** to update Plus 2.8.3. No password is required. Accept the fault clearing terms once on your device. Each single or group clear still requires explicit confirmation. Clearing can erase stored diagnostic data and does not repair faults.
 
-**Beta tested with simulations only.** Physical Android and vehicle compatibility are unverified. Clearing can erase diagnostic data and reset readiness. Keep the vehicle parked with the engine off.
+New dCi engine artwork and Mercedes-Benz OBD readings grouped by CAN responder, with graphs and VIN matching for 13 model entries. Tested on simulated 11-bit and 29-bit CAN networks. Full module coverage on physical vehicles is unverified.
 
-The GitHub-generated archives contain release information and the checksum. Install the APK.
+The automatically generated archives contain only the release notes and checksum. Download the APK to install Plus.
