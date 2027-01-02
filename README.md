@@ -1,26 +1,34 @@
 # Dci Doctor
 
-**Android 2.8.4 beta · Ελληνικά / English · [Dcidoctor](https://github.com/DciDoctor)**
+**Android 2.8.5 beta · Ελληνικά / English · [Dcidoctor](https://github.com/DciDoctor)**
 
 | Εφαρμογή | Λήψη για Android 8+ | Περιεχόμενο |
 | --- | --- | --- |
-| Dci Doctor | [Dci-Doctor-v2.8.4.apk](https://github.com/DciDoctor/dci-doctor/releases/download/v2.8.4-beta/Dci-Doctor-v2.8.4.apk) | Ζωντανές μετρήσεις, έλεγχος αισθητήρων και υπολογιστής ταξιδιού. Μόνο ανάγνωση. |
+| Dci Doctor | [Dci-Doctor-v2.8.5.apk](https://github.com/DciDoctor/dci-doctor/releases/download/v2.8.5-beta/Dci-Doctor-v2.8.5.apk) | Ζωντανές μετρήσεις, έλεγχος αισθητήρων και υπολογιστής ταξιδιού. Μόνο ανάγνωση. |
 
-[Ιστότοπος](https://dci-doctor.bronzewoodpecker2048.chatgpt.site/) · [Σημειώσεις έκδοσης και SHA-256](https://github.com/DciDoctor/dci-doctor/releases/tag/v2.8.4-beta)
+[Ιστότοπος](https://dci-doctor.bronzewoodpecker2048.chatgpt.site/) · [Σημειώσεις έκδοσης και SHA-256](https://github.com/DciDoctor/dci-doctor/releases/tag/v2.8.5-beta)
 
-Για να ενημερώσεις την 2.8.3, άνοιξε το APK της 2.8.4 και πάτησε «Ενημέρωση».
+Για να ενημερώσεις την 2.8.4, άνοιξε το αρχείο της 2.8.5 και πάτησε «Ενημέρωση».
 
 ![Dci Doctor με κινητήρα dCi](docs/dci-cover.png)
 
-## Τι άλλαξε στην 2.8.4 beta
+## Τι άλλαξε στην 2.8.5 beta
+
+- **Nissan Qashqai J10 και J11 με K9K 1.5 dCi ή R9M 1.6 dCi**. Στην καρτέλα **Όχημα → Προβολή VIN και κινητήρα** μπορείς να ελέγξεις τον πλήρη αριθμό πλαισίου και τον κινητήρα που αντιστοιχεί στο VIN.
+- Η εφαρμογή δοκιμάζει και τη γενική διεύθυνση OBD όταν χρειάζεται. Οι στροφές και η τάση ECU προέρχονται από τη μονάδα κινητήρα. Στις **Μετρήσεις → Λοιπά → Μονάδες Nissan · OBD** βλέπεις χωριστά τις μονάδες που απαντούν.
+- Πέρασαν 14 σενάρια με προσομοίωση ELM327. Εκκρεμεί επιβεβαίωση σε πραγματικό Qashqai. Η αντιστοίχιση του VIN από μόνη της δεν επιβεβαιώνει την έκδοση λογισμικού κάθε μονάδας.
+
+**English** · Qashqai J10 and J11 with K9K or R9M engines now support additional VIN and OBD reading paths. Open **Vehicle → Show VIN and engine** to review identification. Supported OBD responders are listed individually under **Live data → Other → Nissan modules · OBD**. Tested with a simulated ELM327. Physical vehicle validation is pending.
+
+## Προηγούμενες εκδόσεις
+
+### 2.8.4 beta
 
 - Νέα αρχική εικόνα με μοτέρ dCi και όνομα δημιουργού Dcidoctor.
 - Σε συμβατές Mercedes-Benz άνοιξε **Μετρήσεις → Λοιπά → Μονάδες Mercedes-Benz · OBD** ή τον **Έλεγχο αισθητήρων**. Οι ενδείξεις ομαδοποιούνται ανά διεύθυνση CAN. Πάτησε το εικονίδιο γραφήματος για την εξέλιξη μιας τιμής.
 - Η αντιστοίχιση του VIN καλύπτει 13 καταχωρίσεις μοντέλων και γενεών. Το Citan και η T-Class W420 μοιράζονται προφίλ μέχρι να επιβεβαιωθεί η παραλλαγή. Τα διαθέσιμα δεδομένα εξαρτώνται από τις μονάδες που απαντούν και τις συμβατές εκδόσεις λογισμικού. Δεν έχει επιβεβαιωθεί κάλυψη κάθε μονάδας.
 
-**Android 2.8.4 beta** · Download the APK above to update Dci Doctor 2.8.3. The app is read-only. Mercedes-Benz live readings appear under **Live data → Other** or **Sensors**, grouped by CAN responder. Vehicle and ECU support varies. Tests used simulated traffic, with no physical Mercedes-Benz validation.
-
-## Προηγούμενες εκδόσεις
+**Android 2.8.4 beta** · The app is read-only. Mercedes-Benz live readings appear under **Live data → Other** or **Sensors**, grouped by CAN responder. Vehicle and ECU support varies. Tests used simulated traffic, with no physical Mercedes-Benz validation.
 
 **Νέο στην 2.8.3 beta** · Μετρήσεις → Υπολογιστής ταξιδιού. Στο γρανάζι δήλωσε τη χωρητικότητα του ρεζερβουάρ, το απόθεμα, την τιμή πετρελαίου και προαιρετικά τη συνήθη κατανάλωση. Η αυτονομία σε km και μίλια αποτελεί εκτίμηση. Η εφαρμογή παραμένει μόνο για ανάγνωση.
 
@@ -91,7 +99,7 @@ python3 data/fleet_models.py
 
 ## Εγκατάσταση σε Android
 
-- Το APK περιλαμβάνει τα δεδομένα αισθητήρων. Η απλή έκδοση 2.8.4 beta έχει `versionCode 42`.
+- Το APK περιλαμβάνει τα δεδομένα αισθητήρων. Η απλή έκδοση 2.8.5 beta έχει `versionCode 43`.
 - Η παλαιότερη εφαρμογή `gr.k9k.doctor.modules` διατηρεί χωριστά το δικό της ιστορικό και τις δικές της ρυθμίσεις.
 
 ## Έλεγχοι Android Auto
