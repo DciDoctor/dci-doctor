@@ -36,7 +36,7 @@ function protectProfile(r){
  else if(!r.demo&&sessionVIN&&r.vin&&sessionVIN!==r.vin)reason='Άλλαξε το VIN στην ίδια σύνδεση. Έλεγξε το όχημα και συνδέσου ξανά.';
  else if(!r.demo&&typeof vinModelFits==='function'&&!vinModelFits(r.vin,r.model,r.project))reason='Το VIN δεν συμφωνεί με το μοντέλο οχήματος.';
  else if(r.autoInfo?.via==='mismatch')reason='Η ταυτότητα του εγκεφάλου διαφέρει από το επιλεγμένο μοντέλο.';
- else if(prior?.model&&r.model&&prior.model!==r.model)reason='Στο ιστορικό αυτό το VIN έχει ταυτοποιηθεί με άλλο μοντέλο.';
+ else if(prior?.model&&r.model&&prior.model!==r.model&&!(typeof mbHints==='function'&&mbHints(r.vin).length===2&&[r.model,prior.model].includes('m-w420')&&[r.model,prior.model].every(m=>['m-ci2','m-t','m-w420'].includes(m))))reason='Στο ιστορικό αυτό το VIN έχει ταυτοποιηθεί με άλλο μοντέλο.';
  else if(prior?.ddt&&r.ddt&&prior.ddt!==r.ddt)reason='Το ίδιο VIN είχε άλλη έκδοση ECU στο ιστορικό.';
  else if(r.verified?.via==='mismatch'||(r.verified?.label&&r.ddt&&r.verified.label!==r.ddt))reason='Η χειροκίνητη επιλογή διαφέρει από την αναγνωρισμένη ECU.';
  if(!r.demo&&!sessionVIN&&r.vin)sessionVIN=r.vin;

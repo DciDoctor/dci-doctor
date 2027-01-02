@@ -58,6 +58,7 @@ function matchedEngineIndex(r){
  if(!r||r.profileWarning||r.vinConflict||r.interrupted)return -1;
  const a=r.verified||r.autoInfo;
  if(!a||a.via!=='exact'||!a.label||r.ddt&&a.label!==r.ddt)return -1;
+ if(typeof mbVIN==='function'&&mbVIN(r.vin)&&(!r.project||!vinModelFits(r.vin,r.model,r.project)))return -1;
  const idx=unitId(a.label);
  if(idx<0||a.address==='15'||typeof dciAddresses!=='undefined'&&dciAddresses[idx]!=='7A')return -1;
  if(r.project&&!ddtUnits[idx].projects.includes(r.project))return -1;

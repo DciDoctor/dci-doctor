@@ -5,11 +5,12 @@ const ecuLive=(()=>{
  const sourceOf=book=>ecuSource(signalRoutes[book.index][2]);
  const engine=()=>ecuSource((typeof fleet!=='undefined'&&fleet.current()?.rx)||source()||kline);
  const inSection=()=>tab===8||tab===1&&panel===extraPanel;
- const selected=()=>chosen>=0&&inSection();
+ const selected=()=>(chosen>=0||chosen===-2)&&inSection();
  function leave(){originalKey=null;chosen=-1;page=0}
  const scope=b=>'fields/'+b.index+'/'+b.uid;
  const ttl=cmd=>['010C','010B','0123','222801'].includes(cmd)?3000:6000;
  function clearLive(){
+  mbLive.clear();
   if(ticker&&native&&!demo&&online)bridge('stopSignals').catch(()=>{});
   clearInterval(ticker);ticker=0;store.pause();
   if(plot)hide();
@@ -131,7 +132,7 @@ const ecuLive=(()=>{
  // Both entry points reuse the same foreground reader.
  function entry(){
   if(!inSection())return '';
-  return `<button type="button" class="activeSensors" id="activeSensors" onclick="ecuLive.open()" ${books.size?'':'hidden'}>
+  return (mbLive.available()?`<button type="button" class="activeSensors" id="mbActive" onclick="ecuLive.choose(-2)">${icon('chip')}<span>${mbLive.title()}</span>${icon('right')}</button>`:'')+`<button type="button" class="activeSensors" id="activeSensors"  onclick="ecuLive.open()" ${books.size?'':'hidden'}>
    ${icon('scan')}<span>Ενεργοί αισθητήρες</span>${icon('right')}</button>`;
  }
  function modules(){
@@ -144,7 +145,7 @@ const ecuLive=(()=>{
  }
  function choose(i,p=0){
   if(!online||!inSection()||busy||sensorAudit.running()||!Number.isInteger(p)||p<0)return;
-  if(i===-1?!selected():!books.has(i)||p*6>=books.get(i).plan.quick.length)return;
+  if(i===-1?!selected():i===-2?!mbLive.available()||p>=mbLive.count:!books.has(i)||p*6>=books.get(i).plan.quick.length)return;
   hide();finishLog();pause();originalKey=null;chosen=i;page=p;lastError='';
   render();topPage();
   if(tab===1||selected())watch();
@@ -152,6 +153,7 @@ const ecuLive=(()=>{
  function pageIds(b){return b.plan.quick.slice(page*6,page*6+6)}
  function view(){
   if(!selected())return '';
+  if(chosen===-2)return mbLive.view(page);
   const b=books.get(chosen),total=Math.ceil(b.plan.quick.length/6);
   return `<div class="spread wrap mb"><button class="text" id="closeActive" onclick="ecuLive.choose(-1)">‹ ${tab===8?'Έλεγχος αισθητήρων':'Λοιπά'}</button>
   <span id="fieldCount" class="tag"></span></div>
@@ -166,6 +168,7 @@ const ecuLive=(()=>{
   paintFields();
  }
  function plotDef(id){
+  if(chosen===-2&&selected())return mbLive.plotDef(id);
   const b=books.get(chosen);
   if(!b||b.scan!==reading||!selected())return null;
   const item=pageIds(b).flatMap(n=>b.groups[n]).find(x=>x.id===id);
@@ -191,6 +194,7 @@ const ecuLive=(()=>{
   if(out._last!==txt){out.innerHTML=uiLang.html(txt);out._last=txt}
  }
  async function run(g,current){
+  if(chosen===-2)return mbLive.run(g,current,page);
   const b=books.get(chosen);
   if(!b||b.scan!==reading||!sigEligible()||!signalProjectFits(chosen)||sigUnit(chosen)?.idConflict||sigUnit(chosen)?.badIdentity)throw Error('Η μονάδα χρειάζεται νέα αναγνώριση.');
   const j={stream:current,epoch:g,scan:reading};

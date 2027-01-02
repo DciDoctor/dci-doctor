@@ -22,7 +22,39 @@ const partnerBodies=[
 function partnerBody(vin){
  return /^[A-HJ-NPR-Z0-9]{17}$/.test(vin||'')?partnerBodies.find(([pattern])=>pattern.test(vin)):undefined;
 }
+// European series codes narrow down the body only. Do not select firmware,
+// an engine variant or a specific W420 name from those three digits.
+const mbSeries={
+ '176':['m-a1'],'246':['m-b1'],'117':['m-cl1'],'156':['m-gl'],
+ '177':['m-a2'],'247':['m-b2'],'118':['m-cl2'],'205':['m-cd'],
+ '447':['m-vi'],'470':['m-xd'],'415':['m-ci1'],'420':['m-ci2','m-t']
+};
+function mbVIN(vin){
+ return /^(?:WD[BCDF]|W1[KNVWT]|VSA|4JG|55S)[A-HJ-NPR-Z0-9]{14}$/.test(vin||'');
+}
+function mbHints(vin){
+ if(!mbVIN(vin)||!/^\d{6}/.test(vin.slice(3)))return [];
+ return (mbSeries[vin.slice(3,6)]||[]).map(vehicleById).filter(Boolean);
+}
+function mbProfile(vin,engine,archives){
+ const hints=mbHints(vin);
+ if(!hints.length)return null;
+ const prior=archives.filter(r=>!r.demo&&!r.interrupted&&!r.profileWarning&&!r.vinConflict&&r.vin===vin&&r.model&&r.vinVerified);
+ if(prior.some(r=>!vinModelFits(vin,r.model,r.project)))return {conflict:true};
+ const picked=new Set(prior.filter(r=>hints.some(m=>m.id===r.model)).map(r=>r.model));
+ if(picked.size>1)return {conflict:true};
+ const m=hints.length===1?hints[0]:vehicleById([...picked][0]||'m-w420');
+ const project=m.projects[0]||'';
+ const label=engine?.uniqueRead||engine?.label;
+ const unit=label?ddtUnits[unitId(label)]:null;
+ if(unit&&project&&!unit.projects.includes(project))return {conflict:true};
+ const now=vinEngineIdentity(engine);
+ if(prior.some(r=>now&&vinEngineIdentity(r.autoInfo)&&now!==vinEngineIdentity(r.autoInfo)))return {conflict:true};
+ return {model:m.id,project,via:'type'};
+}
+
 function vinModels(vin){
+ if(mbVIN(vin))return mbHints(vin);
  const partner=partnerBody(vin);
  if(partner)return [vehicleById(partner[1])];
  return Object.entries(vinTypeHints[vin.slice(0,3)]||{})
@@ -34,6 +66,11 @@ function vinModels(vin){
 function vinModelFits(vin,model,project){
  if(!vin||!model)return true;
  const hints=vinModels(vin);
+ if(mbVIN(vin)){
+  if(model==='m-w420')return hints.length===2&&project==='VS11';
+  return hints.some(m=>m.id===model&&(!project||m.projects.includes(project)));
+ }
+ if(vehicleById(model)?.brand==='Mercedes-Benz')return false;
  return !hints.length||hints.some(m=>m.id===model||
    /^r-gs[234]$/.test(model)&&m.id===model.replace('r-gs','r-sc')&&m.projects.includes(project));
 }
@@ -47,7 +84,7 @@ async function secondaryEngine(r,g){
  if(demo||!native||!canMode||r.autoInfo?.fingerprint||!r.vin||r.vinConflict)return;
  const keys=[...new Set(vinModels(r.vin).flatMap(v=>v.projects))];
  const memo=vinMemo(r.vin);
- if(!keys.length&&memo?.verified&&vehicleById(memo.model)?.projects.includes(memo.project))keys.push(memo.project);
+ if(!keys.length&&!mbVIN(r.vin)&&memo?.verified&&vehicleById(memo.model)?.projects.includes(memo.project))keys.push(memo.project);
  const routes=keys.flatMap(k=>(carNetworks[k]?.[0]||[]).filter(a=>a[0]==='18DA15F1'&&a[1]==='18DAF115'&&a[2]==='15'&&a[6]==='CAN'&&/^[DU]+$/.test(a[4])).map(a=>[k,a]));
  if(!routes.length)return;
  const [project,[tx,rx,address,,plan]]=routes[0];
@@ -73,6 +110,7 @@ function profileForVIN(vin,engine,archives=[]){
  if(!vin||new Set(vin).size<2||!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)||engine?.via==='mismatch')return null;
  const partner=partnerBody(vin);
  if(partner)return {model:partner[1],project:'',via:'type'};
+ if(mbVIN(vin))return mbProfile(vin,engine,archives);
  const matches=archives.filter(r=>r.kind!=='sensorAudit'&&!r.demo&&!r.interrupted&&!r.vinConflict&&!r.profileWarning&&r.vin===vin&&vehicleById(r.model)?.projects.includes(r.project));
  const known=[...new Set(matches.map(r=>r.model+'/'+r.project))];
  const currentId=vinEngineIdentity(engine);
@@ -218,7 +256,7 @@ async function recognizeVehicle(g){
   prefs={vehicle:'',id:'generic',protocol:'0',auto:true};
   // Even for markets without a chassis map, a uniquely identified ECM
   // can expose its own measurements. No vehicle or cabin route is inferred.
-  if(!chosen?.conflict&&physical&&r.autoInfo?.uniqueRead&&r.vinSources['0902']===r.vin&&
+  if(!mbVIN(r.vin)&&!chosen?.conflict&&physical&&r.autoInfo?.uniqueRead&&r.vinSources['0902']===r.vin&&
      r.vinSources['22F190']===r.vin&&!vinModels(r.vin).length&&engineCandidates(r.autoInfo).length===1){
    r.ddt=r.autoInfo.uniqueRead;
    r.autoInfo={...r.autoInfo,via:'exact',label:r.ddt};

@@ -173,7 +173,9 @@ vo-s|S40 I||D4192T||1.9 Diesel
 vo-v|V40 I||D4192T||1.9 Diesel
 `);
 const makes=[...new Set(vehicles.map(m=>m.brand))].sort();
-const vehicleById=id=>vehicles.find(m=>m.id===id);
+// The common W420 profile is internal, not an extra model in the picker.
+const mbSharedBody={...vehicles.find(m=>m.id==='m-ci2'),id:'m-w420',name:'Citan / T-Class · W420',terms:'',note:''};
+const vehicleById=id=>id==='m-w420'?mbSharedBody:vehicles.find(m=>m.id===id);
 const carLabel=m=>m.brand+' '+m.name;
 // Engine applications are search metadata. They grant no access to a
 // Renault network or ECU, including on the related X82 commercial vans.

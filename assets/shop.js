@@ -73,7 +73,7 @@ function garageHome(){
  ${readingScreenRow()}
  ${liveAlerts.row()}
  ${menuRow('palette','Χρώματα εφαρμογής',palettes[palette][0],'colors()')}
- ${menuRow('info','Βοήθεια','Dci Doctor · 2.8.3 beta · dcidoctor','help()')}</div>
+ ${menuRow('info','Βοήθεια','Dci Doctor · 2.8.4 beta · Dcidoctor','help()')}</div>
  ${txt('close',demo?'Τέλος επίδειξης':'Αποσύνδεση','disconnect()','mt')}`;
 }
 function linkSettings(){

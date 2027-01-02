@@ -1,18 +1,38 @@
 # Dci Doctor
 
-**Έκδοση Android 2.8.3 beta · Δημιουργός [dcidoctor](https://github.com/DciDoctor)**
+**Android 2.8.4 beta · Ελληνικά / English · [Dcidoctor](https://github.com/DciDoctor)**
 
-[Λήψη για Android / Download APK](https://github.com/DciDoctor/dci-doctor/releases/download/v2.8.3-beta/Dci-Doctor-v2.8.3.apk) · [SHA-256](docs/SHA256SUMS)
+| Εφαρμογή | Λήψη για Android 8+ | Περιεχόμενο |
+| --- | --- | --- |
+| Dci Doctor | [Dci-Doctor-v2.8.4.apk](https://github.com/DciDoctor/dci-doctor/releases/download/v2.8.4-beta/Dci-Doctor-v2.8.4.apk) | Ζωντανές μετρήσεις, έλεγχος αισθητήρων και υπολογιστής ταξιδιού. Μόνο ανάγνωση. |
+| Dci Doctor Plus | [Dci-Doctor-Plus-v2.8.4.apk](https://github.com/DciDoctor/dci-doctor/releases/download/plus-v2.8.4-beta/Dci-Doctor-Plus-v2.8.4.apk) | Πρόσθετη ανάγνωση και επιβεβαιωμένη διαγραφή σφαλμάτων σε συμβατές μονάδες. |
+
+[Ιστότοπος](https://dci-doctor.bronzewoodpecker2048.chatgpt.site/) · [Σημειώσεις και SHA-256 απλής έκδοσης](https://github.com/DciDoctor/dci-doctor/releases/tag/v2.8.4-beta) · [Σημειώσεις και SHA-256 Plus](https://github.com/DciDoctor/dci-doctor/releases/tag/plus-v2.8.4-beta)
+
+Για ενημέρωση της 2.8.3 κατέβασε το APK της ίδιας εφαρμογής. Οι δύο εφαρμογές μπορούν να συνυπάρχουν. Ο δημόσιος κώδικας αυτού του αποθετηρίου αφορά την απλή έκδοση.
+
+![Dci Doctor με κινητήρα dCi](docs/dci-cover.png)
+
+## Τι άλλαξε στην 2.8.4 beta
+
+- Νέα αρχική εικόνα με μοτέρ dCi και όνομα δημιουργού Dcidoctor.
+- Σε συμβατές Mercedes-Benz άνοιξε **Μετρήσεις → Λοιπά → Μονάδες Mercedes-Benz · OBD** ή τον **Έλεγχο αισθητήρων**. Οι ενδείξεις ομαδοποιούνται ανά διεύθυνση CAN. Πάτησε το εικονίδιο γραφήματος για την εξέλιξη μιας τιμής.
+- Η αντιστοίχιση του VIN καλύπτει 13 καταχωρίσεις μοντέλων και γενεών. Το Citan και η T-Class W420 μοιράζονται προφίλ μέχρι να επιβεβαιωθεί η παραλλαγή. Τα διαθέσιμα δεδομένα εξαρτώνται από τις μονάδες που απαντούν και τις συμβατές εκδόσεις λογισμικού. Δεν έχει επιβεβαιωθεί κάλυψη κάθε μονάδας.
+- Μόνο στο Plus, στην πρώτη διαγραφή χρειάζεται αποδοχή των όρων. Η αποδοχή αποθηκεύεται στη συσκευή. Κάθε διαγραφή απαιτεί ξεχωριστή επιβεβαίωση και μπορεί να αφαιρέσει διαγνωστικά δεδομένα.
+
+**Android 2.8.4 beta** · Choose the APK for your installed edition. Standard is read-only. Plus adds fault clearing for compatible modules and requires a one-time terms acknowledgement followed by separate confirmation on each operation. Mercedes-Benz live readings appear under **Live data → Other** or **Sensors**, grouped by CAN responder. Vehicle and ECU support varies. Tests used simulated traffic, with no physical Mercedes-Benz validation.
+
+## Προηγούμενες εκδόσεις
 
 **Νέο στην 2.8.3 beta** · Μετρήσεις → Υπολογιστής ταξιδιού. Στο γρανάζι δήλωσε τη χωρητικότητα του ρεζερβουάρ, το απόθεμα, την τιμή πετρελαίου και προαιρετικά τη συνήθη κατανάλωση. Η αυτονομία σε km και μίλια αποτελεί εκτίμηση. Η εφαρμογή παραμένει μόνο για ανάγνωση.
 
 **New in 2.8.3 beta** · Open Measurements → Trip computer. The gear opens tank capacity, reserve, diesel price and typical consumption settings. Distance, fuel consumption, time, cost and estimated range depend on available engine data.
 
-Η αναζήτηση περιλαμβάνει 20 καταχωρίσεις μοντέλων και γενεών για **R9M 1.6 dCi** και 28 για **F9Q 1.9 dCi**. Γράψε τον κωδικό του κινητήρα στην αναζήτηση μοντέλου. Για αναβάθμιση από την 2.8.2 άνοιξε το APK και επίλεξε «Ενημέρωση».
+Η αναζήτηση περιλαμβάνει 20 καταχωρίσεις μοντέλων και γενεών για **R9M 1.6 dCi** και 28 για **F9Q 1.9 dCi**. Γράψε τον κωδικό του κινητήρα στην αναζήτηση μοντέλου.
 
 **New in 2.8.2 beta.** Search for R9M or F9Q to find candidate vehicles. The app reads available signals from matched ECUs. Model names alone do not enable proprietary requests. Vehicles without a matched network can use supported generic OBD readings after VIN verification. Tests used simulated traffic. The iOS folder contains an Xcode project.
 
-![Dci Doctor](docs/cover.jpg)
+## Έργο
 
 Πλήρες έργο Android και iOS για ζωντανές μετρήσεις dCi και ελέγχους αισθητήρων. Η εφαρμογή Android υποστηρίζει συμβατούς αντάπτορες ELM327 μέσω Bluetooth Classic, Wi-Fi και BLE. Το έργο iOS υποστηρίζει BLE και Wi-Fi.
 
@@ -73,7 +93,7 @@ python3 data/fleet_models.py
 
 ## Εγκατάσταση σε Android
 
-- Το APK περιλαμβάνει τα δεδομένα αισθητήρων. Η έκδοση 2.8.3 beta έχει `versionCode 41`.
+- Το APK περιλαμβάνει τα δεδομένα αισθητήρων. Η απλή έκδοση 2.8.4 beta έχει `versionCode 42`.
 - Η παλαιότερη εφαρμογή `gr.k9k.doctor.modules` διατηρεί χωριστά το δικό της ιστορικό και τις δικές της ρυθμίσεις.
 
 ## Έλεγχοι Android Auto
@@ -111,4 +131,4 @@ python3 ios/Tests/smoke.py
 
 ## Διανομή
 
-Ο πηγαίος κώδικας είναι δημόσιος. Στις [εκδόσεις του GitHub](https://github.com/DciDoctor/dci-doctor/releases) θα βρεις το APK και το αρχείο SHA256SUMS για τον έλεγχο ακεραιότητας της λήψης.
+Ο πηγαίος κώδικας της απλής έκδοσης είναι δημόσιος. Στις [εκδόσεις του GitHub](https://github.com/DciDoctor/dci-doctor/releases) θα βρεις το APK και το αρχείο SHA256SUMS για τον έλεγχο ακεραιότητας της λήψης.
