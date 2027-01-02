@@ -5,11 +5,10 @@
 | Εφαρμογή | Λήψη για Android 8+ | Περιεχόμενο |
 | --- | --- | --- |
 | Dci Doctor | [Dci-Doctor-v2.8.4.apk](https://github.com/DciDoctor/dci-doctor/releases/download/v2.8.4-beta/Dci-Doctor-v2.8.4.apk) | Ζωντανές μετρήσεις, έλεγχος αισθητήρων και υπολογιστής ταξιδιού. Μόνο ανάγνωση. |
-| Dci Doctor Plus | [Dci-Doctor-Plus-v2.8.4.apk](https://github.com/DciDoctor/dci-doctor/releases/download/plus-v2.8.4-beta/Dci-Doctor-Plus-v2.8.4.apk) | Πρόσθετη ανάγνωση και επιβεβαιωμένη διαγραφή σφαλμάτων σε συμβατές μονάδες. |
 
-[Ιστότοπος](https://dci-doctor.bronzewoodpecker2048.chatgpt.site/) · [Σημειώσεις και SHA-256 απλής έκδοσης](https://github.com/DciDoctor/dci-doctor/releases/tag/v2.8.4-beta) · [Σημειώσεις και SHA-256 Plus](https://github.com/DciDoctor/dci-doctor/releases/tag/plus-v2.8.4-beta)
+[Ιστότοπος](https://dci-doctor.bronzewoodpecker2048.chatgpt.site/) · [Σημειώσεις έκδοσης και SHA-256](https://github.com/DciDoctor/dci-doctor/releases/tag/v2.8.4-beta)
 
-Για ενημέρωση της 2.8.3 κατέβασε το APK της ίδιας εφαρμογής. Οι δύο εφαρμογές μπορούν να συνυπάρχουν. Ο δημόσιος κώδικας αυτού του αποθετηρίου αφορά την απλή έκδοση.
+Για να ενημερώσεις την 2.8.3, άνοιξε το APK της 2.8.4 και πάτησε «Ενημέρωση».
 
 ![Dci Doctor με κινητήρα dCi](docs/dci-cover.png)
 
@@ -18,9 +17,8 @@
 - Νέα αρχική εικόνα με μοτέρ dCi και όνομα δημιουργού Dcidoctor.
 - Σε συμβατές Mercedes-Benz άνοιξε **Μετρήσεις → Λοιπά → Μονάδες Mercedes-Benz · OBD** ή τον **Έλεγχο αισθητήρων**. Οι ενδείξεις ομαδοποιούνται ανά διεύθυνση CAN. Πάτησε το εικονίδιο γραφήματος για την εξέλιξη μιας τιμής.
 - Η αντιστοίχιση του VIN καλύπτει 13 καταχωρίσεις μοντέλων και γενεών. Το Citan και η T-Class W420 μοιράζονται προφίλ μέχρι να επιβεβαιωθεί η παραλλαγή. Τα διαθέσιμα δεδομένα εξαρτώνται από τις μονάδες που απαντούν και τις συμβατές εκδόσεις λογισμικού. Δεν έχει επιβεβαιωθεί κάλυψη κάθε μονάδας.
-- Μόνο στο Plus, στην πρώτη διαγραφή χρειάζεται αποδοχή των όρων. Η αποδοχή αποθηκεύεται στη συσκευή. Κάθε διαγραφή απαιτεί ξεχωριστή επιβεβαίωση και μπορεί να αφαιρέσει διαγνωστικά δεδομένα.
 
-**Android 2.8.4 beta** · Choose the APK for your installed edition. Standard is read-only. Plus adds fault clearing for compatible modules and requires a one-time terms acknowledgement followed by separate confirmation on each operation. Mercedes-Benz live readings appear under **Live data → Other** or **Sensors**, grouped by CAN responder. Vehicle and ECU support varies. Tests used simulated traffic, with no physical Mercedes-Benz validation.
+**Android 2.8.4 beta** · Download the APK above to update Dci Doctor 2.8.3. The app is read-only. Mercedes-Benz live readings appear under **Live data → Other** or **Sensors**, grouped by CAN responder. Vehicle and ECU support varies. Tests used simulated traffic, with no physical Mercedes-Benz validation.
 
 ## Προηγούμενες εκδόσεις
 
